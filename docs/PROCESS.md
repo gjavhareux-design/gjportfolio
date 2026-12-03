@@ -173,19 +173,22 @@ The first version looked more like a campaign page than something to read. An ar
 ## Update — 3 December 2026: watercolor hero
 
 **What changed**
-- The homepage hero's landscape photo (`wide.webp`, now in `archive/assets/images/home-hero-wide.webp`) is replaced by a live watercolor background: wet-on-wet washes in burnt sienna, ochre and indigo, splatter specks, and cold-press paper grain. The code is in `assets/home/watercolor-hero.js`.
-- Visitors can paint: moving the cursor drags the wet pigment like a damp brush, and clicking (or tapping) drops a new bloom. Small controls at the bottom of the hero drop pigment, switch the flow between Calm and Fluid, and reset the wash.
+- The homepage hero's landscape photo (`wide.webp`, now in `archive/assets/images/home-hero-wide.webp`) is replaced by a watercolor painting on cold-press paper: burnt sienna, ochre and indigo washes bleeding into each other along the left and right edges, with splatters. The code is in `assets/home/watercolor-hero.js`.
+- Visitors can paint on it. Click and drag paints with a wet round brush; a click (or a tap on a phone) drops a loaded bloom of paint. Swatches pick sienna, indigo, ochre or clear water, and Reset brings back the opening painting.
 - Hero text switched from white to dark ink (#262422 / #484440) so it reads on paper.
 
-**Fixes over the first prototype**
-- Drops dry like real paint (lighter middle, darker rim) and stay, instead of fading to nothing.
-- Each drop keeps its own shape. Previously every bloom changed shape when a new drop pushed the oldest one out.
-- The oldest drop and the Reset button fade the paint out instead of removing it in a single frame.
-- Drops feather into areas that already hold pigment and keep crisp edges on bare paper.
-- The cursor drags paint along the stroke rather than drawing water ripples, and its speed is measured per second, so it feels the same on 60 Hz and 120 Hz screens with no jump on the first move.
-- Splatters stay fixed to the paper instead of floating.
-- The area behind the text is kept clear, based on where the text really sits at each screen size.
-- The wash renders at reduced resolution, drops lower on slow devices, pauses when the hero is off screen, and stays still for visitors who prefer reduced motion.
+**How it works, and why it's built this way**
+The first prototype layered animated colour shapes on top of each other. It read as two separate pigments floating on a liquid surface, not paint on paper. So the background is now a small paint simulation, inspired by how wet brushes behave in Krita:
+- **Paper.** Every pixel has a fibre height and a permeability. Water soaks further along fibres and stops in ragged lines where the paper resists, so edges look like paper, not like a blur.
+- **Water and pigment.** Pigment travels with the water. Two colours that touch while wet mix inside the wet film (wet-on-wet); on dry paper the edge stays crisp.
+- **Drying.** The rim of a wet area dries first, so water flows outward and leaves a darker edge, just like a real wash. Once dry, paint stays put. Brushing water over it lifts and blends it again.
+- **Colour.** Pigments are mixed the way glazes are (each absorbs light), so sienna over indigo gives a believable dark, not a grey overlay. Indigo granulates into the paper tooth more than sienna.
+- **Brush.** The brush smudges the wet paint beneath it along the stroke, lays down its colour, tapers in at the start, slims when moved fast, and runs dry the further it goes, leaving a broken dry-brush texture.
+
+**Care for performance and access**
+- The simulation only runs while something is wet, the hero is on screen and the tab is visible, so a finished painting costs nothing.
+- Visitors who prefer reduced motion see the opening painting already dry.
+- The headline area is kept light at every screen size, using the real position of the text.
 
 **Why**
-The hero should say "designer who also paints" before anyone reads a word. A photo of a landscape didn't connect to me; a watercolor surface does, and letting people play with it gives the first seconds on the site a small moment of delight. The paint has to behave like real watercolor, or the effect reads as a gimmick.
+The hero should say "designer who also paints" before anyone reads a word. A landscape photo didn't connect to me; a watercolor surface does, and letting people paint on it gives the first seconds on the site a small moment of delight. The paint has to behave like real watercolor on paper, or the effect reads as a gimmick.

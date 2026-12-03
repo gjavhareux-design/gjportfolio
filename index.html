@@ -306,8 +306,23 @@
     }
     .wc-chip:hover { background: #F5EFE6; border-color: rgba(38,36,34,0.35); }
     .wc-chip:focus-visible { outline: 2px solid #262422; outline-offset: 2px; }
-    #wc-flow[aria-pressed="true"] #wc-flow-label { color: #B65A38; }
-    #wc-flow-label { color: #283659; }
+    .wc-swatch {
+      position: relative; width: 26px; height: 26px; border-radius: 9999px; cursor: pointer;
+      background: radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--sw) 70%, #fff), var(--sw) 70%);
+      border: 1px solid rgba(38,36,34,0.2); transition: transform .15s;
+    }
+    .wc-swatch-water { background: radial-gradient(circle at 35% 35%, #fff, #cfe0ea 75%); }
+    .wc-swatch:hover { transform: scale(1.08); }
+    .wc-swatch[aria-checked="true"] { box-shadow: 0 0 0 2px #F5EFE6, 0 0 0 3.5px #262422; }
+    .wc-swatch:focus-visible { outline: 2px solid #262422; outline-offset: 3px; }
+    @media (hover: hover) { #hero { cursor: crosshair; } #hero a, #hero button { cursor: pointer; } }
+    #wc-cursor {
+      position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; opacity: 0; border-radius: 9999px;
+      border: 1.5px solid rgba(182,90,56,0.55); transition: opacity .15s; will-change: transform;
+    }
+    #wc-cursor[data-brush="indigo"] { border-color: rgba(40,54,89,0.6); }
+    #wc-cursor[data-brush="ochre"] { border-color: rgba(190,120,70,0.6); }
+    #wc-cursor[data-brush="water"] { border-color: rgba(38,36,34,0.35); border-style: dashed; }
     .wc-hint-touch { display: none; }
     @media (hover: none) { .wc-hint-pointer { display: none; } .wc-hint-touch { display: inline; } }
   </style>
@@ -505,16 +520,22 @@
     </div>
 
     <!-- Watercolor controls -->
-    <div class="wc-bar absolute bottom-6 left-0 right-0 z-10 max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+    <div id="wc-cursor" aria-hidden="true"></div>
+    <div class="wc-bar absolute bottom-6 left-0 right-0 z-10 max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3" data-wc-ui>
       <p class="text-[#484440]/80 text-xs sm:text-[0.84rem] tracking-[0.01em] flex items-center gap-2 select-none">
         <span class="font-['Courgette'] text-base text-[#B65A38]/90 leading-none" aria-hidden="true">~</span>
-        <span class="wc-hint-pointer">Move your cursor through the wet paint, or click to drop pigment</span>
-        <span class="wc-hint-touch">Tap anywhere to drop pigment</span>
+        <span class="wc-hint-pointer">Click and drag to paint. Colours blend while the paint is wet.</span>
+        <span class="wc-hint-touch">Tap the paper to drop paint</span>
       </p>
       <div class="flex flex-wrap items-center gap-2">
+        <div role="radiogroup" aria-label="Brush colour" class="flex items-center gap-1.5 mr-1">
+          <button type="button" role="radio" class="wc-swatch" data-wc-brush="sienna" aria-checked="true" aria-label="Burnt sienna" title="Burnt sienna" style="--sw:#B65A38"></button>
+          <button type="button" role="radio" class="wc-swatch" data-wc-brush="indigo" aria-checked="false" aria-label="Indigo" title="Indigo" style="--sw:#283659"></button>
+          <button type="button" role="radio" class="wc-swatch" data-wc-brush="ochre" aria-checked="false" aria-label="Warm ochre" title="Warm ochre" style="--sw:#DC9B6A"></button>
+          <button type="button" role="radio" class="wc-swatch wc-swatch-water" data-wc-brush="water" aria-checked="false" aria-label="Clear water (blends and lifts paint)" title="Clear water" style="--sw:#cfe0ea"></button>
+        </div>
         <button type="button" id="wc-drop" class="wc-chip">Drop pigment</button>
-        <button type="button" id="wc-flow" class="wc-chip" aria-pressed="false">Flow: <span id="wc-flow-label" class="font-semibold">Calm</span></button>
-        <button type="button" id="wc-reset" class="wc-chip">Reset wash</button>
+        <button type="button" id="wc-reset" class="wc-chip">Reset</button>
       </div>
     </div>
   </section>

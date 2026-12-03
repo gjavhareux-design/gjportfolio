@@ -1,32 +1,31 @@
 /*
  * Watercolor hero background — homepage only.
  *
- * Layers (inside #hero):
- *   #wc-canvas      WebGL wash: ambient wet-on-wet washes + pigment drops the visitor adds
- *   #wc-splatter    static splatter specks, drawn once per resize (2D canvas)
- *   .wc-grain       cold-press paper grain (SVG, CSS)
+ * This is a small paint simulation, not an animation. Three things live on the GPU:
+ *   paper   fibre height and how easily water soaks along the fibres (made once)
+ *   state   per pixel: amount of sienna, indigo, ochre pigment (rgb) and water (a)
+ *   init    the opening painting, kept so "Reset" can bring it back
  *
- * What changed from the first prototype, and why:
- *   - Drops dry instead of vanishing. A real wash dries lighter with a darker edge and stays;
- *     the prototype faded drops to nothing after ~28 s.
- *   - Each drop keeps its own random seed. The prototype seeded the shape from the drop's array
- *     index, so every bloom on the page changed shape when the 13th drop pushed the oldest out.
- *   - The oldest drop fades out gently when the limit is reached, and Reset fades too,
- *     rather than paint disappearing in one frame.
- *   - Drops spread further and with softer edges into areas that already hold pigment
- *     (wet-on-wet), and dry with crisp edges on bare paper (wet-on-dry).
- *   - Drop growth and drying run on real time; the Flow toggle only speeds up the ambient drift.
- *     In the prototype "Fluid" also made drops balloon 2.6x faster.
- *   - The cursor drags wet pigment like a damp brush (a short trail that relaxes), instead of
- *     drawing concentric water ripples, which watercolor doesn't do.
- *   - Cursor velocity is measured per second from pointer timestamps and clamped, so there is no
- *     jolt on the first move and the feel is the same at 60 Hz and 120 Hz.
- *   - Splatters are fixed to the paper. They floated and "breathed" in the prototype.
- *   - The text area is kept clear using the real position of the hero text, so the copy stays
- *     readable at every screen size.
- *   - Rendering is scaled down (a soft wash doesn't need full resolution), lowered further on slow
- *     devices, and paused when the hero is off screen or the tab is hidden.
- *   - prefers-reduced-motion: ambient drift is frozen; drops still bloom when clicked.
+ * Every simulation step:
+ *   - water spreads to neighbours, but only crosses onto dry paper where there is enough of it,
+ *     and more easily along fibres, so wet edges stop in ragged, fibrous lines;
+ *   - pigment travels with the water and mixes with pigment already in the wet film,
+ *     so two colours touching while wet blend into each other (wet-on-wet);
+ *   - water evaporates fastest at the edge of a wet area, so water flows outward and carries
+ *     pigment to the rim: the darker edge a real wash gets when it dries;
+ *   - once dry, pigment stays put. Re-wetting it lifts and moves it again.
+ *
+ * The display pass turns pigment amounts into colour the way glazes work (each pigment absorbs
+ * light, Beer–Lambert), adds paper tooth and granulation, and keeps the headline area light.
+ *
+ * Interaction, modelled on a wet round brush in Krita:
+ *   press and drag      paint a stroke; the brush smudges wet paint along the stroke, lays down
+ *                       its colour, and runs dry the further you go (broken, dry-brush texture)
+ *   click / tap         drop a loaded bloom of paint that spreads and dries with a dark rim
+ *   colour swatches     sienna, indigo, ochre, or clear water (lifts and blends what's there)
+ *
+ * The loop only runs while something is wet, the hero is on screen and the tab is visible.
+ * prefers-reduced-motion: the opening painting appears already dry.
  */
 (function () {
   'use strict';
@@ -37,245 +36,422 @@
   if (!hero || !canvas) return;
 
   var clearEl = hero.querySelector('[data-wc-clear]');
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cursorEl = document.getElementById('wc-cursor');
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   // ---------------------------------------------------------------------------
-  // State
-  // ---------------------------------------------------------------------------
-  var MAX_ACTIVE_DROPS = 12;  // visible, settled drops
-  var MAX_DROPS = 16;         // incl. drops that are fading out
-  var TRAIL_LEN = 8;
-
-  var drops = [];             // {x, y, born, color, seed, size, fadeStart}
-  var nextColor = 0;          // 0 sienna, 1 indigo, 2 ochre
-  var trail = [];             // {x, y, vx, vy, t}
-  var lastTrailT = 0;
-  var ptr = { has: false, x: 0, y: 0, vx: 0, vy: 0, t: 0 };
-
-  var flow = reduceMotion ? 0 : 1, targetFlow = flow;
-  var simTime = 37.0;         // start mid-drift so the first frame isn't a "default" pose
-  var clearRect = [0.3, 0.55, 0.25, 0.2]; // uv centre x,y + half extents
-  var renderScale = 0.7;      // backing pixels per CSS pixel
-  var heroW = 1, heroH = 1;
-
-  function now() { return performance.now() / 1000; }
-
-  // ---------------------------------------------------------------------------
-  // Shaders
+  // GLSL
   // ---------------------------------------------------------------------------
   var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}';
 
-  var FS = [
+  var NOISE = [
     'precision highp float;',
-    'uniform vec2 u_res;',
-    'uniform float u_time;',      // ambient drift time (scaled by Flow)
-    'uniform float u_now;',       // real seconds
-    'uniform vec4 u_clear;',      // text clear zone: uv centre, uv half size
-    'uniform vec4 u_trail[8];',   // uv pos, uv/s velocity
-    'uniform float u_trailAge[8];',
-    'uniform vec4 u_drops[16];',  // uv pos, birth time, colour index
-    'uniform vec4 u_dropsB[16];', // seed, size, fade start (-1 = none), unused
-    'uniform int u_dropCount;',
-
     'vec2 hash2(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return -1.0+2.0*fract(sin(p)*43758.5453123);}',
     'float noise(vec2 p){vec2 i=floor(p);vec2 f=fract(p);vec2 u=f*f*(3.0-2.0*f);',
     '  return mix(mix(dot(hash2(i),f),dot(hash2(i+vec2(1.0,0.0)),f-vec2(1.0,0.0)),u.x),',
     '             mix(dot(hash2(i+vec2(0.0,1.0)),f-vec2(0.0,1.0)),dot(hash2(i+vec2(1.0,1.0)),f-vec2(1.0,1.0)),u.x),u.y)*0.5+0.5;}',
     'float fbm(vec2 p){float v=0.0;float a=0.5;mat2 r=mat2(0.8,0.6,-0.6,0.8);',
-    '  for(int i=0;i<5;i++){v+=a*noise(p);p=r*p*2.03+vec2(1.7,9.2);a*=0.5;}return v;}',
-    'float fbm3(vec2 p){float v=0.0;float a=0.5;mat2 r=mat2(0.8,0.6,-0.6,0.8);',
-    '  for(int i=0;i<3;i++){v+=a*noise(p);p=r*p*2.03+vec2(1.7,9.2);a*=0.5;}return v/0.875;}',
+    '  for(int i=0;i<5;i++){v+=a*noise(p);p=r*p*2.03+vec2(1.7,9.2);a*=0.5;}return v/0.97;}',
+    ''
+  ].join('\n');
 
-    // Shared wet-on-wet warp field, computed once per pixel and reused by every wash.
-    'vec2 gQ; vec2 gR; float gGran;',
+  // Paper: r = height (tooth), g = permeability along fibres. Scale is in CSS pixels.
+  var FS_PAPER = NOISE + [
+    'uniform vec2 u_size;', // texture size
+    'uniform vec2 u_css;',  // hero size in CSS px
+    'void main(){',
+    '  vec2 px=gl_FragCoord.xy/u_size*u_css;',
+    '  float tooth=fbm(px*0.09)*0.65+noise(px*0.33)*0.35;',
+    '  float f=0.0;',                               // cotton fibres: short stretched streaks
+    '  for(int i=0;i<3;i++){',
+    '    float an=float(i)*2.1+0.4; vec2 d=vec2(cos(an),sin(an));',
+    '    vec2 q=vec2(dot(px,d),dot(px,vec2(-d.y,d.x)));',
+    '    f+=smoothstep(0.62,0.9,noise(q*vec2(0.035,0.42)+float(i)*13.7));',
+    '  }',
+    '  float perm=clamp(0.28+0.5*fbm(px*0.05+7.3)+0.35*f,0.0,1.0);',
+    '  gl_FragColor=vec4(tooth,perm,0.0,1.0);',
+    '}'
+  ].join('\n');
 
-    // Ambient wash: body density + wet-edge ring.
-    // soft: 0 = crisp edge (paint charged onto damp paper), ~0.5 = wet-into-wet bleed.
-    'vec2 wash(vec2 p, vec2 c, vec2 rad, float warp, float seed, float soft){',
-    '  float dist=length((p-c)/rad);',
-    '  float n=fbm3(p*6.5+seed);',                              // ragged, fibrous boundary
-    '  float od=dist+(gR.x-0.5)*warp+(gQ.y-0.5)*warp*0.5+(n-0.5)*mix(0.32,0.14,soft);',
-    '  float body=smoothstep(1.0,1.0-max(soft,0.05),od);',
-    '  float load=noise(p*2.3+gR*1.2+seed*0.7);',                // uneven pigment load inside the wash
-    '  body*=0.62+0.5*load;',
-    '  body*=mix(0.8,1.0,smoothstep(0.95,0.35,od));',
-    '  float edge=smoothstep(1.0,0.955,od)*smoothstep(0.86,0.975,od)*(1.0-soft);',
-    '  return vec2(body,edge);',
+  // Opening painting, laid out after the reference: blooms on the left and right edges,
+  // sienna and ochre running into indigo while still wet.
+  var FS_INIT = NOISE + [
+    'uniform vec2 u_size;',
+    'uniform float u_aspect;',
+    'vec2 W;',                                           // shared warp so washes look poured, not round
+    'float n2(vec2 p){return noise(p)*0.67+noise(p*2.1+5.3)*0.33;}',
+    'float blob(vec2 p, vec2 c, vec2 r, float rag, float seed){',
+    '  vec2 q=p+W+(vec2(noise(p*3.3+seed),noise(p*3.3+seed+3.1))-0.5)*0.10;',
+    '  float d=length((q-c)/r);',
+    '  float w=(n2(p*6.5+seed*1.7)-0.5)*rag+(noise(p*22.0+seed)-0.5)*0.12;',
+    '  float sd=(d+w-1.0)*min(r.x,r.y);',                  // signed distance in screen-height units
+    '  return 1.0-smoothstep(-0.012,0.0,sd);',
     '}',
+    'void main(){',
+    '  vec2 uv=gl_FragCoord.xy/u_size;',
+    '  float A=u_aspect; float Ar=min(A,1.9);',
+    '  vec2 p=vec2(uv.x*A,uv.y);',
+    '  W=(vec2(fbm(p*1.4+11.0),fbm(p*1.4+23.0))-0.5)*0.34;',
+    '  float xr=A;',
+    '  float load=0.55+0.9*fbm(p*2.6+2.0);',             // uneven pigment load inside each wash
+    '  float S=0.0,I=0.0,O=0.0;',
+    // left: peach halo, sienna body, indigo running in below it, indigo + sienna at the bottom
+    '  O+=0.20*blob(p,vec2(0.02,0.64),vec2(0.25*Ar,0.40),0.55,1.0);',
+    '  S+=0.12*blob(p,vec2(0.0,0.66),vec2(0.21*Ar,0.36),0.5,2.0);',
+    '  S+=0.52*blob(p,vec2(-0.02*Ar,0.70),vec2(0.13*Ar,0.24),0.45,3.0)*load;',
+    '  I+=0.6*blob(p,vec2(-0.005*Ar,0.41),vec2(0.10*Ar,0.15),0.5,4.0)*load;',
+    '  S+=0.16*blob(p,vec2(0.0,0.47),vec2(0.12*Ar,0.12),0.55,5.0);',
+    '  S+=0.22*blob(p,vec2(0.0,0.07),vec2(0.10*Ar,0.17),0.5,6.0)*load;',
+    '  I+=0.55*blob(p,vec2(0.0,-0.02),vec2(0.08*Ar,0.14),0.5,7.0)*load;',
+    '  O+=0.16*blob(p,vec2(0.0,0.10),vec2(0.14*Ar,0.22),0.55,8.0);',
+    // right: big peach/sienna from the top, indigo core, peach taper, sienna at the bottom
+    '  O+=0.24*blob(p,vec2(xr,0.84),vec2(0.25*Ar,0.48),0.55,9.0);',
+    '  S+=0.13*blob(p,vec2(xr,0.84),vec2(0.21*Ar,0.42),0.5,10.0);',
+    '  S+=0.52*blob(p,vec2(xr+0.01*Ar,1.0),vec2(0.12*Ar,0.21),0.45,11.0)*load;',
+    '  I+=0.62*blob(p,vec2(xr-0.012*Ar,0.79),vec2(0.065*Ar,0.12),0.5,12.0)*load;',
+    '  S+=0.15*blob(p,vec2(xr,0.52),vec2(0.085*Ar,0.20),0.55,13.0);',
+    '  O+=0.14*blob(p,vec2(xr,0.45),vec2(0.10*Ar,0.26),0.55,14.0);',
+    '  S+=0.34*blob(p,vec2(xr,0.04),vec2(0.085*Ar,0.15),0.5,15.0)*load;',
+    '  O+=0.15*blob(p,vec2(xr,0.10),vec2(0.12*Ar,0.22),0.55,16.0);',
+    '  S*=1.0-0.75*smoothstep(0.08,0.3,I); O*=1.0-0.8*smoothstep(0.08,0.3,I);',  // indigo pushes the warm colours aside
+    '  vec3 c=vec3(S,I,O);',
+    '  float any=max(max(S,I),O);',
+    '  float w=smoothstep(0.01,0.08,any)*(0.24+0.14*fbm(p*4.0+30.0));',      // painted wet
+    '  w+=0.3*smoothstep(0.66,0.8,fbm(p*4.5+41.0))*step(0.08,any);',          // extra-wet pools: they bloom as it dries
+    '  gl_FragColor=vec4(c,w);',
+    '}'
+  ].join('\n');
 
-    // Transparent glaze: pigment absorbs light, it doesn't cover the paper
-    'vec3 glaze(vec3 c, vec3 pig, float body, float edge, float gran){',
-    '  float d=clamp(body*mix(1.0,0.72+0.56*gGran,gran)+edge*0.3,0.0,0.95);',
-    '  return c*mix(vec3(1.0),pig,d);',
+  // One simulation step
+  var FS_SIM = NOISE + [
+    'uniform sampler2D u_state;',
+    'uniform sampler2D u_paper;',
+    'uniform vec2 u_texel;',
+    'uniform float u_evap;',
+    'void flowFrom(vec4 s, vec4 nb, float k, inout float dw, inout vec3 dc){',
+    '  float w=s.a, wn=nb.a;',
+    '  float lo=min(w,wn), hi=max(w,wn);',
+    '  float thr=0.09+0.24*(1.0-k);',                    // water only crosses dry paper when there is enough
+    '  float open=max(step(0.012,lo),step(thr,hi));',
+    '  float fw=(wn-w)*0.2*k*open;',                     // >0: water flows in from the neighbour
+    '  dw+=fw;',
+    '  vec3 conc=fw>0.0 ? nb.rgb/max(wn,0.05) : s.rgb/max(w,0.05);',
+    '  dc+=fw*min(conc,vec3(6.0))*0.32;',                 // pigment carried by the water
+    '  dc+=(nb.rgb-s.rgb)*0.028*k*smoothstep(0.0,0.1,lo);', // pigments mixing inside the wet film
     '}',
+    'void main(){',
+    '  vec2 uv=gl_FragCoord.xy*u_texel;',
+    '  vec2 dx=vec2(u_texel.x,0.0), dy=vec2(0.0,u_texel.y);',
+    '  vec4 s=texture2D(u_state,uv);',
+    '  vec4 a=texture2D(u_state,uv+dx), b=texture2D(u_state,uv-dx), c=texture2D(u_state,uv+dy), d=texture2D(u_state,uv-dy);',
+    '  float k0=texture2D(u_paper,uv).g;',
+    '  float ka=0.5*(k0+texture2D(u_paper,uv+dx).g), kb=0.5*(k0+texture2D(u_paper,uv-dx).g);',
+    '  float kc=0.5*(k0+texture2D(u_paper,uv+dy).g), kd=0.5*(k0+texture2D(u_paper,uv-dy).g);',
+    '  float dw=0.0; vec3 dc=vec3(0.0);',
+    '  flowFrom(s,a,ka,dw,dc); flowFrom(s,b,kb,dw,dc); flowFrom(s,c,kc,dw,dc); flowFrom(s,d,kd,dw,dc);',
+    '  float minN=min(min(a.a,b.a),min(c.a,d.a));',
+    '  float edge=smoothstep(0.0,0.12,s.a-minN);',       // the rim of a wet area dries first
+    '  float w=max(s.a+dw-u_evap*(1.0+5.0*edge),0.0);',
+    '  vec3 col=max(s.rgb+dc,vec3(0.0));',
+    '  gl_FragColor=vec4(min(col,vec3(2.0)),min(w,1.2));',
+    '}'
+  ].join('\n');
 
+  // Brush stamp / pigment drop: one capsule-shaped dab from u_a to u_b
+  var FS_STAMP = NOISE + [
+    'uniform sampler2D u_state;',
+    'uniform sampler2D u_paper;',
+    'uniform vec2 u_texel;',
+    'uniform float u_aspect;',
+    'uniform vec2 u_a; uniform vec2 u_b;',   // segment, uv
+    'uniform float u_r;',                    // radius, in hero-height units
+    'uniform vec3 u_pig;',                   // brush colour (pigment mix)
+    'uniform float u_load;',                 // 1 = freshly loaded, 0 = dry brush
+    'uniform float u_water;',
+    'uniform float u_deposit;',
+    'uniform float u_smudge;',
+    'uniform float u_drop;',                 // 1 = pigment drop instead of a stroke
+    'uniform float u_seed;',
+    'void main(){',
+    '  vec2 uv=gl_FragCoord.xy*u_texel;',
+    '  vec2 asp=vec2(u_aspect,1.0);',
+    '  vec2 p=uv*asp, a=u_a*asp, b=u_b*asp, ab=b-a;',
+    '  float t=clamp(dot(p-a,ab)/max(dot(ab,ab),1e-9),0.0,1.0);',
+    '  float d=length(p-(a+ab*t));',
+    '  vec4 pp=texture2D(u_paper,uv);',
+    '  float rag=(fbm(p/u_r*1.3+u_seed)-0.5)*mix(0.35,0.9,u_drop);',
+    '  float m=1.0-smoothstep(0.55,1.0,d/u_r+rag);',
+    '  float dry=1.0-u_load;',                                    // a drying brush skips the valleys of the paper
+    '  m*=mix(1.0,smoothstep(dry*0.85-0.05,dry*0.85+0.2,pp.r+0.15*noise(p/u_r*6.0)),step(u_drop,0.5));',
+    '  vec4 s=texture2D(u_state,uv);',
+    // smudge: pull the wet paint behind the brush forward along the stroke
+    '  vec2 dir=length(ab)>1e-6?normalize(ab):vec2(0.0);',
+    '  vec4 behind=texture2D(u_state,uv-dir/asp*u_r*0.7);',
+    '  float sm=m*u_smudge*mix(0.35,1.0,smoothstep(0.0,0.3,max(s.a,behind.a)));',
+    '  s.rgb=mix(s.rgb,behind.rgb,sm);',
+    '  s.rgb+=u_pig*m*u_deposit;',
+    '  s.a=max(s.a,u_water*m)+u_water*m*0.08;',
+    '  gl_FragColor=vec4(min(s.rgb,vec3(1.6)),min(s.a,1.2));',
+    '}'
+  ].join('\n');
+
+  // Blend the state toward a second texture (Reset), or copy (u_k = 0)
+  var FS_MIX = 'precision highp float;uniform sampler2D u_state;uniform sampler2D u_init;uniform vec2 u_texel;uniform float u_k;' +
+    'void main(){vec2 uv=gl_FragCoord.xy*u_texel;gl_FragColor=mix(texture2D(u_state,uv),texture2D(u_init,uv),u_k);}';
+
+  // Final colour
+  var FS_DISPLAY = NOISE + [
+    'uniform sampler2D u_state;',
+    'uniform vec2 u_res;',
+    'uniform vec2 u_simTexel;',
+    'uniform vec4 u_clear;',
+    'uniform float u_pxScale;',   // display pixels per CSS pixel
     'void main(){',
     '  vec2 uv=gl_FragCoord.xy/u_res;',
-    '  float aspect=u_res.x/max(u_res.y,1.0);',
-    '  vec2 asp=vec2(aspect,1.0);',
-    '  vec2 p0=uv*asp;',
-
-    // Damp-brush drag: pigment near the cursor trail is pulled along the stroke, then relaxes
-    '  vec2 disp=vec2(0.0);',
-    '  for(int i=0;i<8;i++){',
-    '    float age=u_trailAge[i]; if(age<0.0) continue;',
-    '    vec4 s=u_trail[i];',
-    '    vec2 d=p0-s.xy*asp;',
-    '    float w=exp(-dot(d,d)/0.0110)*exp(-age*1.7);',
-    '    disp+=s.zw*asp*w;',
-    '  }',
-    '  disp*=0.03; float dl=length(disp); if(dl>0.07) disp*=0.07/dl;',
-    '  vec2 p=p0-disp;',
-
-    '  float t=u_time;',
-    '  gQ=vec2(fbm(p*1.5+vec2(t*0.018,-t*0.013)),fbm(p*1.5+vec2(5.2,1.3)+vec2(-t*0.015,t*0.017)));',
-    '  gR=vec2(fbm(p*2.5+2.0*gQ+vec2(1.7,9.2)+t*0.010),fbm(p*2.5+2.0*gQ+vec2(8.3,2.8)-t*0.009));',
-    '  gGran=fbm3(p0*26.0);', // granulation sits in the paper tooth, so it isn't warped
-
-    '  vec3 paper=vec3(0.961,0.937,0.902);',
-    '  vec3 ochre=vec3(0.863,0.608,0.416);',
-    '  vec3 peach=vec3(0.906,0.737,0.588);',
-    '  vec3 sienna=vec3(0.714,0.353,0.220);',
-    '  vec3 terra=vec3(0.604,0.259,0.145);',
-    '  vec3 indigo=vec3(0.157,0.212,0.349);',
-    '  vec3 paynes=vec3(0.235,0.302,0.451);',
-    '  vec3 slate=vec3(0.541,0.588,0.675);',
-
-    '  vec3 col=mix(paper,vec3(0.950,0.918,0.872),fbm3(p0*2.2)*0.4);',
-
-    // Left: ochre + sienna bloom from mid-left, bleeding into indigo lower-left
-    '  vec2 w;',
-    '  w=wash(p,vec2(-0.02*aspect,0.70),vec2(0.30*aspect,0.46),0.55,1.2,0.55); col=glaze(col,peach,w.x*0.6,w.y*0.45,0.2);',
-    '  w=wash(p,vec2(-0.05*aspect,0.60),vec2(0.22*aspect,0.34),0.62,3.7,0.22);',
-    '  col=glaze(col,mix(sienna,terra,gR.y),w.x*0.8,w.y*1.1,0.35);',
-    '  w=wash(p,vec2(-0.04*aspect,0.24),vec2(0.21*aspect,0.32),0.64,7.1,0.3);',
-    '  col=glaze(col,mix(slate,indigo,smoothstep(0.15,0.85,w.x)),w.x*0.85,w.y*1.0,1.0);',
-    // Right: ochre + terracotta cascading from top-right, indigo core mid-right, tapering down
-    '  w=wash(p,vec2(0.95*aspect,0.78),vec2(0.29*aspect,0.48),0.56,11.4,0.5); col=glaze(col,ochre,w.x*0.6,w.y*0.5,0.2);',
-    '  w=wash(p,vec2(1.0*aspect,0.90),vec2(0.22*aspect,0.36),0.6,15.8,0.18); col=glaze(col,sienna,w.x*0.78,w.y*1.1,0.35);',
-    '  w=wash(p,vec2(0.97*aspect,0.56),vec2(0.16*aspect,0.25),0.58,19.3,0.28);',
-    '  col=glaze(col,mix(paynes,indigo,smoothstep(0.2,0.85,w.x)),w.x*0.9,w.y*1.0,1.0);',
-    '  w=wash(p,vec2(0.99*aspect,0.28),vec2(0.15*aspect,0.34),0.62,23.1,0.45); col=glaze(col,peach,w.x*0.55,w.y*0.4,0.2);',
-
-    // How much pigment is already on the paper here: drops spread into it (wet-on-wet)
-    '  float wetLocal=clamp((dot(paper-col,vec3(0.333))) *3.2,0.0,1.0);',
-
-    // Pigment drops
-    '  for(int i=0;i<16;i++){',
-    '    if(i>=u_dropCount) break;',
-    '    vec4 a=u_drops[i]; vec4 b=u_dropsB[i];',
-    '    float age=max(u_now-a.z,0.0);',
-    '    float grow=1.0-exp(-age*1.5);',                    // fast bloom, then it settles
-    '    float wet=exp(-age/7.0);',                          // 1 = just dropped, 0 = dry
-    '    float rad=b.y*(0.16+0.84*grow);',
-    '    float evo=(1.0-exp(-age*0.3))*2.5;',               // shape moves while wet, then freezes
-    '    vec2 c=a.xy*asp;',
-    '    vec2 dv=(p-c)/vec2(rad*1.08,rad);',
-    '    float nd=fbm(p*4.2+b.x+vec2(evo*0.35,-evo*0.25));',
-    '    float od=length(dv)+(nd-0.5)*0.95+(gR.y-0.5)*0.35;',
-    '    od/=1.0+0.4*wetLocal;',                             // reaches further into damp pigment
-    '    float soft=mix(0.06,0.42,wetLocal);',               // crisp on dry paper, feathered on wet
-    '    float body=1.0-smoothstep(1.0-soft,1.0+soft*0.35,od);',
-    '    float core=mix(1.0,mix(0.55,0.85,wetLocal),1.0-wet);', // pigment migrates out as it dries
-    '    body*=mix(core,1.0,smoothstep(0.55,0.95,od));',
-    '    float ring=smoothstep(0.72-soft,0.97-soft*0.6,od)*(1.0-smoothstep(1.0-soft*0.6,1.0+soft*0.35,od));',
-    '    float edgeAmt=mix(0.15,0.95,1.0-wet)*(1.0-0.75*wetLocal);',
-    '    float fade=b.z<0.0?1.0:1.0-smoothstep(0.0,1.4,u_now-b.z);',
-    '    float appear=smoothstep(0.0,0.18,age);',
-    '    float k=fade*appear;',
-    '    vec3 pig=sienna; float gr=0.35;',
-    '    if(a.w>0.5&&a.w<1.5){pig=mix(paynes,indigo,body);gr=1.0;}',
-    '    else if(a.w>=1.5){pig=ochre;gr=0.2;}',
-    '    col=glaze(col,pig,body*mix(0.55,0.74,wet)*k,ring*edgeAmt*k,gr);',
-    '    wetLocal=clamp(wetLocal+body*wet*k*0.8,0.0,1.0);',  // later drops can bleed into this one
-    '  }',
-
-    // Keep the text area clear (lifted paper), with an organic, non-boxy boundary
+    '  vec2 px=gl_FragCoord.xy/u_pxScale;',
+    '  float aspect=u_res.x/u_res.y; vec2 asp=vec2(aspect,1.0);',
+    // jitter the lookup by a fibre-scale amount so edges read as paper, not as a blurred upscale
+    '  vec2 j=(vec2(noise(px*0.11),noise(px*0.11+17.3))-0.5)*u_simTexel*2.2;',
+    '  vec4 s=texture2D(u_state,uv+j);',
+    '  vec3 c=s.rgb; float w=s.a;',
+    '  vec2 o=u_simTexel*2.0;',
+    '  vec3 avg=(texture2D(u_state,uv+j+vec2(o.x,0.0)).rgb+texture2D(u_state,uv+j-vec2(o.x,0.0)).rgb+texture2D(u_state,uv+j+vec2(0.0,o.y)).rgb+texture2D(u_state,uv+j-vec2(0.0,o.y)).rgb)*0.25;',
+    '  c+=max(c-avg,vec3(0.0))*1.4;',                       // darker rim where a wash ends
+    '  float tooth=noise(px*0.45)*0.55+noise(px*0.14)*0.45;',
+    '  c*=vec3(0.82+0.36*tooth, 0.62+0.76*tooth, 0.88+0.24*tooth);',   // indigo granulates most
+    '  c*=1.0+0.22*smoothstep(0.0,0.25,w);',                         // wet paint reads darker
     '  vec2 e=max(abs(uv-u_clear.xy)*asp-u_clear.zw*asp,0.0);',
-    '  float dr=length(e)+(gR.x-0.5)*0.10;',
-    '  float clearAmt=1.0-smoothstep(0.0,0.24,dr);',
-    '  col=mix(col,paper,clearAmt*0.82);',
-
-    '  col+=(noise(gl_FragCoord.xy*0.45)-0.5)*0.016;',
+    '  float dr=length(e)+(fbm(uv*asp*5.0)-0.5)*0.08;',
+    '  c*=1.0-0.7*(1.0-smoothstep(0.0,0.2,dr));',                   // keep the headline area light
+    '  vec3 paper=vec3(0.961,0.937,0.902);',
+    '  paper*=1.0-(fbm(px*0.004)-0.5)*0.03;',
+    '  vec3 aS=vec3(0.337,1.041,1.514);',    // -ln(#B65A38) burnt sienna
+    '  vec3 aI=vec3(1.852,1.551,1.053);',    // -ln(#283659) indigo
+    '  vec3 aO=vec3(0.147,0.498,0.877);',    // -ln(#DC9B6A) warm ochre
+    '  vec3 col=paper*exp(-(c.r*aS+c.g*aI+c.b*aO));',
+    '  col+=(tooth-0.5)*0.022;',
     '  gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);',
     '}'
   ].join('\n');
 
   // ---------------------------------------------------------------------------
-  // WebGL setup (re-runnable after context loss)
+  // WebGL plumbing
   // ---------------------------------------------------------------------------
-  var gl = null, prog = null, U = null, glOk = false;
+  var gl, isGL2 = false, P = {}, quad, texFmt, simOK = false;
+  var paperT, initT, stateA, stateB;            // {tex, fbo}
+  var simW = 2, simH = 2, dispW = 2, dispH = 2, heroW = 1, heroH = 1;
+  var EVAP = 0.0011, STEPS_PER_SEC = 150;
+  var settledSaved = false;
 
-  function compile(type, src) {
+  function sh(type, src) {
     var s = gl.createShader(type);
-    gl.shaderSource(s, src);
-    gl.compileShader(s);
-    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
-      console.error('[watercolor] shader error:', gl.getShaderInfoLog(s));
-      return null;
-    }
+    gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.error('[watercolor]', gl.getShaderInfoLog(s)); return null; }
     return s;
+  }
+  function program(fs, names) {
+    var v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, fs);
+    if (!v || !f) return null;
+    var p = gl.createProgram();
+    gl.attachShader(p, v); gl.attachShader(p, f);
+    gl.bindAttribLocation(p, 0, 'a');
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { console.error('[watercolor] link'); return null; }
+    var u = {};
+    names.forEach(function (n) { u[n] = gl.getUniformLocation(p, n); });
+    return { p: p, u: u };
+  }
+
+  // Pick a render target format: half float where possible, 8-bit as a last resort
+  function chooseFormat() {
+    var cands = [];
+    if (isGL2) {
+      if (gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'))
+        cands.push({ internal: gl.RGBA16F, type: gl.HALF_FLOAT, float: true });
+    } else {
+      var hf = gl.getExtension('OES_texture_half_float');
+      gl.getExtension('OES_texture_half_float_linear');
+      gl.getExtension('EXT_color_buffer_half_float');
+      if (hf) cands.push({ internal: gl.RGBA, type: hf.HALF_FLOAT_OES, float: true });
+    }
+    cands.push({ internal: gl.RGBA, type: gl.UNSIGNED_BYTE, float: false });
+    for (var i = 0; i < cands.length; i++) {
+      var t = target(4, 4, cands[i]);
+      var ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+      gl.deleteFramebuffer(t.fbo); gl.deleteTexture(t.tex);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      if (ok) return cands[i];
+    }
+    return null;
+  }
+
+  function target(w, h, fmt) {
+    var tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, fmt.internal, w, h, 0, gl.RGBA, fmt.type, null);
+    var fbo = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+    return { tex: tex, fbo: fbo };
   }
 
   function initGL() {
-    glOk = false;
-    gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, powerPreference: 'default' })
-      || canvas.getContext('experimental-webgl');
+    simOK = false;
+    var opts = { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: true };
+    gl = canvas.getContext('webgl2', opts);
+    isGL2 = !!gl;
+    if (!gl) gl = canvas.getContext('webgl', opts);
     if (!gl) return;
-    var vs = compile(gl.VERTEX_SHADER, VS), fs = compile(gl.FRAGMENT_SHADER, FS);
-    if (!vs || !fs) return;
-    prog = gl.createProgram();
-    gl.attachShader(prog, vs); gl.attachShader(prog, fs);
-    gl.linkProgram(prog);
-    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) { console.error('[watercolor] link error'); return; }
-    gl.useProgram(prog);
-    var buf = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); // one big triangle
-    var loc = gl.getAttribLocation(prog, 'a');
-    gl.enableVertexAttribArray(loc);
-    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-    function u(n) { return gl.getUniformLocation(prog, n); }
-    U = {
-      res: u('u_res'), time: u('u_time'), now: u('u_now'), clear: u('u_clear'),
-      trail: u('u_trail'), trailAge: u('u_trailAge'),
-      drops: u('u_drops'), dropsB: u('u_dropsB'), count: u('u_dropCount')
-    };
-    glOk = true;
+    texFmt = chooseFormat();
+    if (!texFmt) return;
+    if (!texFmt.float) { EVAP = 0.005; STEPS_PER_SEC = 60; } // 8-bit can't hold tiny changes
+
+    P.paper = program(FS_PAPER, ['u_size', 'u_css']);
+    P.init = program(FS_INIT, ['u_size', 'u_aspect']);
+    P.sim = program(FS_SIM, ['u_state', 'u_paper', 'u_texel', 'u_evap']);
+    P.stamp = program(FS_STAMP, ['u_state', 'u_paper', 'u_texel', 'u_aspect', 'u_a', 'u_b', 'u_r', 'u_pig', 'u_load', 'u_water', 'u_deposit', 'u_smudge', 'u_drop', 'u_seed']);
+    P.mix = program(FS_MIX, ['u_state', 'u_init', 'u_texel', 'u_k']);
+    P.display = program(FS_DISPLAY, ['u_state', 'u_res', 'u_simTexel', 'u_clear', 'u_pxScale']);
+    for (var k in P) if (!P[k]) return;
+
+    quad = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    simOK = true;
   }
 
-  initGL();
-  canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); glOk = false; }, false);
-  canvas.addEventListener('webglcontextrestored', function () { initGL(); resize(); }, false);
+  function bindTex(unit, tex) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); }
+  function draw(fbo, w, h) { gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, w, h); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+  function swap() { var t = stateA; stateA = stateB; stateB = t; }
+
+  function freeTargets() {
+    [paperT, initT, stateA, stateB].forEach(function (t) { if (t) { gl.deleteFramebuffer(t.fbo); gl.deleteTexture(t.tex); } });
+    paperT = initT = stateA = stateB = null;
+  }
+
+  // (Re)create the paper and the opening painting at the current size
+  function buildSim() {
+    freeTargets();
+    simW = Math.max(64, Math.round(Math.min(heroW * 0.6, 820)));
+    simH = Math.max(64, Math.round(simW * heroH / heroW));
+    var u8 = { internal: gl.RGBA, type: gl.UNSIGNED_BYTE };
+    paperT = target(simW, simH, u8);
+    initT = target(simW, simH, texFmt);
+    stateA = target(simW, simH, texFmt);
+    stateB = target(simW, simH, texFmt);
+
+    gl.useProgram(P.paper.p);
+    gl.uniform2f(P.paper.u.u_size, simW, simH);
+    gl.uniform2f(P.paper.u.u_css, heroW, heroH);
+    draw(paperT.fbo, simW, simH);
+
+    gl.useProgram(P.init.p);
+    gl.uniform2f(P.init.u.u_size, simW, simH);
+    gl.uniform1f(P.init.u.u_aspect, heroW / heroH);
+    draw(stateA.fbo, simW, simH);
+    draw(initT.fbo, simW, simH);
+
+    settledSaved = false;
+    // Let the opening wash bleed before the first frame; with reduced motion, let it dry fully
+    step(reduceMotion ? 900 : 140);
+    wake(reduceMotion ? 0.2 : 4.5);
+  }
+
+  function step(n) {
+    gl.useProgram(P.sim.p);
+    gl.uniform1i(P.sim.u.u_state, 0);
+    gl.uniform1i(P.sim.u.u_paper, 1);
+    gl.uniform2f(P.sim.u.u_texel, 1 / simW, 1 / simH);
+    gl.uniform1f(P.sim.u.u_evap, EVAP);
+    bindTex(1, paperT.tex);
+    for (var i = 0; i < n; i++) {
+      bindTex(0, stateA.tex);
+      draw(stateB.fbo, simW, simH);
+      swap();
+    }
+  }
+
+  function stamp(a, b, o) {
+    gl.useProgram(P.stamp.p);
+    var u = P.stamp.u;
+    gl.uniform1i(u.u_state, 0); gl.uniform1i(u.u_paper, 1);
+    gl.uniform2f(u.u_texel, 1 / simW, 1 / simH);
+    gl.uniform1f(u.u_aspect, heroW / heroH);
+    gl.uniform2f(u.u_a, a[0], a[1]); gl.uniform2f(u.u_b, b[0], b[1]);
+    gl.uniform1f(u.u_r, o.r);
+    gl.uniform3f(u.u_pig, o.pig[0], o.pig[1], o.pig[2]);
+    gl.uniform1f(u.u_load, o.load);
+    gl.uniform1f(u.u_water, o.water);
+    gl.uniform1f(u.u_deposit, o.deposit);
+    gl.uniform1f(u.u_smudge, o.smudge);
+    gl.uniform1f(u.u_drop, o.drop ? 1 : 0);
+    gl.uniform1f(u.u_seed, Math.random() * 50);
+    bindTex(0, stateA.tex); bindTex(1, paperT.tex);
+    draw(stateB.fbo, simW, simH);
+    swap();
+  }
+
+  function mixPass(srcTex, otherTex, k, dstFbo) {
+    gl.useProgram(P.mix.p);
+    gl.uniform1i(P.mix.u.u_state, 0); gl.uniform1i(P.mix.u.u_init, 1);
+    gl.uniform2f(P.mix.u.u_texel, 1 / simW, 1 / simH);
+    gl.uniform1f(P.mix.u.u_k, k);
+    bindTex(0, srcTex); bindTex(1, otherTex);
+    draw(dstFbo, simW, simH);
+  }
+  function mixToInit(k) { mixPass(stateA.tex, initT.tex, k, stateB.fbo); swap(); }
+  // Keep the dried opening painting so Reset returns to it, not to the wet first pass
+  function saveSettled() { mixPass(stateA.tex, paperT.tex, 0, initT.fbo); settledSaved = true; }
+
+  function display() {
+    gl.useProgram(P.display.p);
+    var u = P.display.u;
+    gl.uniform1i(u.u_state, 0);
+    gl.uniform2f(u.u_res, dispW, dispH);
+    gl.uniform2f(u.u_simTexel, 1 / simW, 1 / simH);
+    gl.uniform4f(u.u_clear, clearRect[0], clearRect[1], clearRect[2], clearRect[3]);
+    gl.uniform1f(u.u_pxScale, dispW / heroW);
+    bindTex(0, stateA.tex);
+    draw(null, dispW, dispH);
+  }
 
   // ---------------------------------------------------------------------------
-  // Sizing, text clear zone, splatters
+  // Size, headline clear zone, splatters
   // ---------------------------------------------------------------------------
+  var clearRect = [0.3, 0.55, 0.25, 0.2];
+
   function updateClearRect() {
     if (!clearEl) return;
     var h = hero.getBoundingClientRect(), r = clearEl.getBoundingClientRect();
     if (!h.width || !h.height) return;
-    var pad = 20;
-    var cx = (r.left + r.width / 2 - h.left) / h.width;
-    var cy = 1 - (r.top + r.height / 2 - h.top) / h.height;
-    clearRect = [cx, cy, (r.width / 2 + pad) / h.width, (r.height / 2 + pad) / h.height];
+    var pad = 16;
+    clearRect = [(r.left + r.width / 2 - h.left) / h.width, 1 - (r.top + r.height / 2 - h.top) / h.height,
+      (r.width / 2 + pad) / h.width, (r.height / 2 + pad) / h.height];
   }
 
+  var builtW = 0, builtH = 0;
   function resize() {
     var r = hero.getBoundingClientRect();
     heroW = Math.max(1, r.width); heroH = Math.max(1, r.height);
-    var s = renderScale * Math.min(window.devicePixelRatio || 1, 1.5);
-    var maxW = 1700;
-    if (heroW * s > maxW) s = maxW / heroW;
-    canvas.width = Math.max(1, Math.round(heroW * s));
-    canvas.height = Math.max(1, Math.round(heroH * s));
-    if (glOk) gl.viewport(0, 0, canvas.width, canvas.height);
+    var s = Math.min(window.devicePixelRatio || 1, 1.5);
+    if (heroW * s > 2400) s = 2400 / heroW;
+    dispW = canvas.width = Math.max(2, Math.round(heroW * s));
+    dispH = canvas.height = Math.max(2, Math.round(heroH * s));
     updateClearRect();
     drawSplatters();
-    if (!glOk) drawFallback();
+    if (!simOK) { drawFallback(); return; }
+    // Repaint only when the shape really changes (not when a phone's address bar slides)
+    var changed = !builtW || Math.abs(heroW - builtW) / builtW > 0.12 || Math.abs(heroH - builtH) / builtH > 0.25;
+    if (changed) { builtW = heroW; builtH = heroH; buildSim(); }
+    display();
   }
 
-  // Seeded RNG so splatters land in the same places after a resize
   function rng(seed) {
     return function () {
       seed |= 0; seed = seed + 0x6D2B79F5 | 0;
@@ -285,6 +461,7 @@
     };
   }
 
+  // Flicked-brush splatters near the painted edges, fixed to the paper
   function drawSplatters() {
     if (!splatterCanvas) return;
     var ctx = splatterCanvas.getContext('2d');
@@ -293,66 +470,241 @@
     splatterCanvas.height = Math.round(heroH * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, heroW, heroH);
-
     var rand = rng(20261203);
-    var palette = [[182, 90, 56], [154, 66, 37], [40, 54, 89], [60, 77, 115], [220, 155, 106]];
-    var count = heroW < 768 ? 14 : 28;
-
-    for (var i = 0; i < count; i++) {
-      var right = i % 2 === 0;
-      var x = (right ? 0.84 + rand() * 0.14 : 0.02 + rand() * 0.14) * heroW;
-      var y = (0.08 + rand() * 0.84) * heroH;
-      var c = palette[Math.floor(rand() * palette.length)];
-      var r0 = 1.2 + Math.pow(rand(), 2) * 4.5;
-      var a = 0.28 + rand() * 0.4;
-      blot(ctx, x, y, r0, c, a, rand);
-      // a few satellite specks thrown off in one direction, like a flicked brush
-      if (rand() < 0.45) {
-        var ang = rand() * Math.PI * 2, n = 1 + Math.floor(rand() * 3);
-        for (var k = 1; k <= n; k++) {
-          var dist = r0 * (2.2 + k * 1.6 + rand());
-          blot(ctx, x + Math.cos(ang) * dist, y + Math.sin(ang) * dist, Math.max(0.5, r0 * (0.45 - k * 0.1)), c, a * 0.85, rand);
+    var sienna = [168, 74, 44], indigo = [40, 54, 89], terra = [140, 58, 34];
+    var groups = [
+      // x, y (fractions of the hero), spread in px, count, colours
+      [0.955, 0.13, 26, 4, [indigo]], [0.93, 0.27, 40, 6, [sienna, terra]], [0.965, 0.42, 30, 4, [sienna]],
+      [0.9, 0.52, 22, 3, [sienna]], [0.035, 0.63, 30, 4, [indigo, sienna]], [0.06, 0.88, 26, 3, [indigo]],
+      [0.94, 0.78, 26, 3, [sienna]]
+    ];
+    var narrow = heroW < 768;
+    groups.forEach(function (g) {
+      var n = narrow ? Math.ceil(g[3] / 2) : g[3];
+      for (var i = 0; i < n; i++) {
+        var c = g[4][Math.floor(rand() * g[4].length)];
+        var x = g[0] * heroW + (rand() - 0.5) * g[2] * 2, y = g[1] * heroH + (rand() - 0.5) * g[2] * 2;
+        var r0 = 1.2 + Math.pow(rand(), 2.2) * (narrow ? 3.5 : 5.5);
+        blot(ctx, x, y, r0, c, 0.55 + rand() * 0.35, rand);
+        if (rand() < 0.4) {
+          var ang = rand() * Math.PI * 2;
+          blot(ctx, x + Math.cos(ang) * r0 * 3, y + Math.sin(ang) * r0 * 3, Math.max(0.6, r0 * 0.35), c, 0.6, rand);
         }
       }
-    }
+    });
   }
 
-  // One dried droplet: slightly irregular outline, pigment pooled at the rim
   function blot(ctx, x, y, r, c, a, rand) {
-    var pts = 14, i;
+    var pts = 14;
     ctx.beginPath();
-    for (i = 0; i <= pts; i++) {
-      var th = (i / pts) * Math.PI * 2;
-      var rr = r * (0.9 + rand() * 0.2);
+    for (var i = 0; i <= pts; i++) {
+      var th = (i / pts) * Math.PI * 2, rr = r * (0.9 + rand() * 0.2);
       var px = x + Math.cos(th) * rr, py = y + Math.sin(th) * rr * 0.92;
       if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
     }
     ctx.closePath();
-    var g = ctx.createRadialGradient(x, y, 0, x, y, r);
-    var rgb = c[0] + ',' + c[1] + ',' + c[2];
-    g.addColorStop(0, 'rgba(' + rgb + ',' + (a * 0.6).toFixed(3) + ')');
-    g.addColorStop(0.75, 'rgba(' + rgb + ',' + (a * 0.8).toFixed(3) + ')');
+    var g = ctx.createRadialGradient(x, y, 0, x, y, r), rgb = c.join(',');
+    g.addColorStop(0, 'rgba(' + rgb + ',' + (a * 0.65).toFixed(3) + ')');
+    g.addColorStop(0.8, 'rgba(' + rgb + ',' + (a * 0.85).toFixed(3) + ')');
     g.addColorStop(1, 'rgba(' + rgb + ',' + a.toFixed(3) + ')');
-    ctx.fillStyle = g;
-    ctx.fill();
+    ctx.fillStyle = g; ctx.fill();
   }
 
-  // Static 2D fallback when WebGL isn't available
+  // Static picture when WebGL isn't available
   function drawFallback() {
     var ctx = canvas.getContext('2d');
     if (!ctx) return;
     var w = canvas.width, h = canvas.height;
     ctx.fillStyle = '#F5EFE6'; ctx.fillRect(0, 0, w, h);
     ctx.globalCompositeOperation = 'multiply';
-    [[0.02, 0.36, 0.28, '182,90,56', 0.34], [0.02, 0.76, 0.22, '40,54,89', 0.34],
-     [0.96, 0.2, 0.26, '220,155,106', 0.36], [0.97, 0.44, 0.17, '40,54,89', 0.38]].forEach(function (b) {
+    [[0.0, 0.3, 0.2, '182,90,56', 0.5], [0.0, 0.6, 0.12, '40,54,89', 0.45], [0.0, 0.95, 0.12, '40,54,89', 0.4],
+     [1.0, 0.1, 0.24, '220,155,106', 0.5], [1.0, 0.0, 0.14, '182,90,56', 0.55], [1.0, 0.22, 0.08, '40,54,89', 0.5]].forEach(function (b) {
       var g = ctx.createRadialGradient(b[0] * w, b[1] * h, 0, b[0] * w, b[1] * h, b[2] * w);
-      g.addColorStop(0, 'rgba(' + b[3] + ',' + b[4] + ')');
-      g.addColorStop(1, 'rgba(' + b[3] + ',0)');
+      g.addColorStop(0, 'rgba(' + b[3] + ',' + b[4] + ')'); g.addColorStop(1, 'rgba(' + b[3] + ',0)');
       ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
     });
     ctx.globalCompositeOperation = 'source-over';
   }
+
+  // ---------------------------------------------------------------------------
+  // Brush
+  // ---------------------------------------------------------------------------
+  var PIGMENTS = { sienna: [1, 0, 0], indigo: [0, 1, 0], ochre: [0, 0, 1], water: [0, 0, 0] };
+  var brushName = 'sienna';
+  var stroke = null;
+  var BRUSH_PX = 20;
+
+  function toUV(e) {
+    var r = hero.getBoundingClientRect();
+    return [(e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height];
+  }
+  function blocked(t) { return !!t.closest('a, button, input, textarea, select, label, nav, h1, p, [data-wc-ui]'); }
+
+  function dropAt(uv, name) {
+    if (!simOK) return;
+    var water = name === 'water';
+    stamp(uv, uv, {
+      r: (water ? 46 : 38 + Math.random() * 16) / heroH,
+      pig: PIGMENTS[name], load: 1, water: water ? 1.0 : 0.95,
+      deposit: water ? 0 : 0.5, smudge: 0, drop: true
+    });
+    wake(9);
+  }
+
+  function paintSegment(a, b, dist) {
+    if (!simOK) return;
+    var water = brushName === 'water';
+    var load = Math.max(0.12, Math.exp(-stroke.len * 1.3));   // the brush runs dry along the stroke
+    stroke.len += dist;
+    var moving = dist > 0.0005;
+    stamp(a, b, {
+      // taper in at the start of a stroke, slimmer when the brush moves fast
+      r: BRUSH_PX / heroH * (0.75 + 0.25 * load) * (0.45 + 0.55 * Math.min(1, stroke.len / 0.05)) * (1 - Math.min(dist * 6, 0.35)),
+      pig: PIGMENTS[brushName], load: load,
+      water: water ? 0.75 : 0.2 + 0.55 * load,
+      deposit: water ? 0 : (moving ? 0.1 : 0.015) * (0.4 + 0.6 * load),
+      smudge: water ? 0.6 : 0.4, drop: false
+    });
+    wake(9);
+  }
+
+  hero.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0 || blocked(e.target)) return;
+    var uv = toUV(e);
+    if (e.pointerType === 'touch') { stroke = { touch: true, start: uv, t: performance.now(), x: e.clientX, y: e.clientY }; return; }
+    e.preventDefault();                                   // no text selection while painting
+    try { hero.setPointerCapture(e.pointerId); } catch (err) {}
+    stroke = { last: uv, len: 0, moved: 0, startPx: [e.clientX, e.clientY], queue: [] };
+  });
+
+  hero.addEventListener('pointermove', function (e) {
+    moveCursor(e);
+    if (!stroke || stroke.touch) return;
+    stroke.moved = Math.max(stroke.moved, Math.hypot(e.clientX - stroke.startPx[0], e.clientY - stroke.startPx[1]));
+    if (stroke.moved < 4) return;
+    stroke.queue.push(toUV(e));
+    wake(9);
+  });
+
+  function endStroke(e) {
+    if (!stroke) return;
+    if (stroke.touch) {
+      var quick = performance.now() - stroke.t < 400 && Math.hypot(e.clientX - stroke.x, e.clientY - stroke.y) < 10;
+      if (quick && e.type === 'pointerup') dropAt(stroke.start, brushName);
+    } else if (stroke.moved < 4 && e.type === 'pointerup') {
+      dropAt(stroke.last, brushName);                     // a click without dragging: a pigment drop
+    } else {
+      flushStroke();
+    }
+    stroke = null;
+  }
+  hero.addEventListener('pointerup', endStroke);
+  hero.addEventListener('pointercancel', endStroke);
+
+  function flushStroke() {
+    if (!stroke || stroke.touch || !stroke.queue.length) return;
+    var asp = heroW / heroH;
+    var q = stroke.queue; stroke.queue = [];
+    var every = Math.max(1, Math.ceil(q.length / 6));     // at most ~6 dabs per frame
+    for (var i = every - 1; ; i += every) {
+      var b = q[Math.min(i, q.length - 1)], a = stroke.last;
+      paintSegment(a, b, Math.hypot((b[0] - a[0]) * asp, b[1] - a[1]));
+      stroke.last = b;
+      if (i >= q.length - 1) break;
+    }
+  }
+
+  // Brush outline that follows the cursor
+  function moveCursor(e) {
+    if (!cursorEl || e.pointerType !== 'mouse') return;
+    cursorEl.style.opacity = blocked(e.target) ? '0' : '1';
+    var r = hero.getBoundingClientRect();
+    cursorEl.style.transform = 'translate(' + (e.clientX - r.left - BRUSH_PX) + 'px,' + (e.clientY - r.top - BRUSH_PX) + 'px)';
+  }
+  hero.addEventListener('pointerleave', function () { if (cursorEl) cursorEl.style.opacity = '0'; });
+  if (cursorEl) cursorEl.style.width = cursorEl.style.height = BRUSH_PX * 2 + 'px';
+
+  // Controls
+  var swatches = Array.prototype.slice.call(hero.querySelectorAll('[data-wc-brush]'));
+  function selectBrush(name) {
+    brushName = name;
+    swatches.forEach(function (s) {
+      var on = s.getAttribute('data-wc-brush') === name;
+      s.setAttribute('aria-checked', on ? 'true' : 'false');
+      s.tabIndex = on ? 0 : -1;
+    });
+    if (cursorEl) cursorEl.setAttribute('data-brush', name);
+  }
+  swatches.forEach(function (s, i) {
+    s.addEventListener('click', function () { selectBrush(s.getAttribute('data-wc-brush')); });
+    s.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      var n = swatches[(i + d + swatches.length) % swatches.length];
+      n.focus(); selectBrush(n.getAttribute('data-wc-brush'));
+    });
+  });
+  selectBrush('sienna');
+
+  var btnDrop = document.getElementById('wc-drop');
+  if (btnDrop) btnDrop.addEventListener('click', function () {
+    var left = Math.random() < 0.5, names = ['sienna', 'indigo', 'ochre'];
+    dropAt([left ? 0.03 + Math.random() * 0.12 : 0.85 + Math.random() * 0.12, 0.15 + Math.random() * 0.7],
+      names[Math.floor(Math.random() * 3)]);
+  });
+
+  var resetFrames = 0;
+  var btnReset = document.getElementById('wc-reset');
+  if (btnReset) btnReset.addEventListener('click', function () { resetFrames = 40; wake(settledSaved ? 1.5 : 6); });
+
+  // ---------------------------------------------------------------------------
+  // Loop: runs only while paint is wet (or resetting), on screen, with the tab visible
+  // ---------------------------------------------------------------------------
+  var activeUntil = 0, running = false, inView = true, last = 0, acc = 0;
+
+  function now() { return performance.now() / 1000; }
+  function wake(seconds) {
+    activeUntil = Math.max(activeUntil, now() + seconds);
+    start();
+  }
+  function start() {
+    if (running || !simOK || !inView || document.hidden) return;
+    running = true; last = performance.now(); acc = 0;
+    requestAnimationFrame(frame);
+  }
+
+  function frame(ms) {
+    if (!running) return;
+    if (!inView || document.hidden || !simOK) { running = false; return; }
+    var dt = Math.min((ms - last) / 1000, 0.05);
+    last = ms;
+
+    if (stroke && !stroke.touch) flushStroke();
+    if (resetFrames > 0) {
+      mixToInit(resetFrames === 1 ? 1 : 0.1);
+      resetFrames--;
+    }
+    acc += dt * STEPS_PER_SEC;
+    var n = Math.min(Math.floor(acc), 8);
+    acc -= n;
+    if (n > 0) step(n);
+    display();
+
+    if (now() > activeUntil && !stroke && resetFrames === 0) {
+      if (!settledSaved) saveSettled();
+      running = false;
+      return;
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Boot
+  // ---------------------------------------------------------------------------
+  initGL();
+  canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); simOK = false; running = false; }, false);
+  canvas.addEventListener('webglcontextrestored', function () { initGL(); builtW = 0; resize(); }, false);
 
   var resizeQueued = false;
   function queueResize() {
@@ -362,159 +714,15 @@
   }
   window.addEventListener('resize', queueResize);
   if ('ResizeObserver' in window) new ResizeObserver(queueResize).observe(hero);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateClearRect);
-  resize();
-
-  // ---------------------------------------------------------------------------
-  // Interaction
-  // ---------------------------------------------------------------------------
-  function toUV(e) {
-    var r = hero.getBoundingClientRect();
-    return [(e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height];
-  }
-
-  hero.addEventListener('pointermove', function (e) {
-    if (e.pointerType === 'touch') return; // on touch, a finger moving is a scroll, not a brush
-    var p = toUV(e), t = now();
-    if (!ptr.has || t - ptr.t > 0.15) { // first move, or a pause: no velocity jolt
-      ptr.has = true; ptr.x = p[0]; ptr.y = p[1]; ptr.t = t; ptr.vx = ptr.vy = 0;
-      return;
-    }
-    var dt = Math.max(t - ptr.t, 1 / 240);
-    var vx = (p[0] - ptr.x) / dt, vy = (p[1] - ptr.y) / dt;
-    var m = Math.hypot(vx, vy), MAXV = 2.2;
-    if (m > MAXV) { vx *= MAXV / m; vy *= MAXV / m; }
-    var k = 1 - Math.exp(-dt * 18);   // smoothing that doesn't depend on event rate
-    ptr.vx += (vx - ptr.vx) * k; ptr.vy += (vy - ptr.vy) * k;
-    ptr.x = p[0]; ptr.y = p[1]; ptr.t = t;
-  });
-  hero.addEventListener('pointerleave', function () { ptr.has = false; });
-
-  function spawnDrop(x, y) {
-    var t = now();
-    drops.push({ x: x, y: y, born: t, color: nextColor, seed: Math.random() * 100, size: 0.08 + Math.random() * 0.06, fadeStart: -1 });
-    nextColor = (nextColor + 1) % 3;
-    var active = drops.filter(function (d) { return d.fadeStart < 0; });
-    if (active.length > MAX_ACTIVE_DROPS) active[0].fadeStart = t; // oldest fades out gently
-    while (drops.length > MAX_DROPS) drops.shift();
-  }
-
-  hero.addEventListener('click', function (e) {
-    if (e.target.closest('a, button, input, textarea, select, label, nav')) return;
-    var sel = window.getSelection && String(window.getSelection());
-    if (sel) return; // the visitor was selecting text
-    var p = toUV(e);
-    spawnDrop(p[0], p[1]);
-  });
-
-  var btnDrop = document.getElementById('wc-drop');
-  var btnFlow = document.getElementById('wc-flow');
-  var flowLabel = document.getElementById('wc-flow-label');
-  var btnReset = document.getElementById('wc-reset');
-
-  if (btnDrop) btnDrop.addEventListener('click', function () {
-    // land on the painted edges, away from the text
-    var left = Math.random() < 0.5;
-    spawnDrop(left ? 0.04 + Math.random() * 0.2 : 0.74 + Math.random() * 0.22, 0.2 + Math.random() * 0.6);
-  });
-  if (btnFlow) {
-    if (reduceMotion) btnFlow.hidden = true;
-    btnFlow.addEventListener('click', function () {
-      var fluid = targetFlow < 1.5;
-      targetFlow = fluid ? 2.6 : 1;
-      if (flowLabel) flowLabel.textContent = fluid ? 'Fluid' : 'Calm';
-      btnFlow.setAttribute('aria-pressed', fluid ? 'true' : 'false');
-    });
-  }
-  if (btnReset) btnReset.addEventListener('click', function () {
-    var t = now();
-    drops.forEach(function (d) { if (d.fadeStart < 0) d.fadeStart = t; });
-  });
-
-  // ---------------------------------------------------------------------------
-  // Loop (paused when off screen / tab hidden)
-  // ---------------------------------------------------------------------------
-  var dropA = new Float32Array(MAX_DROPS * 4), dropB = new Float32Array(MAX_DROPS * 4);
-  var trailA = new Float32Array(TRAIL_LEN * 4), trailAge = new Float32Array(TRAIL_LEN);
-  var last = performance.now(), running = false, inView = true;
-  var perfSum = 0, perfN = 0;
-
-  function frame(ms) {
-    if (!running) return;
-    var dt = Math.min((ms - last) / 1000, 0.05);
-    var rawDt = (ms - last) / 1000;
-    last = ms;
-    var t = now();
-
-    flow += (targetFlow - flow) * (1 - Math.exp(-dt * 2.5));
-    if (!reduceMotion) simTime += dt * flow;
-
-    // brush trail sampling
-    if (ptr.has && t - lastTrailT > 0.035 && Math.hypot(ptr.vx, ptr.vy) > 0.03) {
-      trail.push({ x: ptr.x, y: ptr.y, vx: ptr.vx, vy: ptr.vy, t: t });
-      if (trail.length > TRAIL_LEN) trail.shift();
-      lastTrailT = t;
-    }
-    // ease velocity to rest when the cursor stops sending events
-    if (ptr.has && t - ptr.t > 0.05) { var dk = Math.exp(-dt * 10); ptr.vx *= dk; ptr.vy *= dk; }
-
-    // retire drops that have finished fading
-    for (var i = drops.length - 1; i >= 0; i--) {
-      if (drops[i].fadeStart >= 0 && t - drops[i].fadeStart > 1.5) drops.splice(i, 1);
-    }
-
-    if (glOk) {
-      for (i = 0; i < MAX_DROPS; i++) {
-        var d = drops[i];
-        if (d) {
-          dropA.set([d.x, d.y, d.born, d.color], i * 4);
-          dropB.set([d.seed, d.size, d.fadeStart, 0], i * 4);
-        } else {
-          dropA.set([-10, -10, 0, 0], i * 4); dropB.set([0, 0, -1, 0], i * 4);
-        }
-      }
-      for (i = 0; i < TRAIL_LEN; i++) {
-        var s = trail[i];
-        if (s && t - s.t < 3) { trailA.set([s.x, s.y, s.vx, s.vy], i * 4); trailAge[i] = t - s.t; }
-        else { trailA.set([-10, -10, 0, 0], i * 4); trailAge[i] = -1; }
-      }
-      gl.uniform2f(U.res, canvas.width, canvas.height);
-      gl.uniform1f(U.time, simTime);
-      gl.uniform1f(U.now, t);
-      gl.uniform4f(U.clear, clearRect[0], clearRect[1], clearRect[2], clearRect[3]);
-      gl.uniform4fv(U.trail, trailA);
-      gl.uniform1fv(U.trailAge, trailAge);
-      gl.uniform4fv(U.drops, dropA);
-      gl.uniform4fv(U.dropsB, dropB);
-      gl.uniform1i(U.count, drops.length);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-
-      // Adaptive quality: if frames are consistently slow, render the wash smaller
-      if (rawDt > 0 && rawDt < 0.5) { perfSum += rawDt; perfN++; }
-      if (perfN >= 60) {
-        if (perfSum / perfN > 0.026 && renderScale > 0.38) { renderScale *= 0.82; resize(); }
-        perfSum = 0; perfN = 0;
-      }
-    }
-    requestAnimationFrame(frame);
-  }
-
-  function setRunning() {
-    var should = inView && !document.hidden && glOk;
-    if (should && !running) {
-      running = true; last = performance.now(); perfSum = 0; perfN = 0;
-      requestAnimationFrame(frame);
-    } else if (!should) {
-      running = false;
-    }
-  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { updateClearRect(); if (simOK) display(); });
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
-      inView = entries[0].isIntersecting; setRunning();
+      inView = entries[0].isIntersecting;
+      if (inView && now() < activeUntil) start();
     }).observe(hero);
   }
-  document.addEventListener('visibilitychange', setRunning);
-  canvas.addEventListener('webglcontextrestored', setRunning);
-  setRunning();
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && now() < activeUntil) start(); });
+
+  resize();
 })();
