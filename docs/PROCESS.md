@@ -173,7 +173,7 @@ The first version looked more like a campaign page than something to read. An ar
 ## Update — 3 December 2026: watercolor hero
 
 **What changed**
-- The homepage hero's landscape photo (`wide.webp`, now in `archive/assets/images/home-hero-wide.webp`) is replaced by a watercolor painting on cold-press paper: burnt sienna, ochre and indigo washes bleeding into each other along the left and right edges, with splatters. The code is in `assets/home/watercolor-hero.js`.
+- The homepage hero's landscape photo (`wide.webp`, now in `archive/assets/images/home-hero-wide.webp`) is replaced by a watercolor painting on cold-press paper: burnt sienna, ochre and indigo washes bleeding into each other in the top-left corner and from the top-right down to the middle, with splatters. The code is in `assets/home/watercolor-hero.js`.
 - Visitors can paint on it. Click and drag paints with a wet round brush; a click (or a tap on a phone) drops a loaded bloom of paint. Swatches pick sienna, indigo, ochre or clear water, and Reset brings back the opening painting.
 - Hero text switched from white to dark ink (#262422 / #484440) so it reads on paper.
 

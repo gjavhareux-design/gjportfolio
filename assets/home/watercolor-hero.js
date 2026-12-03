@@ -95,15 +95,12 @@
     '  float xr=A;',
     '  float load=0.55+0.9*fbm(p*2.6+2.0);',             // uneven pigment load inside each wash
     '  float S=0.0,I=0.0,O=0.0;',
-    // left: peach halo, sienna body, indigo running in below it, indigo + sienna at the bottom
-    '  O+=0.20*blob(p,vec2(0.02,0.64),vec2(0.25*Ar,0.40),0.55,1.0);',
-    '  S+=0.12*blob(p,vec2(0.0,0.66),vec2(0.21*Ar,0.36),0.5,2.0);',
-    '  S+=0.52*blob(p,vec2(-0.02*Ar,0.70),vec2(0.13*Ar,0.24),0.45,3.0)*load;',
-    '  I+=0.6*blob(p,vec2(-0.005*Ar,0.41),vec2(0.10*Ar,0.15),0.5,4.0)*load;',
-    '  S+=0.16*blob(p,vec2(0.0,0.47),vec2(0.12*Ar,0.12),0.55,5.0);',
-    '  S+=0.22*blob(p,vec2(0.0,0.07),vec2(0.10*Ar,0.17),0.5,6.0)*load;',
-    '  I+=0.55*blob(p,vec2(0.0,-0.02),vec2(0.08*Ar,0.14),0.5,7.0)*load;',
-    '  O+=0.16*blob(p,vec2(0.0,0.10),vec2(0.14*Ar,0.22),0.55,8.0);',
+    // top-left corner: peach halo, sienna body, indigo running into it from below
+    '  O+=0.20*blob(p,vec2(0.0,0.9),vec2(0.24*Ar,0.34),0.55,1.0);',
+    '  S+=0.12*blob(p,vec2(0.0,0.92),vec2(0.2*Ar,0.29),0.5,2.0);',
+    '  S+=0.52*blob(p,vec2(-0.02*Ar,0.95),vec2(0.13*Ar,0.21),0.45,3.0)*load;',
+    '  I+=0.55*blob(p,vec2(-0.01*Ar,0.71),vec2(0.085*Ar,0.11),0.5,4.0)*load;',
+    '  S+=0.16*blob(p,vec2(0.0,0.74),vec2(0.11*Ar,0.1),0.55,5.0);',
     // right: big peach/sienna from the top, indigo core, peach taper, sienna at the bottom
     '  O+=0.24*blob(p,vec2(xr,0.84),vec2(0.25*Ar,0.48),0.55,9.0);',
     '  S+=0.13*blob(p,vec2(xr,0.84),vec2(0.21*Ar,0.42),0.5,10.0);',
@@ -111,8 +108,6 @@
     '  I+=0.62*blob(p,vec2(xr-0.012*Ar,0.79),vec2(0.065*Ar,0.12),0.5,12.0)*load;',
     '  S+=0.15*blob(p,vec2(xr,0.52),vec2(0.085*Ar,0.20),0.55,13.0);',
     '  O+=0.14*blob(p,vec2(xr,0.45),vec2(0.10*Ar,0.26),0.55,14.0);',
-    '  S+=0.34*blob(p,vec2(xr,0.04),vec2(0.085*Ar,0.15),0.5,15.0)*load;',
-    '  O+=0.15*blob(p,vec2(xr,0.10),vec2(0.12*Ar,0.22),0.55,16.0);',
     '  S*=1.0-0.75*smoothstep(0.08,0.3,I); O*=1.0-0.8*smoothstep(0.08,0.3,I);',  // indigo pushes the warm colours aside
     '  vec3 c=vec3(S,I,O);',
     '  float any=max(max(S,I),O);',
@@ -475,8 +470,7 @@
     var groups = [
       // x, y (fractions of the hero), spread in px, count, colours
       [0.955, 0.13, 26, 4, [indigo]], [0.93, 0.27, 40, 6, [sienna, terra]], [0.965, 0.42, 30, 4, [sienna]],
-      [0.9, 0.52, 22, 3, [sienna]], [0.035, 0.63, 30, 4, [indigo, sienna]], [0.06, 0.88, 26, 3, [indigo]],
-      [0.94, 0.78, 26, 3, [sienna]]
+      [0.9, 0.52, 22, 3, [sienna]], [0.04, 0.38, 26, 4, [indigo, sienna]], [0.17, 0.12, 22, 3, [sienna]]
     ];
     var narrow = heroW < 768;
     groups.forEach(function (g) {
@@ -517,7 +511,7 @@
     var w = canvas.width, h = canvas.height;
     ctx.fillStyle = '#F5EFE6'; ctx.fillRect(0, 0, w, h);
     ctx.globalCompositeOperation = 'multiply';
-    [[0.0, 0.3, 0.2, '182,90,56', 0.5], [0.0, 0.6, 0.12, '40,54,89', 0.45], [0.0, 0.95, 0.12, '40,54,89', 0.4],
+    [[0.0, 0.05, 0.2, '182,90,56', 0.5], [0.0, 0.3, 0.1, '40,54,89', 0.45],
      [1.0, 0.1, 0.24, '220,155,106', 0.5], [1.0, 0.0, 0.14, '182,90,56', 0.55], [1.0, 0.22, 0.08, '40,54,89', 0.5]].forEach(function (b) {
       var g = ctx.createRadialGradient(b[0] * w, b[1] * h, 0, b[0] * w, b[1] * h, b[2] * w);
       g.addColorStop(0, 'rgba(' + b[3] + ',' + b[4] + ')'); g.addColorStop(1, 'rgba(' + b[3] + ',0)');
