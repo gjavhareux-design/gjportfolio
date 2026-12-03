@@ -4,7 +4,7 @@
  * This is a small paint simulation, not an animation. Three things live on the GPU:
  *   paper   fibre height and how easily water soaks along the fibres (made once)
  *   state   per pixel: amount of sienna, indigo, ochre pigment (rgb) and water (a)
- *   init    the opening painting, kept so "Reset" can bring it back
+ *   blank   empty paper, which Reset fades back to
  *
  * Every simulation step:
  *   - water spreads to neighbours, but only crosses onto dry paper where there is enough of it,
@@ -25,8 +25,10 @@
  *   colour swatches     sienna, indigo, ochre, or clear water (lifts and blends what's there)
  *
  * The loop only runs while something is wet, the hero is on screen and the tab is visible.
- * Opening: once the preloader has gone, pigment is dropped onto the paper drop by drop; each
- * bloom spreads, neighbouring blooms blend while wet, and dries into its final shape (~8 s). It plays for every visitor.
+ * Opening: once the preloader has gone, a new random painting is made on every visit from
+ * ordinary pigment drops (the same drops a click makes), landing one after another in the
+ * top-left corner and down the top-right edge; they spread, blend while wet and dry.
+ * Reset fades the paint away and drops a new painting.
  */
 (function () {
   'use strict';
@@ -69,50 +71,6 @@
     '  }',
     '  float perm=clamp(0.28+0.5*fbm(px*0.05+7.3)+0.35*f,0.0,1.0);',
     '  gl_FragColor=vec4(tooth,perm,0.0,1.0);',
-    '}'
-  ].join('\n');
-
-  // Opening painting, laid out after the reference: blooms on the left and right edges,
-  // sienna and ochre running into indigo while still wet.
-  var FS_INIT = NOISE + [
-    'uniform vec2 u_size;',
-    'uniform float u_aspect;',
-    'vec2 W;',                                           // shared warp so washes look poured, not round
-    'float n2(vec2 p){return noise(p)*0.67+noise(p*2.1+5.3)*0.33;}',
-    'float blob(vec2 p, vec2 c, vec2 r, float rag, float seed){',
-    '  vec2 q=p+W+(vec2(noise(p*3.3+seed),noise(p*3.3+seed+3.1))-0.5)*0.10;',
-    '  float d=length((q-c)/r);',
-    '  float w=(n2(p*6.5+seed*1.7)-0.5)*rag+(noise(p*22.0+seed)-0.5)*0.12;',
-    '  float sd=(d+w-1.0)*min(r.x,r.y);',                  // signed distance in screen-height units
-    '  return 1.0-smoothstep(-0.012,0.0,sd);',
-    '}',
-    'void main(){',
-    '  vec2 uv=gl_FragCoord.xy/u_size;',
-    '  float A=u_aspect; float Ar=min(A,1.9);',
-    '  vec2 p=vec2(uv.x*A,uv.y);',
-    '  W=(vec2(fbm(p*1.4+11.0),fbm(p*1.4+23.0))-0.5)*0.34;',
-    '  float xr=A;',
-    '  float load=0.55+0.9*fbm(p*2.6+2.0);',             // uneven pigment load inside each wash
-    '  float S=0.0,I=0.0,O=0.0;',
-    // top-left corner: peach halo, sienna body, indigo running into it from below
-    '  O+=0.20*blob(p,vec2(0.0,0.9),vec2(0.24*Ar,0.34),0.55,1.0);',
-    '  S+=0.12*blob(p,vec2(0.0,0.92),vec2(0.2*Ar,0.29),0.5,2.0);',
-    '  S+=0.52*blob(p,vec2(-0.02*Ar,0.95),vec2(0.13*Ar,0.21),0.45,3.0)*load;',
-    '  I+=0.55*blob(p,vec2(-0.01*Ar,0.71),vec2(0.085*Ar,0.11),0.5,4.0)*load;',
-    '  S+=0.16*blob(p,vec2(0.0,0.74),vec2(0.11*Ar,0.1),0.55,5.0);',
-    // right: big peach/sienna from the top, indigo core, peach taper, sienna at the bottom
-    '  O+=0.24*blob(p,vec2(xr,0.84),vec2(0.25*Ar,0.48),0.55,9.0);',
-    '  S+=0.13*blob(p,vec2(xr,0.84),vec2(0.21*Ar,0.42),0.5,10.0);',
-    '  S+=0.52*blob(p,vec2(xr+0.01*Ar,1.0),vec2(0.12*Ar,0.21),0.45,11.0)*load;',
-    '  I+=0.62*blob(p,vec2(xr-0.012*Ar,0.79),vec2(0.065*Ar,0.12),0.5,12.0)*load;',
-    '  S+=0.15*blob(p,vec2(xr,0.52),vec2(0.085*Ar,0.20),0.55,13.0);',
-    '  O+=0.14*blob(p,vec2(xr,0.45),vec2(0.10*Ar,0.26),0.55,14.0);',
-    '  S*=1.0-0.75*smoothstep(0.08,0.3,I); O*=1.0-0.8*smoothstep(0.08,0.3,I);',  // indigo pushes the warm colours aside
-    '  vec3 c=vec3(S,I,O);',
-    '  float any=max(max(S,I),O);',
-    '  float w=smoothstep(0.01,0.08,any)*(0.24+0.14*fbm(p*4.0+30.0));',      // painted wet
-    '  w+=0.3*smoothstep(0.66,0.8,fbm(p*4.5+41.0))*step(0.08,any);',          // extra-wet pools: they bloom as it dries
-    '  gl_FragColor=vec4(c,w);',
     '}'
   ].join('\n');
 
@@ -193,42 +151,6 @@
   var FS_MIX = 'precision highp float;uniform sampler2D u_state;uniform sampler2D u_init;uniform vec2 u_texel;uniform float u_k;' +
     'void main(){vec2 uv=gl_FragCoord.xy*u_texel;gl_FragColor=mix(texture2D(u_state,uv),texture2D(u_init,uv),u_k);}';
 
-  // Opening animation: pigment is dropped onto the paper as a handful of drops, one after another.
-  // Each drop lands as a small dot and blooms outward with a crisp wet edge (fast at first, then
-  // slowing). A bloom carries the opening painting's pigment for wherever it reaches, so where
-  // neighbouring drops meet, their wet colours run into each other; the simulation then dries it.
-  var FS_REVEAL = NOISE + [
-    'uniform sampler2D u_state;',
-    'uniform sampler2D u_init;',
-    'uniform vec2 u_texel;',
-    'uniform float u_aspect;',
-    'uniform float u_t;',            // seconds since the opening started
-    'uniform vec4 u_dropsR[16];',    // uv x, uv y, start time, max radius (height units)
-    'uniform int u_countR;',
-    'void main(){',
-    '  vec2 uv=gl_FragCoord.xy*u_texel;',
-    '  vec2 asp=vec2(u_aspect,1.0); vec2 p=uv*asp;',
-    '  float m=0.0, band=0.0;',
-    '  for(int k=0;k<16;k++){',
-    '    if(k>=u_countR) break;',
-    '    vec4 d=u_dropsR[k];',
-    '    float age=u_t-d.z; if(age<0.0) continue;',
-    '    float grow=1.0-exp(-age*1.25);',
-    '    float r=d.w*(0.05+0.95*grow);',
-    '    float dist=length(p-d.xy*asp);',
-    '    dist+=(fbm(p*5.0+float(k)*3.7)-0.5)*r*0.55+(noise(p*26.0+float(k))-0.5)*r*0.08;', // ragged bloom edge
-    '    float inside=1.0-smoothstep(r-0.006,r,dist);',
-    '    m=max(m,inside);',
-    '    band=max(band,inside*(1.0-smoothstep(0.0,0.05,r-dist))*(1.0-grow*0.7));',       // wet front
-    '  }',
-    '  vec4 s=texture2D(u_state,uv), i=texture2D(u_init,uv);',
-    '  float painted=step(0.01,max(max(i.r,i.g),i.b));',
-    '  s.rgb=max(s.rgb,i.rgb*m);',
-    '  s.a=max(s.a,(i.a+0.25*band)*m*painted);',
-    '  gl_FragColor=s;',
-    '}'
-  ].join('\n');
-
   // Final colour
   var FS_DISPLAY = NOISE + [
     'uniform sampler2D u_state;',
@@ -271,9 +193,7 @@
   var paperT, initT, stateA, stateB;            // {tex, fbo}
   var simW = 2, simH = 2, dispW = 2, dispH = 2, heroW = 1, heroH = 1;
   var EVAP = 0.0011, STEPS_PER_SEC = 150;
-  var settledSaved = false;
-  var REVEAL_SECONDS = 5.2;
-  var reveal = { state: 'waiting', start: 0 };   // waiting → running → done
+  var opening = { state: 'waiting', start: 0, drops: [], next: 0 };   // waiting → running → done
 
   function sh(type, src) {
     var s = gl.createShader(type);
@@ -343,11 +263,9 @@
     if (!texFmt.float) { EVAP = 0.005; STEPS_PER_SEC = 60; } // 8-bit can't hold tiny changes
 
     P.paper = program(FS_PAPER, ['u_size', 'u_css']);
-    P.init = program(FS_INIT, ['u_size', 'u_aspect']);
     P.sim = program(FS_SIM, ['u_state', 'u_paper', 'u_texel', 'u_evap']);
     P.stamp = program(FS_STAMP, ['u_state', 'u_paper', 'u_texel', 'u_aspect', 'u_a', 'u_b', 'u_r', 'u_pig', 'u_load', 'u_water', 'u_deposit', 'u_smudge', 'u_drop', 'u_seed']);
     P.mix = program(FS_MIX, ['u_state', 'u_init', 'u_texel', 'u_k']);
-    P.reveal = program(FS_REVEAL, ['u_state', 'u_init', 'u_texel', 'u_aspect', 'u_t', 'u_dropsR', 'u_countR']);
     P.display = program(FS_DISPLAY, ['u_state', 'u_res', 'u_simTexel', 'u_clear', 'u_pxScale']);
     for (var k in P) if (!P[k]) return;
 
@@ -368,7 +286,13 @@
     paperT = initT = stateA = stateB = null;
   }
 
-  // (Re)create the paper and the opening painting at the current size
+  // (Re)create the paper at the current size. initT is kept blank: Reset fades back to it.
+  function clearTarget(t) {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, t.fbo);
+    gl.viewport(0, 0, simW, simH);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+  }
+
   function buildSim() {
     freeTargets();
     simW = Math.max(64, Math.round(Math.min(heroW * 0.6, 820)));
@@ -383,63 +307,62 @@
     gl.uniform2f(P.paper.u.u_size, simW, simH);
     gl.uniform2f(P.paper.u.u_css, heroW, heroH);
     draw(paperT.fbo, simW, simH);
+    clearTarget(initT);
+    clearTarget(stateA);
 
-    gl.useProgram(P.init.p);
-    gl.uniform2f(P.init.u.u_size, simW, simH);
-    gl.uniform1f(P.init.u.u_aspect, heroW / heroH);
-    draw(initT.fbo, simW, simH);
-    settledSaved = false;
-
-    if (reveal.state === 'done') {
-      // A resize after the opening has played: show the painting already dry
-      draw(stateA.fbo, simW, simH);
-      step(900);
-      wake(0.2);
-    } else {
-      // Blank paper until the preloader hands over; the opening animation paints it
-      gl.bindFramebuffer(gl.FRAMEBUFFER, stateA.fbo);
-      gl.viewport(0, 0, simW, simH);
-      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-      if (reveal.state === 'running') wake(REVEAL_SECONDS + 6);
+    // A resize after drops have landed: lay the same drops down again so the painting survives
+    if (opening.state !== 'waiting') {
+      for (var i = 0; i < opening.next; i++) landDrop(opening.drops[i]);
+      if (opening.state === 'done') { step(900); wake(0.2); } else wake(9);
     }
   }
 
-  // Where the opening drops land: [uv x, uv y, start (s), radius as a share of the wash size]
-  var OPEN_DROPS = [
-    // top-left corner: sienna first, then indigo below it, then the peach edges
-    [0.03, 0.92, 0.00, 1.0], [0.09, 0.82, 0.35, 0.9], [0.02, 0.71, 0.75, 0.8],
-    [0.15, 0.93, 1.10, 0.8], [0.12, 0.70, 1.45, 0.75],
-    // top-right down to the middle: sienna at the top, the indigo core, then down the edge
-    [0.97, 0.95, 0.20, 1.0], [0.89, 0.88, 0.55, 0.9], [0.975, 0.79, 0.90, 0.75],
-    [0.92, 0.66, 1.25, 0.9], [0.97, 0.52, 1.60, 0.85], [0.88, 0.47, 1.95, 0.8], [0.96, 0.36, 2.25, 0.75]
-  ];
-  var dropsR = new Float32Array(16 * 4);
-
-  function revealPass(t) {
-    var Ar = Math.min(heroW / heroH, 1.9);
-    var base = 0.12 + 0.12 * Ar;                    // bloom size follows the wash size on this screen
-    for (var k = 0; k < OPEN_DROPS.length; k++) {
-      var d = OPEN_DROPS[k];
-      dropsR.set([d[0], d[1], d[2], base * d[3]], k * 4);
-    }
-    gl.useProgram(P.reveal.p);
-    var u = P.reveal.u;
-    gl.uniform1i(u.u_state, 0); gl.uniform1i(u.u_init, 1);
-    gl.uniform2f(u.u_texel, 1 / simW, 1 / simH);
-    gl.uniform1f(u.u_aspect, heroW / heroH);
-    gl.uniform1f(u.u_t, t);
-    gl.uniform4fv(u.u_dropsR, dropsR);
-    gl.uniform1i(u.u_countR, OPEN_DROPS.length);
-    bindTex(0, stateA.tex); bindTex(1, initT.tex);
-    draw(stateB.fbo, simW, simH);
-    swap();
+  // ---------------------------------------------------------------------------
+  // Opening: a fresh, random painting on every visit, made of ordinary pigment drops
+  // (the same drops a visitor makes by clicking), landing one after another in the
+  // top-left corner and down the top-right edge.
+  // ---------------------------------------------------------------------------
+  function pickPigment() {
+    var r = Math.random();
+    return r < 0.45 ? 'sienna' : r < 0.75 ? 'ochre' : 'indigo';
   }
 
-  function startReveal() {
-    if (reveal.state !== 'waiting') return;
-    reveal.state = 'running';
-    reveal.start = now();
-    wake(REVEAL_SECONDS + 6);   // spreading, then a few seconds of bleeding and drying
+  function planOpening() {
+    var left = [], right = [], i;
+    for (i = 0; i < 6; i++) {
+      left.push({ uv: [0.15 * Math.pow(Math.random(), 1.4), 1 - 0.36 * Math.pow(Math.random(), 1.2)],
+        name: pickPigment(), r: 0.075 + 0.06 * Math.random() });
+    }
+    for (i = 0; i < 8; i++) {
+      right.push({ uv: [1 - 0.15 * Math.pow(Math.random(), 1.4), 1 - 0.66 * Math.random()],
+        name: pickPigment(), r: 0.07 + 0.06 * Math.random() });
+    }
+    // at least one indigo in each wash, so warm and cool colours meet and blend
+    left[1 + Math.floor(Math.random() * 5)].name = 'indigo';
+    right[1 + Math.floor(Math.random() * 7)].name = 'indigo';
+    // left grows out from the corner; right runs from the top down towards the middle
+    left.sort(function (a, b) { return Math.hypot(a.uv[0], 1 - a.uv[1]) - Math.hypot(b.uv[0], 1 - b.uv[1]); });
+    right.sort(function (a, b) { return b.uv[1] - a.uv[1]; });
+    var drops = [], t = 0;
+    while (left.length || right.length) {
+      var from = !left.length ? right : !right.length ? left : (drops.length % 2 ? left : right);
+      var d = from.shift();
+      d.t = t;
+      t += 0.16 + 0.22 * Math.random();
+      drops.push(d);
+    }
+    return drops;
+  }
+
+  function landDrop(d) { dropAt(d.uv, d.name, d.r); }
+
+  function startOpening() {
+    if (opening.state !== 'waiting' || !simOK) return;
+    opening.drops = planOpening();
+    opening.next = 0;
+    opening.start = now();
+    opening.state = 'running';
+    wake(9);
   }
 
   function step(n) {
@@ -484,9 +407,7 @@
     bindTex(0, srcTex); bindTex(1, otherTex);
     draw(dstFbo, simW, simH);
   }
-  function mixToInit(k) { mixPass(stateA.tex, initT.tex, k, stateB.fbo); swap(); }
-  // Keep the dried opening painting so Reset returns to it, not to the wet first pass
-  function saveSettled() { mixPass(stateA.tex, paperT.tex, 0, initT.fbo); settledSaved = true; }
+  function mixToBlank(k) { mixPass(stateA.tex, initT.tex, k, stateB.fbo); swap(); }
 
   function display() {
     gl.useProgram(P.display.p);
@@ -618,11 +539,12 @@
   }
   function blocked(t) { return !!t.closest('a, button, input, textarea, select, label, nav, h1, p, [data-wc-ui]'); }
 
-  function dropAt(uv, name) {
+  // rH: optional radius as a share of the hero height (the opening uses bigger drops)
+  function dropAt(uv, name, rH) {
     if (!simOK) return;
     var water = name === 'water';
     stamp(uv, uv, {
-      r: (water ? 46 : 38 + Math.random() * 16) / heroH,
+      r: rH || (water ? 46 : 38 + Math.random() * 16) / heroH,
       pig: PIGMENTS[name], load: 1, water: water ? 1.0 : 0.95,
       deposit: water ? 0 : 0.5, smudge: 0, drop: true
     });
@@ -722,7 +644,11 @@
 
   var resetFrames = 0;
   var btnReset = document.getElementById('wc-reset');
-  if (btnReset) btnReset.addEventListener('click', function () { resetFrames = 40; wake(settledSaved ? 1.5 : 6); });
+  // Reset: the paint fades off the paper, then a new random painting is dropped in
+  if (btnReset) btnReset.addEventListener('click', function () {
+    if (opening.state === 'running') return;
+    resetFrames = 40; wake(2);
+  });
 
   // ---------------------------------------------------------------------------
   // Loop: runs only while paint is wet (or resetting), on screen, with the tab visible
@@ -746,15 +672,19 @@
     var dt = Math.min((ms - last) / 1000, 0.05);
     last = ms;
 
-    if (reveal.state === 'running') {
-      var rt = now() - reveal.start;
-      revealPass(rt);
-      if (rt >= REVEAL_SECONDS) reveal.state = 'done';
+    if (opening.state === 'running') {
+      var ot = now() - opening.start;
+      while (opening.next < opening.drops.length && ot >= opening.drops[opening.next].t) {
+        landDrop(opening.drops[opening.next]);
+        opening.next++;
+      }
+      if (opening.next >= opening.drops.length) opening.state = 'done';
     }
     if (stroke && !stroke.touch) flushStroke();
     if (resetFrames > 0) {
-      mixToInit(resetFrames === 1 ? 1 : 0.1);
+      mixToBlank(resetFrames === 1 ? 1 : 0.1);
       resetFrames--;
+      if (resetFrames === 0) { opening.state = 'waiting'; startOpening(); }
     }
     acc += dt * STEPS_PER_SEC;
     var n = Math.min(Math.floor(acc), 8);
@@ -762,8 +692,7 @@
     if (n > 0) step(n);
     display();
 
-    if (now() > activeUntil && !stroke && resetFrames === 0 && reveal.state !== 'running') {
-      if (!settledSaved) saveSettled();
+    if (now() > activeUntil && !stroke && resetFrames === 0 && opening.state !== 'running') {
       running = false;
       return;
     }
@@ -801,12 +730,12 @@
   // and gone (or was skipped, or isn't shown on a repeat visit).
   function introOver() { return !document.body.classList.contains('loading'); }
   function checkIntro() {
-    if (reveal.state !== 'waiting' || !introOver()) return;
+    if (opening.state !== 'waiting' || !introOver()) return;
     if (introObserver) introObserver.disconnect();
-    setTimeout(startReveal, 120);
+    setTimeout(startOpening, 120);
   }
   var introObserver = 'MutationObserver' in window ? new MutationObserver(checkIntro) : null;
   if (introObserver) introObserver.observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
-  else setTimeout(startReveal, 6000);
+  else setTimeout(startOpening, 6000);
   checkIntro();
 })();

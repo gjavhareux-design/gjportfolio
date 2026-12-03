@@ -174,7 +174,7 @@ The first version looked more like a campaign page than something to read. An ar
 
 **What changed**
 - The homepage hero's landscape photo (`wide.webp`, now in `archive/assets/images/home-hero-wide.webp`) is replaced by a watercolor painting on cold-press paper: burnt sienna, ochre and indigo washes bleeding into each other in the top-left corner and from the top-right down to the middle, with splatters. The code is in `assets/home/watercolor-hero.js`.
-- Visitors can paint on it. Click and drag paints with a wet round brush; a click (or a tap on a phone) drops a loaded bloom of paint. Swatches pick sienna, indigo, ochre or clear water, and Reset brings back the opening painting.
+- Visitors can paint on it. Click and drag paints with a wet round brush; a click (or a tap on a phone) drops a loaded bloom of paint. Swatches pick sienna, indigo, ochre or clear water, and Reset fades the painting away and drops a new one.
 - Hero text switched from white to dark ink (#262422 / #484440) so it reads on paper.
 
 **How it works, and why it's built this way**
@@ -187,7 +187,7 @@ The first prototype layered animated colour shapes on top of each other. It read
 
 **Care for performance and access**
 - The simulation only runs while something is wet, the hero is on screen and the tab is visible, so a finished painting costs nothing.
-- The opening painting is dropped onto the paper drop by drop: each bloom lands, spreads and runs into its neighbours while wet, then dries. It plays for every visitor, including those with reduced motion switched on: it's a slow, soft spread rather than fast or large movement, and it is the first impression the hero is designed around.
+- The opening painting is different on every visit: about fourteen random drops of sienna, ochre and indigo land one after another in the top-left corner and down the top-right edge, using exactly the same paint behaviour as a visitor's click. They spread, run into each other while wet, and dry. Reset fades the paint away and drops a new painting.
 - The headline area is kept light at every screen size, using the real position of the text.
 
 **Why**
