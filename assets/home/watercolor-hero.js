@@ -25,7 +25,7 @@
  *   colour swatches     sienna, indigo, ochre, or clear water (lifts and blends what's there)
  *
  * The loop only runs while something is wet, the hero is on screen and the tab is visible.
- * Opening: once the preloader hands over, the painting spreads in from the two corners,
+ * Opening: once the preloader has gone, the painting spreads in from the two corners,
  * bleeds while wet and dries into its final shape (~8 s). With prefers-reduced-motion it
  * appears already dry.
  */
@@ -772,12 +772,9 @@
 
   resize();
 
-  // Start the opening once the hero is visible: when the preloader's logo starts flying
-  // (its background turns transparent) or when it finishes / is skipped on a repeat visit.
-  function introOver() {
-    var pre = document.getElementById('preloader');
-    return !document.body.classList.contains('loading') || (pre && pre.classList.contains('preloader-flying'));
-  }
+  // Start the opening once the hero is fully visible: when the preloader has landed its logo
+  // and gone (or was skipped, or isn't shown on a repeat visit).
+  function introOver() { return !document.body.classList.contains('loading'); }
   function checkIntro() {
     if (reveal.state !== 'waiting' || !introOver()) return;
     if (introObserver) introObserver.disconnect();
