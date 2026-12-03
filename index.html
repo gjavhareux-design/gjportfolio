@@ -315,14 +315,6 @@
     .wc-swatch:hover { transform: scale(1.08); }
     .wc-swatch[aria-checked="true"] { box-shadow: 0 0 0 2px #F5EFE6, 0 0 0 3.5px #262422; }
     .wc-swatch:focus-visible { outline: 2px solid #262422; outline-offset: 3px; }
-    @media (hover: hover) { #hero { cursor: crosshair; } #hero a, #hero button { cursor: pointer; } }
-    #wc-cursor {
-      position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; opacity: 0; border-radius: 9999px;
-      border: 1.5px solid rgba(182,90,56,0.55); transition: opacity .15s; will-change: transform;
-    }
-    #wc-cursor[data-brush="indigo"] { border-color: rgba(40,54,89,0.6); }
-    #wc-cursor[data-brush="ochre"] { border-color: rgba(190,120,70,0.6); }
-    #wc-cursor[data-brush="water"] { border-color: rgba(38,36,34,0.35); border-style: dashed; }
     .wc-hint-touch { display: none; }
     @media (hover: none) { .wc-hint-pointer { display: none; } .wc-hint-touch { display: inline; } }
   </style>
@@ -520,7 +512,6 @@
     </div>
 
     <!-- Watercolor controls -->
-    <div id="wc-cursor" aria-hidden="true"></div>
     <div class="wc-bar absolute bottom-6 left-0 right-0 z-10 max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3" data-wc-ui>
       <p class="text-[#484440]/80 text-xs sm:text-[0.84rem] tracking-[0.01em] flex items-center gap-2 select-none">
         <span class="font-['Courgette'] text-base text-[#B65A38]/90 leading-none" aria-hidden="true">~</span>

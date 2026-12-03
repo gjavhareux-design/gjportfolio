@@ -36,7 +36,6 @@
   if (!hero || !canvas) return;
 
   var clearEl = hero.querySelector('[data-wc-clear]');
-  var cursorEl = document.getElementById('wc-cursor');
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   // ---------------------------------------------------------------------------
@@ -572,7 +571,6 @@
   });
 
   hero.addEventListener('pointermove', function (e) {
-    moveCursor(e);
     if (!stroke || stroke.touch) return;
     stroke.moved = Math.max(stroke.moved, Math.hypot(e.clientX - stroke.startPx[0], e.clientY - stroke.startPx[1]));
     if (stroke.moved < 4) return;
@@ -608,16 +606,6 @@
     }
   }
 
-  // Brush outline that follows the cursor
-  function moveCursor(e) {
-    if (!cursorEl || e.pointerType !== 'mouse') return;
-    cursorEl.style.opacity = blocked(e.target) ? '0' : '1';
-    var r = hero.getBoundingClientRect();
-    cursorEl.style.transform = 'translate(' + (e.clientX - r.left - BRUSH_PX) + 'px,' + (e.clientY - r.top - BRUSH_PX) + 'px)';
-  }
-  hero.addEventListener('pointerleave', function () { if (cursorEl) cursorEl.style.opacity = '0'; });
-  if (cursorEl) cursorEl.style.width = cursorEl.style.height = BRUSH_PX * 2 + 'px';
-
   // Controls
   var swatches = Array.prototype.slice.call(hero.querySelectorAll('[data-wc-brush]'));
   function selectBrush(name) {
@@ -627,7 +615,6 @@
       s.setAttribute('aria-checked', on ? 'true' : 'false');
       s.tabIndex = on ? 0 : -1;
     });
-    if (cursorEl) cursorEl.setAttribute('data-brush', name);
   }
   swatches.forEach(function (s, i) {
     s.addEventListener('click', function () { selectBrush(s.getAttribute('data-wc-brush')); });
