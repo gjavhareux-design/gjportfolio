@@ -142,7 +142,7 @@
     '  float sm=m*u_smudge*mix(0.35,1.0,smoothstep(0.0,0.3,max(s.a,behind.a)));',
     '  s.rgb=mix(s.rgb,behind.rgb,sm);',
     '  s.rgb+=u_pig*m*u_deposit;',
-    '  s.a=max(s.a,u_water*m)+u_water*m*0.08*(1.0-u_drop);',   // drops land over several frames: no extra water per frame
+    '  s.a=max(s.a,u_water*m)+u_water*m*0.08;',
     '  gl_FragColor=vec4(min(s.rgb,vec3(1.6)),min(s.a,1.2));',
     '}'
   ].join('\n');
@@ -312,8 +312,7 @@
 
     // A resize after drops have landed: lay the same drops down again so the painting survives
     if (opening.state !== 'waiting') {
-      landing = [];
-      for (var i = 0; i < opening.next; i++) landDrop(opening.drops[i], true);
+      for (var i = 0; i < opening.next; i++) landDrop(opening.drops[i]);
       if (opening.state === 'done') { step(900); wake(0.2); } else wake(9);
     }
   }
@@ -355,7 +354,7 @@
     return drops;
   }
 
-  function landDrop(d, instant) { dropAt(d.uv, d.name, d.r, instant); }
+  function landDrop(d) { dropAt(d.uv, d.name, d.r); }
 
   function startOpening() {
     if (opening.state !== 'waiting' || !simOK) return;
@@ -394,7 +393,7 @@
     gl.uniform1f(u.u_deposit, o.deposit);
     gl.uniform1f(u.u_smudge, o.smudge);
     gl.uniform1f(u.u_drop, o.drop ? 1 : 0);
-    gl.uniform1f(u.u_seed, o.seed != null ? o.seed : Math.random() * 50);
+    gl.uniform1f(u.u_seed, Math.random() * 50);
     bindTex(0, stateA.tex); bindTex(1, paperT.tex);
     draw(stateB.fbo, simW, simH);
     swap();
@@ -541,33 +540,15 @@
   function blocked(t) { return !!t.closest('a, button, input, textarea, select, label, nav, h1, p, [data-wc-ui]'); }
 
   // rH: optional radius as a share of the hero height (the opening uses bigger drops)
-  // A drop lands softly: it starts as a small point and grows to full size over about half a
-  // second while its pigment flows in, then the simulation spreads and dries it.
-  // instant: lay it down in one go (used when repainting after a resize).
-  var landing = [];   // drops still arriving: {uv, name, r, seed, age, given}
-  var LAND_SECONDS = 0.55;
-
-  function dropAt(uv, name, rH, instant) {
+  function dropAt(uv, name, rH) {
     if (!simOK) return;
-    var d = { uv: uv, name: name, seed: Math.random() * 50, age: 0, given: 0,
-      r: rH || ((name === 'water' ? 46 : 38 + Math.random() * 16) / heroH) };
-    if (instant) { d.age = LAND_SECONDS; landStep(d); }
-    else landing.push(d);
-    wake(9);
-  }
-
-  function landStep(d) {
-    var water = d.name === 'water';
-    var p = Math.min(1, d.age / LAND_SECONDS);
-    var e = 1 - Math.pow(1 - p, 3);                 // eases in: quick touch, gentle finish
-    var give = e - d.given;                         // share of the pigment that arrives this frame
-    d.given = e;
-    stamp(d.uv, d.uv, {
-      r: d.r * (0.18 + 0.82 * e), seed: d.seed,
-      pig: PIGMENTS[d.name], load: 1, water: (water ? 1.0 : 0.95) * (0.6 + 0.4 * e),
-      deposit: water ? 0 : 0.5 * give, smudge: 0, drop: true
+    var water = name === 'water';
+    stamp(uv, uv, {
+      r: rH || (water ? 46 : 38 + Math.random() * 16) / heroH,
+      pig: PIGMENTS[name], load: 1, water: water ? 1.0 : 0.95,
+      deposit: water ? 0 : 0.5, smudge: 0, drop: true
     });
-    return p >= 1;
+    wake(9);
   }
 
   function paintSegment(a, b, dist) {
@@ -699,10 +680,6 @@
       }
       if (opening.next >= opening.drops.length) opening.state = 'done';
     }
-    for (var li = landing.length - 1; li >= 0; li--) {
-      landing[li].age += dt;
-      if (landStep(landing[li])) landing.splice(li, 1);
-    }
     if (stroke && !stroke.touch) flushStroke();
     if (resetFrames > 0) {
       mixToBlank(resetFrames === 1 ? 1 : 0.1);
@@ -715,7 +692,7 @@
     if (n > 0) step(n);
     display();
 
-    if (now() > activeUntil && !stroke && resetFrames === 0 && opening.state !== 'running' && !landing.length) {
+    if (now() > activeUntil && !stroke && resetFrames === 0 && opening.state !== 'running') {
       running = false;
       return;
     }
