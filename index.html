@@ -155,23 +155,27 @@
     }
     .glow-nav { --glow-size: 240px; }
 
-    /* --- Black glass header ---
-       Smoked, see-through dark glass: the page shows through blurred and darkened, a soft gloss
-       sits on the top half, the rim catches the light and a deeper shadow lifts it off the page.
-       Everything inside switches to light colours; the orange accents stay. */
+    /* --- Transparent black glass header ---
+       Tinted glass you can see through: whatever is behind is blurred, darkened and slightly
+       saturated by the glass itself (backdrop brightness), with only a light smoky tint on top.
+       A gloss sits on the top half, the rim catches the light along the top and fades round the
+       sides, and a soft shadow lifts it off the page. Text and icons inside are light; the orange
+       accents stay. */
     .glass-nav {
       background:
-        linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.035) 48%, rgba(255,255,255,0) 52%),
-        linear-gradient(180deg, rgba(26,26,28,0.86) 0%, rgba(12,12,14,0.82) 60%, rgba(6,6,8,0.88) 100%);
-      -webkit-backdrop-filter: blur(18px) saturate(160%);
-      backdrop-filter: blur(18px) saturate(160%);
-      border: 1px solid rgba(255,255,255,0.14);
+        linear-gradient(180deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.04) 46%, rgba(255,255,255,0) 50%),
+        linear-gradient(180deg, rgba(20,20,22,0.38) 0%, rgba(10,10,12,0.30) 60%, rgba(6,6,8,0.40) 100%);
+      -webkit-backdrop-filter: blur(14px) saturate(170%) brightness(0.45);
+      backdrop-filter: blur(14px) saturate(170%) brightness(0.45);
+      border: 1px solid rgba(255,255,255,0.16);
       box-shadow:
-        inset 0 1px 0 rgba(255,255,255,0.28),
-        inset 0 -1px 0 rgba(0,0,0,0.45),
-        inset 0 0 24px rgba(255,255,255,0.04),
-        0 14px 34px -10px rgba(0,0,0,0.5),
-        0 2px 6px rgba(0,0,0,0.2);
+        inset 0 1px 0 rgba(255,255,255,0.35),
+        inset 1px 0 0 rgba(255,255,255,0.06),
+        inset -1px 0 0 rgba(255,255,255,0.06),
+        inset 0 -1px 0 rgba(0,0,0,0.35),
+        inset 0 0 22px rgba(255,255,255,0.05),
+        0 14px 34px -12px rgba(0,0,0,0.45),
+        0 2px 6px rgba(0,0,0,0.14);
     }
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
       .glass-nav { background: rgba(20,20,22,0.94); }   /* no blur support: stay readable */
@@ -736,14 +740,14 @@
   </section>
 
   <!-- Contact Section -->
-  <section id="contact" class="py-24 bg-[#F9F7F5] border-t border-zinc-200 relative z-10">
+  <section id="contact" class="py-24 bg-[#2B2C30] border-t border-zinc-800 relative z-10">
     <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
       
       <!-- Left Contact Info -->
       <div class="space-y-6">
         <div class="text-sm font-bold text-[#ff5f00] tracking-widest uppercase">Get In Touch</div>
-        <h2 class="text-4xl md:text-5xl font-bold tracking-tight text-ink font-['Inter']">Let's build something great together.</h2>
-        <p class="text-lg text-zinc-600 font-medium">Open to freelance projects, full-time roles, and interesting collaborations.</p>
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight text-[#F4F1EC] font-['Inter']">Let's build something great together.</h2>
+        <p class="text-lg text-zinc-300 font-medium">Open to freelance projects, full-time roles, and interesting collaborations.</p>
         
         <div class="mt-10 flex flex-col gap-4">
           <a href="mailto:gjavhare.ux@gmail.com" class="glow-card relative flex items-center gap-5 p-4 bg-white border border-zinc-200 rounded-2xl hover:border-[#ff5f00]/50 hover:shadow-md transition-all group">
@@ -767,7 +771,7 @@
       </div>
 
       <!-- Right Form -->
-      <form action="https://formspree.io/f/xojbgavr" method="POST" id="portfolio-form" class="glow-card relative bg-white p-8 md:p-10 rounded-[2rem] border border-zinc-100 shadow-xl shadow-zinc-200/40">
+      <form action="https://formspree.io/f/xojbgavr" method="POST" id="portfolio-form" class="glow-card relative bg-white p-8 md:p-10 rounded-[2rem] border border-zinc-100 shadow-2xl shadow-black/40">
         <p class="sr-only" id="required-note">Fields marked with an asterisk are required.</p>
         
         <div class="grid grid-cols-2 gap-4 mb-5">
