@@ -155,26 +155,35 @@
     }
     .glow-nav { --glow-size: 240px; }
 
-    /* --- Glass header ---
-       Mostly see-through so the page (and the watercolor) shows through, blurred and slightly
-       more saturated like real glass. A light sheen falls from the top, the top edge catches the
-       light, and a soft shadow lifts the pill off the page. */
+    /* --- Black glass header ---
+       Smoked, see-through dark glass: the page shows through blurred and darkened, a soft gloss
+       sits on the top half, the rim catches the light and a deeper shadow lifts it off the page.
+       Everything inside switches to light colours; the orange accents stay. */
     .glass-nav {
       background:
-        linear-gradient(180deg, rgba(255,255,255,0.58) 0%, rgba(255,255,255,0.20) 52%, rgba(255,255,255,0.32) 100%);
-      -webkit-backdrop-filter: blur(16px) saturate(180%);
-      backdrop-filter: blur(16px) saturate(180%);
-      border: 1px solid rgba(255,255,255,0.65);
+        linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.035) 48%, rgba(255,255,255,0) 52%),
+        linear-gradient(180deg, rgba(26,26,28,0.86) 0%, rgba(12,12,14,0.82) 60%, rgba(6,6,8,0.88) 100%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255,255,255,0.14);
       box-shadow:
-        inset 0 1px 0 rgba(255,255,255,0.95),
-        inset 0 -1px 0 rgba(255,255,255,0.35),
-        inset 0 0 18px rgba(255,255,255,0.18),
-        0 10px 30px -8px rgba(38,36,34,0.16),
-        0 2px 6px rgba(38,36,34,0.06);
+        inset 0 1px 0 rgba(255,255,255,0.28),
+        inset 0 -1px 0 rgba(0,0,0,0.45),
+        inset 0 0 24px rgba(255,255,255,0.04),
+        0 14px 34px -10px rgba(0,0,0,0.5),
+        0 2px 6px rgba(0,0,0,0.2);
     }
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      .glass-nav { background: rgba(250,248,245,0.92); }   /* no blur support: stay readable */
+      .glass-nav { background: rgba(20,20,22,0.94); }   /* no blur support: stay readable */
     }
+    .glass-nav .text-ink { color: #F4F1EC; }
+    .glass-nav .text-zinc-500 { color: rgba(244,241,236,0.6); }
+    .glass-nav .border-zinc-200 { border-color: rgba(255,255,255,0.18); }
+    .glass-nav .bg-zinc-200.w-px { background-color: rgba(255,255,255,0.18); }
+    .glass-nav .fluid-nav-btn { color: #F4F1EC; background: rgba(255,255,255,0.07); border-color: rgba(255,255,255,0.12); }
+    .glass-nav .fluid-nav-btn:hover { color: #fff; background: #ff5f00; border-color: #ff5f00; }
+    .glass-nav #section-title-display { color: rgba(244,241,236,0.72); }
+    .glass-nav .greeting-item { color: #ff7a2e; }
 
     .glow-card::before,
     .glow-card::after {
