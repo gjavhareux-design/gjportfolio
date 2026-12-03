@@ -26,8 +26,7 @@
  *
  * The loop only runs while something is wet, the hero is on screen and the tab is visible.
  * Opening: once the preloader has gone, the painting spreads in from the two corners,
- * bleeds while wet and dries into its final shape (~8 s). With prefers-reduced-motion it
- * appears already dry.
+ * bleeds while wet and dries into its final shape (~8 s). It plays for every visitor.
  */
 (function () {
   'use strict';
@@ -38,7 +37,6 @@
   if (!hero || !canvas) return;
 
   var clearEl = hero.querySelector('[data-wc-clear]');
-  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   // ---------------------------------------------------------------------------
   // GLSL
@@ -382,8 +380,8 @@
     draw(initT.fbo, simW, simH);
     settledSaved = false;
 
-    if (reduceMotion || reveal.state === 'done') {
-      // No opening animation (reduced motion, or a resize after it played): show it already dry
+    if (reveal.state === 'done') {
+      // A resize after the opening has played: show the painting already dry
       draw(stateA.fbo, simW, simH);
       step(900);
       wake(0.2);
@@ -410,7 +408,6 @@
 
   function startReveal() {
     if (reveal.state !== 'waiting') return;
-    if (reduceMotion) { reveal.state = 'done'; return; }
     reveal.state = 'running';
     reveal.start = now();
     wake(REVEAL_SECONDS + 6);   // spreading, then a few seconds of bleeding and drying

@@ -187,7 +187,7 @@ The first prototype layered animated colour shapes on top of each other. It read
 
 **Care for performance and access**
 - The simulation only runs while something is wet, the hero is on screen and the tab is visible, so a finished painting costs nothing.
-- Visitors who prefer reduced motion see the opening painting already dry.
+- The opening painting animates in for every visitor, including those with reduced motion switched on: it's a slow, soft spread rather than fast or large movement, and it is the first impression the hero is designed around.
 - The headline area is kept light at every screen size, using the real position of the text.
 
 **Why**
