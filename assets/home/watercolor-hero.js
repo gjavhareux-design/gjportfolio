@@ -193,7 +193,7 @@
   var paperT, initT, stateA, stateB;            // {tex, fbo}
   var simW = 2, simH = 2, dispW = 2, dispH = 2, heroW = 1, heroH = 1;
   var EVAP = 0.0011, STEPS_PER_SEC = 150;
-  var opening = { state: 'waiting', start: 0, drops: [], next: 0 };   // waiting → running → done
+  var opening = { state: 'waiting', elapsed: 0, drops: [], next: 0 };   // waiting → running → done
 
   function sh(type, src) {
     var s = gl.createShader(type);
@@ -360,7 +360,7 @@
     if (opening.state !== 'waiting' || !simOK) return;
     opening.drops = planOpening();
     opening.next = 0;
-    opening.start = now();
+    opening.elapsed = 0;   // counts only time the hero is actually on screen
     opening.state = 'running';
     wake(9);
   }
@@ -673,8 +673,8 @@
     last = ms;
 
     if (opening.state === 'running') {
-      var ot = now() - opening.start;
-      while (opening.next < opening.drops.length && ot >= opening.drops[opening.next].t) {
+      opening.elapsed += dt;
+      while (opening.next < opening.drops.length && opening.elapsed >= opening.drops[opening.next].t) {
         landDrop(opening.drops[opening.next]);
         opening.next++;
       }
@@ -719,10 +719,15 @@
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (entries) {
       inView = entries[0].isIntersecting;
-      if (inView && now() < activeUntil) start();
+      if (inView) resume();
     }).observe(hero);
   }
-  document.addEventListener('visibilitychange', function () { if (!document.hidden && now() < activeUntil) start(); });
+  // Coming back to the tab or scrolling back to the hero: carry on where the paint left off
+  function resume() {
+    if (opening.state === 'running') wake(9);
+    else if (now() < activeUntil) start();
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) resume(); });
 
   resize();
 
