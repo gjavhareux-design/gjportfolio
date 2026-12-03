@@ -293,6 +293,23 @@
     .skip-btn svg { transition: transform 0.3s ease; }
     .skip-btn:hover svg { transform: rotate(-45deg); }
     @media (max-width: 600px) { .skip-btn { bottom: 24px; right: 24px; } }
+    /* ========== WATERCOLOR HERO BACKGROUND ========== */
+    #hero { background: #F5EFE6; }
+    #hero .wc-layer { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+    #hero .wc-layer canvas, #hero .wc-grain { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+    #wc-canvas { background: #F5EFE6; }
+    #hero .wc-grain { opacity: 0.34; mix-blend-mode: multiply; }
+    .wc-chip {
+      border-radius: 9999px; padding: 0.375rem 0.875rem; font-size: 0.75rem; font-weight: 500;
+      color: rgba(38,36,34,0.85); background: rgba(245,239,230,0.7); border: 1px solid rgba(38,36,34,0.15);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); transition: background .2s, border-color .2s; cursor: pointer;
+    }
+    .wc-chip:hover { background: #F5EFE6; border-color: rgba(38,36,34,0.35); }
+    .wc-chip:focus-visible { outline: 2px solid #262422; outline-offset: 2px; }
+    #wc-flow[aria-pressed="true"] #wc-flow-label { color: #B65A38; }
+    #wc-flow-label { color: #283659; }
+    .wc-hint-touch { display: none; }
+    @media (hover: none) { .wc-hint-pointer { display: none; } .wc-hint-touch { display: inline; } }
   </style>
   <noscript><style>#preloader{display:none!important} body.loading{overflow:auto!important} body.loading #brand-icon{opacity:1!important}</style></noscript>
   <script>try { if (sessionStorage.getItem('gj-intro-seen') === '1') document.documentElement.classList.add('intro-seen'); } catch (e) {}</script>
@@ -449,24 +466,32 @@
   <!-- Hero Section -->
   <section id="hero" class="relative min-h-[100svh] flex items-center pt-24 pb-44 overflow-hidden">
     
-    <!-- Background Image with Gradient Overlay -->
-    <div class="absolute inset-0 z-0">
-      <img src="assets/home/wide.webp" alt="Landscape Background" class="top-22 w-full h-full object-cover object-top md:object-center brightness-90">
-      <!-- Darkened overlay to ensure white text pops beautifully -->
-     <!-- <div class="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent"></div> -->
+    <!-- Watercolor background (assets/home/watercolor-hero.js): live wash, static splatters, paper grain -->
+    <div class="wc-layer" aria-hidden="true">
+      <canvas id="wc-canvas"></canvas>
+      <canvas id="wc-splatter"></canvas>
+      <svg class="wc-grain" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <filter id="wc-cold-press" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="4" stitchTiles="stitch" result="noise" />
+          <feDiffuseLighting in="noise" lighting-color="#F5EFE6" surfaceScale="1.35">
+            <feDistantLight azimuth="45" elevation="58" />
+          </feDiffuseLighting>
+        </filter>
+        <rect width="100%" height="100%" filter="url(#wc-cold-press)" />
+      </svg>
     </div>
 
     <!-- Hero Content -->
     <div class="max-w-6xl mx-auto px-6 w-full relative z-10 top-0 md:top-10 flex flex-col md:flex-row items-center gap-20">
-      <div class="space-y-5 max-w-2xl">
+      <div class="space-y-5 max-w-2xl" data-wc-clear>
         
         <!-- Emphasized Name with 70% White Transparency -->
-        <h1 class="text-6xl  lg:text-[4.5rem] font-extrabold leading-[1.05] tracking-tight font-['inter'] text-white/90 drop-shadow-lg">
+        <h1 class="text-6xl  lg:text-[4.5rem] font-extrabold leading-[1.05] tracking-tight font-['inter'] text-[#262422]">
           Hello,<br>I'm Ganesh<span class="text-[#ff5f00]">.</span>
         </h1>
         
         <!-- Secondary Intro Text -->
-        <p class="text-xl md:text-xl text-white/90 font-medium leading-relaxed max-w-lg mt-4 drop-shadow-md">
+        <p class="text-xl md:text-xl text-[#484440] font-medium leading-relaxed max-w-lg mt-4">
           A UX Designer and Researcher focused on creating simple, user-driven digital experiences.
         </p>
         
@@ -476,6 +501,20 @@
           </a>
         </div>
 
+      </div>
+    </div>
+
+    <!-- Watercolor controls -->
+    <div class="wc-bar absolute bottom-6 left-0 right-0 z-10 max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <p class="text-[#484440]/80 text-xs sm:text-[0.84rem] tracking-[0.01em] flex items-center gap-2 select-none">
+        <span class="font-['Courgette'] text-base text-[#B65A38]/90 leading-none" aria-hidden="true">~</span>
+        <span class="wc-hint-pointer">Move your cursor through the wet paint, or click to drop pigment</span>
+        <span class="wc-hint-touch">Tap anywhere to drop pigment</span>
+      </p>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="wc-drop" class="wc-chip">Drop pigment</button>
+        <button type="button" id="wc-flow" class="wc-chip" aria-pressed="false">Flow: <span id="wc-flow-label" class="font-semibold">Calm</span></button>
+        <button type="button" id="wc-reset" class="wc-chip">Reset wash</button>
       </div>
     </div>
   </section>
@@ -941,5 +980,6 @@
     });
   });
   </script>
+  <script src="assets/home/watercolor-hero.js" defer></script>
 </body>
 </html>
