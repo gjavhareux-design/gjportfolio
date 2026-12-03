@@ -25,7 +25,9 @@
  *   colour swatches     sienna, indigo, ochre, or clear water (lifts and blends what's there)
  *
  * The loop only runs while something is wet, the hero is on screen and the tab is visible.
- * prefers-reduced-motion: the opening painting appears already dry.
+ * Opening: once the preloader hands over, the painting spreads in from the two corners,
+ * bleeds while wet and dries into its final shape (~8 s). With prefers-reduced-motion it
+ * appears already dry.
  */
 (function () {
   'use strict';
@@ -193,6 +195,32 @@
   var FS_MIX = 'precision highp float;uniform sampler2D u_state;uniform sampler2D u_init;uniform vec2 u_texel;uniform float u_k;' +
     'void main(){vec2 uv=gl_FragCoord.xy*u_texel;gl_FragColor=mix(texture2D(u_state,uv),texture2D(u_init,uv),u_k);}';
 
+  // Opening animation: paint spreads in from the top-left corner and from the top-right edge.
+  // Paint already revealed is held at least at the opening painting; a wetter band rides the
+  // front so the colour bleeds outward as it arrives, then the normal simulation dries it.
+  var FS_REVEAL = NOISE + [
+    'uniform sampler2D u_state;',
+    'uniform sampler2D u_init;',
+    'uniform vec2 u_texel;',
+    'uniform float u_aspect;',
+    'uniform float u_prog;',
+    'void main(){',
+    '  vec2 uv=gl_FragCoord.xy*u_texel;',
+    '  float A=u_aspect; vec2 p=vec2(uv.x*A,uv.y);',
+    '  float dl=length((p-vec2(0.0,1.0))*vec2(1.0,0.85));',
+    '  float dr=length((p-vec2(A,0.97))*vec2(1.25,0.72));',   // the right wash runs further down
+    '  float d=min(dl,dr)+(fbm(p*3.0+7.0)-0.5)*0.2+(noise(p*14.0)-0.5)*0.04;',
+    '  float front=u_prog*0.85;',
+    '  float m=1.0-smoothstep(front-0.07,front+0.01,d);',
+    '  float band=m*(1.0-smoothstep(0.0,0.09,front-d))*step(u_prog,0.999);',
+    '  vec4 s=texture2D(u_state,uv), i=texture2D(u_init,uv);',
+    '  float painted=step(0.01,max(max(i.r,i.g),i.b));',
+    '  s.rgb=max(s.rgb,i.rgb*m);',
+    '  s.a=max(s.a,(i.a+0.2*band)*m*painted);',
+    '  gl_FragColor=s;',
+    '}'
+  ].join('\n');
+
   // Final colour
   var FS_DISPLAY = NOISE + [
     'uniform sampler2D u_state;',
@@ -236,6 +264,8 @@
   var simW = 2, simH = 2, dispW = 2, dispH = 2, heroW = 1, heroH = 1;
   var EVAP = 0.0011, STEPS_PER_SEC = 150;
   var settledSaved = false;
+  var REVEAL_SECONDS = 3.6;
+  var reveal = { state: 'waiting', start: 0 };   // waiting → running → done
 
   function sh(type, src) {
     var s = gl.createShader(type);
@@ -309,6 +339,7 @@
     P.sim = program(FS_SIM, ['u_state', 'u_paper', 'u_texel', 'u_evap']);
     P.stamp = program(FS_STAMP, ['u_state', 'u_paper', 'u_texel', 'u_aspect', 'u_a', 'u_b', 'u_r', 'u_pig', 'u_load', 'u_water', 'u_deposit', 'u_smudge', 'u_drop', 'u_seed']);
     P.mix = program(FS_MIX, ['u_state', 'u_init', 'u_texel', 'u_k']);
+    P.reveal = program(FS_REVEAL, ['u_state', 'u_init', 'u_texel', 'u_aspect', 'u_prog']);
     P.display = program(FS_DISPLAY, ['u_state', 'u_res', 'u_simTexel', 'u_clear', 'u_pxScale']);
     for (var k in P) if (!P[k]) return;
 
@@ -348,13 +379,41 @@
     gl.useProgram(P.init.p);
     gl.uniform2f(P.init.u.u_size, simW, simH);
     gl.uniform1f(P.init.u.u_aspect, heroW / heroH);
-    draw(stateA.fbo, simW, simH);
     draw(initT.fbo, simW, simH);
-
     settledSaved = false;
-    // Let the opening wash bleed before the first frame; with reduced motion, let it dry fully
-    step(reduceMotion ? 900 : 140);
-    wake(reduceMotion ? 0.2 : 4.5);
+
+    if (reduceMotion || reveal.state === 'done') {
+      // No opening animation (reduced motion, or a resize after it played): show it already dry
+      draw(stateA.fbo, simW, simH);
+      step(900);
+      wake(0.2);
+    } else {
+      // Blank paper until the preloader hands over; the opening animation paints it
+      gl.bindFramebuffer(gl.FRAMEBUFFER, stateA.fbo);
+      gl.viewport(0, 0, simW, simH);
+      gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      if (reveal.state === 'running') wake(REVEAL_SECONDS + 6);
+    }
+  }
+
+  function revealPass(prog) {
+    gl.useProgram(P.reveal.p);
+    var u = P.reveal.u;
+    gl.uniform1i(u.u_state, 0); gl.uniform1i(u.u_init, 1);
+    gl.uniform2f(u.u_texel, 1 / simW, 1 / simH);
+    gl.uniform1f(u.u_aspect, heroW / heroH);
+    gl.uniform1f(u.u_prog, prog);
+    bindTex(0, stateA.tex); bindTex(1, initT.tex);
+    draw(stateB.fbo, simW, simH);
+    swap();
+  }
+
+  function startReveal() {
+    if (reveal.state !== 'waiting') return;
+    if (reduceMotion) { reveal.state = 'done'; return; }
+    reveal.state = 'running';
+    reveal.start = now();
+    wake(REVEAL_SECONDS + 6);   // spreading, then a few seconds of bleeding and drying
   }
 
   function step(n) {
@@ -661,6 +720,12 @@
     var dt = Math.min((ms - last) / 1000, 0.05);
     last = ms;
 
+    if (reveal.state === 'running') {
+      var t = Math.min(1, (now() - reveal.start) / REVEAL_SECONDS);
+      var eased = 1 - Math.pow(1 - t, 2.4);       // quick first bloom, then it slows as it settles
+      revealPass(eased);
+      if (t >= 1) reveal.state = 'done';
+    }
     if (stroke && !stroke.touch) flushStroke();
     if (resetFrames > 0) {
       mixToInit(resetFrames === 1 ? 1 : 0.1);
@@ -672,7 +737,7 @@
     if (n > 0) step(n);
     display();
 
-    if (now() > activeUntil && !stroke && resetFrames === 0) {
+    if (now() > activeUntil && !stroke && resetFrames === 0 && reveal.state !== 'running') {
       if (!settledSaved) saveSettled();
       running = false;
       return;
@@ -706,4 +771,20 @@
   document.addEventListener('visibilitychange', function () { if (!document.hidden && now() < activeUntil) start(); });
 
   resize();
+
+  // Start the opening once the hero is visible: when the preloader's logo starts flying
+  // (its background turns transparent) or when it finishes / is skipped on a repeat visit.
+  function introOver() {
+    var pre = document.getElementById('preloader');
+    return !document.body.classList.contains('loading') || (pre && pre.classList.contains('preloader-flying'));
+  }
+  function checkIntro() {
+    if (reveal.state !== 'waiting' || !introOver()) return;
+    if (introObserver) introObserver.disconnect();
+    setTimeout(startReveal, 120);
+  }
+  var introObserver = 'MutationObserver' in window ? new MutationObserver(checkIntro) : null;
+  if (introObserver) introObserver.observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
+  else setTimeout(startReveal, 6000);
+  checkIntro();
 })();
