@@ -183,8 +183,13 @@
     .glass-nav .text-zinc-500 { color: rgba(244,241,236,0.6); }
     .glass-nav .border-zinc-200 { border-color: rgba(255,255,255,0.16); }
     .glass-nav .bg-zinc-200.w-px { background-color: rgba(255,255,255,0.16); }
-    .glass-nav .fluid-nav-btn { color: #F4F1EC; background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.10); }
+    .glass-nav .fluid-nav-btn { color: #F4F1EC; border-color: rgba(255,255,255,0.10); }
     .glass-nav .fluid-nav-btn:hover { color: #fff; background: #ff5f00; border-color: #ff5f00; }
+    /* The header's cursor glow passes under the buttons and the avatar, not over them:
+       the right-hand group sits above the glow, and the buttons get a solid fill so the
+       glow can't show through them. */
+    .glass-nav .nav-right { position: relative; z-index: 32; }
+    .glass-nav .fluid-nav-btn { background: #1E1E21; }
 
     /* Avatar dropdown: the same matte black glass as the header */
     .glass-nav .nav-menu {
@@ -442,7 +447,7 @@
       </div>
 
       <!-- Right: Fluid Buttons & Dropdown Avatar -->
-      <div class="flex items-center gap-2 z-10 pr-1">
+      <div class="nav-right flex items-center gap-2 z-10 pr-1">
         
         <!-- Fluid Nav Buttons (Moved to the Right) -->
         <div class="hidden md:flex items-center gap-1">
