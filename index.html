@@ -179,10 +179,12 @@
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
       .glass-nav { background-color: rgba(18,18,20,0.95); }   /* no blur support: stay readable */
     }
-    /* Hide on scroll down, return on scroll up */
-    .glass-nav { transition: transform .45s cubic-bezier(0.22, 1, 0.36, 1), opacity .3s ease, width .3s, background-color .3s; }
-    .glass-nav.nav-hidden { transform: translateY(calc(-100% - 2.5rem)); opacity: 0; pointer-events: none; }
-    @media (prefers-reduced-motion: reduce) { .glass-nav { transition: opacity .2s; } .glass-nav.nav-hidden { transform: none; } }
+    /* Hide on scroll down: the header slides up past the top edge and is gone.
+       Scroll up: it slides back down from the top into place. Transform only, no fade. */
+    .glass-nav { transition: transform .6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s, width .3s, background-color .3s; will-change: transform; }
+    .glass-nav.nav-hidden { transform: translateY(calc(-100% - 3rem)); visibility: hidden; pointer-events: none;
+      transition: transform .5s cubic-bezier(0.55, 0, 0.45, 1), visibility 0s linear .5s, width .3s, background-color .3s; }
+    @media (prefers-reduced-motion: reduce) { .glass-nav, .glass-nav.nav-hidden { transition: none; } }
     .glass-nav .text-ink { color: #F4F1EC; }
     .glass-nav .text-zinc-500 { color: rgba(244,241,236,0.6); }
     .glass-nav .border-zinc-200 { border-color: rgba(255,255,255,0.16); }
