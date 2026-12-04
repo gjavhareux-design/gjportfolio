@@ -1,0 +1,120 @@
+<!--
+  Saved style: clear fluted glass header (December 2026)
+  ======================================================
+  Used on the homepage header (preview only, never published) and kept here to reuse later.
+
+  What it is
+    A clear glass pill made of 16px vertical cylinders, after Nothing's ribbed-glass wallpapers.
+    In Chromium browsers the page behind is really refracted: an SVG displacement map bends the
+    view sideways across each cylinder, so shapes behind break into curved vertical slices.
+    Safari and Firefox get the rib shading and rounded rim without the bending.
+    The rim is light and shadow only (a bright top edge, a glow inside the rim, a soft shadow
+    inside the bottom edge). Text switches between dark and light depending on what is behind.
+
+  How to use it
+    1. Put the <style> rules in the page's stylesheet.
+    2. Add class "glass-nav" to the header element (it was a rounded-full pill, h-16).
+    3. Put the <svg> filter anywhere in <body> (before or after the header).
+    4. Put the <script> at the end of <body>. It adds .refract in Chromium and toggles .on-dark.
+    The .on-dark rules expect the header's own text to use the Tailwind classes it had:
+    text-ink, text-zinc-500, border-zinc-200, bg-zinc-200 (divider), .fluid-nav-btn and
+    #section-title-display.
+
+  Lessons learned
+    - The displacement map must be a PNG. An SVG-image map (data:image/svg+xml) fails silently
+      in backdrop-filter.
+    - Bending the view at the top and bottom rim (green channel) drew a hard line near the
+      bottom edge, so it was dropped.
+-->
+
+<style>
+    /* --- Clear fluted glass header (after Nothing's ribbed-glass wallpapers) ---
+       Clear glass, no black or white tint: the page behind keeps its own colours. The glass is
+       made of 16px vertical cylinders. In Chromium browsers (.refract) each cylinder really bends
+       the view behind it sideways (SVG displacement map). Every browser gets faint rib shading,
+       and a rounded rim made of light: a bright top edge, a glow just inside the rim on all sides
+       and a soft shadow inside the bottom edge, like the thick rounded edge of a glass pill. Text inside switches between dark and light depending on
+       what is behind the header (.on-dark, set by a small script). */
+    .glass-nav {
+      background:
+        repeating-linear-gradient(90deg,
+          rgba(0,0,0,0.10) 0px, rgba(0,0,0,0.02) 1px,
+          rgba(255,255,255,0.05) 3px, rgba(255,255,255,0.10) 4.5px, rgba(255,255,255,0.02) 8px,
+          rgba(0,0,0,0) 11px, rgba(0,0,0,0.04) 14.5px, rgba(0,0,0,0.10) 16px),
+        linear-gradient(180deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.04) 42%, rgba(255,255,255,0) 50%, rgba(255,255,255,0.05) 100%);
+      -webkit-backdrop-filter: blur(4px) saturate(140%);
+      backdrop-filter: blur(4px) saturate(140%);
+      border: 1px solid rgba(255,255,255,0.45);
+      box-shadow:
+        inset 0 1.5px 1px rgba(255,255,255,0.85),
+        inset 0 -1.5px 1px rgba(255,255,255,0.35),
+        inset 0 6px 10px -6px rgba(255,255,255,0.55),
+        inset 0 -8px 12px -8px rgba(0,0,0,0.18),
+        inset 10px 0 14px -12px rgba(255,255,255,0.45),
+        inset -10px 0 14px -12px rgba(255,255,255,0.45),
+        0 12px 30px -12px rgba(0,0,0,0.28),
+        0 2px 6px rgba(0,0,0,0.08);
+    }
+    .glass-nav.refract {
+      backdrop-filter: url(#nav-flutes) blur(0.6px) saturate(140%) contrast(1.05);
+    }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .glass-nav { background: rgba(250,248,245,0.9); }   /* no blur support: stay readable */
+    }
+    .glass-nav .text-ink, .glass-nav #section-title-display, .glass-nav .fluid-nav-btn,
+    .glass-nav .text-zinc-500 { transition: color .35s ease; }
+    .glass-nav.on-dark .text-ink { color: #F4F1EC; }
+    .glass-nav.on-dark .text-zinc-500 { color: rgba(244,241,236,0.65); }
+    .glass-nav.on-dark .border-zinc-200 { border-color: rgba(255,255,255,0.22); }
+    .glass-nav.on-dark .bg-zinc-200.w-px { background-color: rgba(255,255,255,0.22); }
+    .glass-nav.on-dark .fluid-nav-btn { color: #F4F1EC; background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.16); }
+    .glass-nav.on-dark #section-title-display { color: rgba(244,241,236,0.8); }
+    .glass-nav .fluid-nav-btn:hover { color: #fff; background: #ff5f00; border-color: #ff5f00; }
+
+</style>
+
+  <!-- Fluted-glass refraction map for the header (used by .glass-nav.refract, Chromium only).
+       Red channel: sideways shift across each 16px cylinder (128 = none). -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="nav-flutes" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feImage href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACWAAAAAICAIAAADyEFPdAAAAkElEQVR42u3ZMQ5AAAAEwSUqhUQh+K2nq7xBxEyu3B/cMF7XVHMttdZWe5111Fl7bbXWUnNNz/R6vV6v1+v1er1er9fr9Xq9Xq/X6/V6/Rf7MQAAAAAAAOA3HIQAAAAAAACQgxAAAAAAAADIQQgAAAAAAADkIAQAAAAAAAByEAIAAAAAAAA5CAEAAAAAAIAX3Gsflw4MBlqfAAAAAElFTkSuQmCC" x="0" y="0" width="2400" height="200" preserveAspectRatio="none" result="flutes" />
+      <feDisplacementMap in="SourceGraphic" in2="flutes" scale="30" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+
+  <script>
+    (function () {
+      var gn = document.querySelector('.glass-nav');
+      if (!gn) return;
+      // Real refraction for the fluted-glass header: Chromium renders SVG filters in backdrop-filter
+      if (navigator.userAgentData) gn.classList.add('refract');
+
+      // The glass is clear, so the header's text follows what is behind it:
+      // dark text over light sections, light text over dark ones.
+      function bgLuminance(el) {
+        for (; el && el !== document.documentElement; el = el.parentElement) {
+          var c = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+          if (c && (c.length < 4 || +c[3] > 0.5)) return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
+        }
+        return 1;
+      }
+      function update() {
+        var r = gn.getBoundingClientRect(), y = r.top + r.height / 2, dark = 0, n = 0;
+        [0.2, 0.5, 0.8].forEach(function (f) {
+          var stack = document.elementsFromPoint(r.left + r.width * f, y);
+          for (var i = 0; i < stack.length; i++) {
+            if (gn.contains(stack[i]) || stack[i].closest('#preloader')) continue;
+            n++; if (bgLuminance(stack[i]) < 0.45) dark++;
+            break;
+          }
+        });
+        gn.classList.toggle('on-dark', n > 0 && dark / n > 0.5);
+      }
+      var queued = false;
+      function queue() { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; update(); }); } }
+      window.addEventListener('scroll', queue, { passive: true });
+      window.addEventListener('resize', queue);
+      window.addEventListener('load', update);
+      update();
+    })();
+  </script>
