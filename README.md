@@ -36,7 +36,8 @@ This repository is the source of my portfolio. I design and build it myself, and
 ├── projects/                   One folder per case study: the page + its assets/
 │   ├── maharera/               MahaRERA website redesign
 │   ├── imagine-as-you-read/    Imagine As You Read (MSc major project)
-│   └── focusxr/                FocusXR (concept study)
+│   ├── focusxr/                FocusXR (concept study)
+│   └── otherworks-gallery/     Other Work: 3D circular virtual art gallery
 ├── docs/
 │   └── PROCESS.md              Design log: what changed, why, and how I iterate
 ├── archive/                    Earlier versions and unused assets, kept for reference
@@ -44,8 +45,12 @@ This repository is the source of my portfolio. I design and build it myself, and
 │   ├── maharera-case1-old/     MahaRERA case study v1
 │   ├── maharera-v2/            MahaRERA case study v2
 │   ├── unused-uploads/         Uploaded images not yet used by any page
+│   ├── styles/                 Saved UI styles to reuse later (e.g. clear fluted-glass header)
 │   └── assets/                 Retired icons, logos, media, resumes
-├── sitemap.xml                 For search engines
+├── tools/
+│   └── update-sitemap.py       Rebuilds sitemap.xml from the site's pages
+├── sitemap.xml                 For search engines (generated; don't edit by hand)
+├── robots.txt                  Lets search engines crawl everything except archive/, points to the sitemap
 ├── CNAME                       Custom domain (www.gjuxdesign.in)
 └── googlef879fc9d873e2131.html Google Search Console verification
 ```
@@ -56,6 +61,7 @@ This repository is the source of my portfolio. I design and build it myself, and
 - **Every file has one owner.** An image lives with the page or project it belongs to. If another page shows it too, that page links to it there instead of keeping a copy. Only files with no single owner (CSS, scripts, avatar) go in `assets/shared/`.
 - **Nothing is deleted outright.** Work that's no longer live moves to `archive/`, so earlier iterations stay visible and recoverable.
 - **Every commit explains itself.** Commit messages say what changed and *why*, so the history reads as a design log.
+- **The sitemap stays current.** Any change that adds, removes, renames or updates a page also runs `python3 tools/update-sitemap.py`, so search engines always see the real list of pages and when each last changed.
 
 ---
 
@@ -64,7 +70,7 @@ This repository is the source of my portfolio. I design and build it myself, and
 - Hand-written HTML, CSS and JavaScript
 - [Tailwind CSS](https://tailwindcss.com) (homepage)
 - [D3.js](https://d3js.org) and IntersectionObserver (case-study data visuals and section navigation)
-- Google Fonts: Syne, DM Sans, Inter
+- Google Fonts: Inter (homepage); Syne, DM Sans, Inter (other pages)
 - Hosted on GitHub Pages with a custom domain
 
 ---

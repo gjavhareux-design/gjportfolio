@@ -206,6 +206,13 @@
     .glass-nav #section-title-display { color: rgba(244,241,236,0.72); }
     .glass-nav .greeting-item { color: #F4F1EC; }
 
+    /* Contact form on the dark Contact section */
+    .contact-form input, .contact-form textarea {
+      background: #17181B; color: #F4F1EC; border-color: rgba(255,255,255,0.10);
+    }
+    .contact-form input::placeholder, .contact-form textarea::placeholder { color: #6B6E76; }
+    .contact-form input:focus, .contact-form textarea:focus { border-color: #ff5f00; background: #1B1C20; }
+
     .glow-card::before,
     .glow-card::after {
       content: "";
@@ -254,30 +261,6 @@
     }
 
     /* Marquee Animations */
-    @keyframes marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    .marquee-track {
-      display: flex;
-      white-space: nowrap;
-      animation: marquee 24s linear infinite;
-    }
-    .marquee-track-slow {
-      display: flex;
-      white-space: nowrap;
-      animation: marquee 34s linear infinite;
-    }
-    .marquee-track-rev {
-      display: flex;
-      white-space: nowrap;
-      animation: marquee 40s linear infinite reverse;
-    }
-    .text-outline {
-      -webkit-text-stroke: 1.5px #545455;
-      color: transparent;
-    }
-    .skills-strip .text-outline { -webkit-text-stroke-color: rgba(244, 244, 245, 0.55); }
   
     /* ========== PRELOADER (from the CD_2 Preloader page) ========== */
     body.loading { overflow: hidden !important; }
@@ -690,72 +673,6 @@
     </div>
   </section>
 
-  <!-- SKILLS MARQUEE -->
-  <section class="skills-strip py-10 md:py-4 bg-[#1d1e21] overflow-hidden border-t border-zinc-800 relative z-10">
-    <div class="flex whitespace-nowrap mb-6 md:mb-8">
-      <div class="marquee-track-slow">
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100"><i class="not-italic w-2 h-2 rounded-full bg-[#ff5f00] inline-block"></i>User Research</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100"><i class="not-italic w-2 h-2 rounded-full bg-[#ff5f00] inline-block"></i>Wireframing</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100"><i class="not-italic w-2 h-2 rounded-full bg-[#ff5f00] inline-block"></i>Prototyping</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100"><i class="not-italic w-2 h-2 rounded-full bg-[#ff5f00] inline-block"></i>Design Systems</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100"><i class="not-italic w-2 h-2 rounded-full bg-[#ff5f00] inline-block"></i>Interaction Design</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100"><i class="not-italic w-2 h-2 rounded-full bg-[#ff5f00] inline-block"></i>Usability Testing</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100"><i class="not-italic w-2 h-2 rounded-full bg-[#ff5f00] inline-block"></i>User Research</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100"><i class="not-italic w-2 h-2 rounded-full bg-[#ff5f00] inline-block"></i>Wireframing</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100"><i class="not-italic w-2 h-2 rounded-full bg-[#ff5f00] inline-block"></i>Prototyping</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100"><i class="not-italic w-2 h-2 rounded-full bg-[#ff5f00] inline-block"></i>Design Systems</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100"><i class="not-italic w-2 h-2 rounded-full bg-[#ff5f00] inline-block"></i>Interaction Design</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100"><i class="not-italic w-2 h-2 rounded-full bg-[#ff5f00] inline-block"></i>Usability Testing</span>
-      </div>
-    </div>
-    <div class="flex whitespace-nowrap mb-6 md:mb-8">
-      <div class="marquee-track-rev">
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100">Figma</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100">Framer</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100">Adobe XD</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100">Illustrator</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100">Miro</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100">VS Code</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100">GitHub</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100">Figma</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100">Framer</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100">Adobe XD</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100">Illustrator</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100">Miro</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100">VS Code</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100">GitHub</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100">Figma</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100">Framer</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100">Adobe XD</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100">Illustrator</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100">Miro</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100">VS Code</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100">GitHub</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100">Figma</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100">Framer</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100">Adobe XD</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100">Illustrator</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100">Miro</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100">VS Code</span>
-        <span class="font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em] text-zinc-100">GitHub</span>
-      </div>
-    </div>
-    <div class="flex whitespace-nowrap">
-      <div class="marquee-track-slow">
-        <span class="text-outline font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em]">Accessibility</span>
-        <span class="text-outline font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em]">WCAG 2.2</span>
-        <span class="text-outline font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em]">Design Thinking</span>
-        <span class="text-outline font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em]">Journey Mapping</span>
-        <span class="text-outline font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em]">Service Design</span>
-        <span class="text-outline font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em]">Accessibility</span>
-        <span class="text-outline font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em]">WCAG 2.2</span>
-        <span class="text-outline font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em]">Design Thinking</span>
-        <span class="text-outline font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em]">Journey Mapping</span>
-        <span class="text-outline font-['Inter'] text-[clamp(22px,1.4vw,42px)] font-bold uppercase px-[26px] flex items-center gap-[26px] tracking-[-0.01em]">Service Design</span>
-      </div>
-    </div>
-  </section>
-
   <!-- Contact Section -->
   <section id="contact" class="py-24 bg-[#2B2C30] border-t border-zinc-800 relative z-10">
     <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
@@ -767,53 +684,53 @@
         <p class="text-lg text-zinc-300 font-medium">Open to freelance projects, full-time roles, and interesting collaborations.</p>
         
         <div class="mt-10 flex flex-col gap-4">
-          <a href="mailto:gjavhare.ux@gmail.com" class="glow-card relative flex items-center gap-5 p-4 bg-white border border-zinc-200 rounded-2xl hover:border-[#ff5f00]/50 hover:shadow-md transition-all group">
-            <div class="w-12 h-12 bg-zinc-50 rounded-xl flex items-center justify-center text-xl font-bold text-zinc-400 group-hover:bg-[#ff5f00] group-hover:text-white transition-colors">@</div>
+          <a href="mailto:gjavhare.ux@gmail.com" class="glow-card relative flex items-center gap-5 p-4 bg-[#202125] border border-white/10 rounded-2xl hover:border-[#ff5f00]/60 hover:shadow-md hover:shadow-black/30 transition-all group">
+            <div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center text-xl font-bold text-zinc-400 group-hover:bg-[#ff5f00] group-hover:text-white transition-colors">@</div>
             <div class="flex-1">
-              <div class="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1">Email</div>
-              <div class="font-semibold text-ink">gjavhare.ux@gmail.com</div>
+              <div class="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-1">Email</div>
+              <div class="font-semibold text-[#F4F1EC]">gjavhare.ux@gmail.com</div>
             </div>
-            <i class="fa-solid fa-arrow-right text-zinc-300 group-hover:text-[#ff5f00] group-hover:-rotate-45 transition-all"></i>
+            <i class="fa-solid fa-arrow-right text-zinc-500 group-hover:text-[#ff5f00] group-hover:-rotate-45 transition-all"></i>
           </a>
 
-          <a href="https://www.linkedin.com/in/gjuxdesigner" target="_blank" class="glow-card relative flex items-center gap-5 p-4 bg-white border border-zinc-200 rounded-2xl hover:border-[#ff5f00]/50 hover:shadow-md transition-all group">
-            <div class="w-12 h-12 bg-zinc-50 rounded-xl flex items-center justify-center text-xl font-bold text-zinc-400 group-hover:bg-[#ff5f00] group-hover:text-white transition-colors">in</div>
+          <a href="https://www.linkedin.com/in/gjuxdesigner" target="_blank" class="glow-card relative flex items-center gap-5 p-4 bg-[#202125] border border-white/10 rounded-2xl hover:border-[#ff5f00]/60 hover:shadow-md hover:shadow-black/30 transition-all group">
+            <div class="w-12 h-12 bg-white/5 rounded-xl flex items-center justify-center text-xl font-bold text-zinc-400 group-hover:bg-[#ff5f00] group-hover:text-white transition-colors">in</div>
             <div class="flex-1">
-              <div class="text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1">LinkedIn</div>
-              <div class="font-semibold text-ink">/in/gjuxdesigner</div>
+              <div class="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-1">LinkedIn</div>
+              <div class="font-semibold text-[#F4F1EC]">/in/gjuxdesigner</div>
             </div>
-            <i class="fa-solid fa-arrow-right text-zinc-300 group-hover:text-[#ff5f00] group-hover:-rotate-45 transition-all"></i>
+            <i class="fa-solid fa-arrow-right text-zinc-500 group-hover:text-[#ff5f00] group-hover:-rotate-45 transition-all"></i>
           </a>
         </div>
       </div>
 
       <!-- Right Form -->
-      <form action="https://formspree.io/f/xojbgavr" method="POST" id="portfolio-form" class="glow-card relative bg-white p-8 md:p-10 rounded-[2rem] border border-zinc-100 shadow-2xl shadow-black/40">
+      <form action="https://formspree.io/f/xojbgavr" method="POST" id="portfolio-form" class="glow-card contact-form relative bg-[#202125] p-8 md:p-10 rounded-[2rem] border border-white/10 shadow-2xl shadow-black/40">
         <p class="sr-only" id="required-note">Fields marked with an asterisk are required.</p>
         
         <div class="grid grid-cols-2 gap-4 mb-5">
           <div>
-            <label class="block text-xs font-bold text-zinc-500 uppercase tracking-wider mb-2" for="field-first-name">First Name <span class="text-[#ff5f00]">*</span></label>
+            <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2" for="field-first-name">First Name <span class="text-[#ff5f00]">*</span></label>
             <input type="text" id="field-first-name" name="firstName" required class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[#ff5f00] focus:ring-2 focus:ring-[#ff5f00]/20 outline-none transition font-medium text-ink" placeholder="John">
           </div>
           <div>
-            <label class="block text-xs font-bold text-zinc-500 uppercase tracking-wider mb-2" for="field-last-name">Last Name <span class="text-[#ff5f00]">*</span></label>
+            <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2" for="field-last-name">Last Name <span class="text-[#ff5f00]">*</span></label>
             <input type="text" id="field-last-name" name="lastName" required class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[#ff5f00] focus:ring-2 focus:ring-[#ff5f00]/20 outline-none transition font-medium text-ink" placeholder="Doe">
           </div>
         </div>
         
         <div class="mb-5">
-          <label class="block text-xs font-bold text-zinc-500 uppercase tracking-wider mb-2" for="field-email">Email <span class="text-[#ff5f00]">*</span></label>
+          <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2" for="field-email">Email <span class="text-[#ff5f00]">*</span></label>
           <input type="email" id="field-email" name="email" required class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[#ff5f00] focus:ring-2 focus:ring-[#ff5f00]/20 outline-none transition font-medium text-ink" placeholder="john@company.com">
         </div>
         
         <div class="mb-5">
-          <label class="block text-xs font-bold text-zinc-500 uppercase tracking-wider mb-2" for="field-project-type">Project Type</label>
+          <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2" for="field-project-type">Project Type</label>
           <input type="text" id="field-project-type" name="projectType" class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[#ff5f00] focus:ring-2 focus:ring-[#ff5f00]/20 outline-none transition font-medium text-ink" placeholder="Product Design / UX Audit...">
         </div>
         
         <div class="mb-8">
-          <label class="block text-xs font-bold text-zinc-500 uppercase tracking-wider mb-2" for="field-message">Message <span class="text-[#ff5f00]">*</span></label>
+          <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2" for="field-message">Message <span class="text-[#ff5f00]">*</span></label>
           <textarea id="field-message" name="message" required rows="4" class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[#ff5f00] focus:ring-2 focus:ring-[#ff5f00]/20 outline-none transition font-medium text-ink resize-none" placeholder="Tell me about your project..."></textarea>
         </div>
         
@@ -825,25 +742,25 @@
     </div>
   </section>
 
-  <!-- HTML Sitemap -->
-  <nav aria-label="Sitemap" class="py-12 bg-white border-t border-zinc-200 text-center">
-    <h2 class="text-lg font-bold text-ink mb-6 font-['Inter']">Sitemap</h2>
-    <div class="flex flex-wrap justify-center gap-8">
-      <a href="https://www.gjuxdesign.in/" class="text-zinc-500 hover:text-[#ff5f00] font-semibold transition">Home</a>
-      <a href="about.html" class="text-zinc-500 hover:text-[#ff5f00] font-semibold transition">About</a>
-      <a href="projects/otherworks-gallery/" class="text-zinc-500 hover:text-[#ff5f00] font-semibold transition">Gallery</a>
-      <a href="projects.html" class="text-zinc-500 hover:text-[#ff5f00] font-semibold transition">Projects</a>
-    </div>
-  </nav>
-
-  <!-- Footer -->
-  <footer class="bg-white py-8 px-6 border-t border-zinc-100 flex flex-col md:flex-row justify-between items-center gap-6">
-    <div class="font-bold text-xl text-ink font-['Inter']">Ganesh Javhare<span class="text-[#ff5f00]">.</span></div>
-    <div class="text-sm font-semibold text-zinc-400 text-center tracking-wide">© 2026 Ganesh Javhare · Crafted with care in London</div>
-    <div class="flex gap-4">
-      <a href="https://www.linkedin.com/in/gjuxdesigner" target="_blank" class="w-10 h-10 bg-zinc-50 border border-zinc-200 rounded-xl flex items-center justify-center text-zinc-400 hover:border-[#ff5f00] hover:text-[#ff5f00] hover:bg-white hover:-translate-y-1 transition-all font-bold" aria-label="LinkedIn">in</a>
-      <a href="https://github.com/gjavhareux-design" target="_blank" class="w-10 h-10 bg-zinc-50 border border-zinc-200 rounded-xl flex items-center justify-center text-zinc-400 hover:border-[#ff5f00] hover:text-[#ff5f00] hover:bg-white hover:-translate-y-1 transition-all font-bold" aria-label="GitHub">Git</a>
-      <a href="https://www.behance.net/ganeshjavhare" target="_blank" class="w-10 h-10 bg-zinc-50 border border-zinc-200 rounded-xl flex items-center justify-center text-zinc-400 hover:border-[#ff5f00] hover:text-[#ff5f00] hover:bg-white hover:-translate-y-1 transition-all font-bold" aria-label="Behance">Bé</a>
+  <!-- Footer: one strip. The small links double as the HTML sitemap for search engines. -->
+  <footer class="site-footer bg-[#1d1e21] border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3 text-sm">
+        <span class="font-bold text-[#F4F1EC]">Ganesh Javhare<span class="text-[#ff5f00]">.</span></span>
+        <span class="text-zinc-500">© 2026 · London</span>
+      </div>
+      <nav aria-label="Site pages" class="flex flex-wrap justify-center gap-x-5 gap-y-1 text-xs text-zinc-500">
+        <a href="https://www.gjuxdesign.in/" class="hover:text-[#F4F1EC] transition">Home</a>
+        <a href="#work" class="hover:text-[#F4F1EC] transition">Case studies</a>
+        <a href="about.html" class="hover:text-[#F4F1EC] transition">About</a>
+        <a href="projects/otherworks-gallery/" class="hover:text-[#F4F1EC] transition">Gallery</a>
+        <a href="articles/designing-for-a-regulator.html" class="hover:text-[#F4F1EC] transition">Writing</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="https://www.linkedin.com/in/gjuxdesigner" target="_blank" rel="noopener" aria-label="LinkedIn" class="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-500 hover:text-[#ff5f00] hover:bg-white/5 transition"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://github.com/gjavhareux-design" target="_blank" rel="noopener" aria-label="GitHub" class="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-500 hover:text-[#ff5f00] hover:bg-white/5 transition"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.behance.net/ganeshjavhare" target="_blank" rel="noopener" aria-label="Behance" class="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-500 hover:text-[#ff5f00] hover:bg-white/5 transition"><i class="fa-brands fa-behance"></i></a>
+      </div>
     </div>
   </footer>
 
