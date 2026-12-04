@@ -222,19 +222,6 @@
       background-blend-mode: multiply;
     }
 
-    /* --- Project cards as sheets of watercolour paper ---
-       Each card is a lighter cream sheet with a hand-drawn edge: a small script (end of page)
-       clips it to a 12px-rounded outline that wavers very slightly, like a line drawn by hand,
-       so photos at the card's edge follow it too. Without JavaScript the cards keep plain
-       rounded corners. */
-    .wc-card {
-      background-color: #FBF8F3;
-      border-radius: 12px;
-      transition: transform .3s ease;
-    }
-    .wc-card.deckled { border-radius: 0; }
-    .wc-card:hover { transform: translateY(-3px); }
-
     /* Contact form on the dark Contact section */
     .contact-form input, .contact-form textarea {
       background: #17181B; color: #F4F1EC; border-color: rgba(255,255,255,0.10);
@@ -598,7 +585,7 @@
         </div>
 
         <!-- Project 1 (Full Width) -->
-        <a href="projects/maharera/maharera-case-study.html" aria-label="Read the MahaRERA Portal case study" class="glow-card wc-card relative block overflow-hidden hover:border-[#ff5f00]/40 hover:shadow-[#ff5f00]/5 transition-all duration-500 group flex flex-col md:flex-row">
+        <a href="projects/maharera/maharera-case-study.html" aria-label="Read the MahaRERA Portal case study" class="glow-card relative block bg-zinc-50 rounded-[2.5rem] overflow-hidden border border-zinc-200 hover:border-[#ff5f00]/40 hover:shadow-2xl hover:shadow-[#ff5f00]/5 transition-all duration-500 group flex flex-col md:flex-row">
           <div class="md:w-[55%] relative overflow-hidden bg-zinc-100 aspect-video md:aspect-auto">
             <img src="assets/home/maharera-hero.webp" alt="MahaRERA website and portal redesign shown on laptop, tablet and phone" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
           </div>
@@ -626,7 +613,7 @@
       <div class="grid md:grid-cols-2 gap-8">
         
         <!-- Project 2: IYR -->
-        <a href="projects/imagine-as-you-read/imagine-as-you-read-case-study.html" aria-label="Read the Imagine As You Read case study" class="glow-card wc-card relative block overflow-hidden transition-all duration-300 group flex flex-col h-full">
+        <a href="projects/imagine-as-you-read/imagine-as-you-read-case-study.html" aria-label="Read the Imagine As You Read case study" class="glow-card relative block bg-zinc-50 rounded-3xl overflow-hidden border border-zinc-100 hover:border-[#ff5f00]/30 hover:shadow-xl transition-all duration-300 group flex flex-col h-full">
           <div class="relative overflow-hidden aspect-video">
             <img src="assets/home/thumb-imagine-as-you-read.webp" alt="Imagine app on a phone above an open book, with a moonlit castle rising from the page" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
           </div>
@@ -642,7 +629,7 @@
         </a>
 
         <!-- Project 3: XP Sarthi -->
-        <a href="#" class="glow-card wc-card relative block overflow-hidden transition-all duration-300 group flex flex-col h-full">
+        <a href="#" class="glow-card relative block bg-zinc-50 rounded-3xl overflow-hidden border border-zinc-100 hover:border-[#ff5f00]/30 hover:shadow-xl transition-all duration-300 group flex flex-col h-full">
           <div class="relative overflow-hidden aspect-video">
             <img src="assets/home/thumb-xp-sarthi.webp" alt="Traveller pointing a phone at an ancient temple while XP Sarthi overlays its history in AR" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
           </div>
@@ -658,7 +645,7 @@
         </a>
 
         <!-- Project 4: ZenSphere -->
-        <div class="glow-card wc-card relative overflow-hidden transition-all duration-300 group flex flex-col h-full cursor-not-allowed">
+        <div class="glow-card relative bg-zinc-50 rounded-3xl overflow-hidden border border-zinc-100 hover:border-[#ff5f00]/30 hover:shadow-xl transition-all duration-300 group flex flex-col h-full cursor-not-allowed">
           <div class="relative overflow-hidden aspect-video grayscale group-hover:grayscale-0 transition duration-500">
             <img src="https://picsum.photos/id/401/600/400" alt="ZenSphere" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
             <div class="absolute inset-0 bg-zinc-900/40 flex items-center justify-center">
@@ -678,7 +665,7 @@
 
 
         <!-- Project 5: FocusXR (concept) -->
-        <a href="projects/focusxr/focusxr-case-study.html" aria-label="Read the FocusXR concept case study" class="glow-card wc-card relative block overflow-hidden transition-all duration-300 group flex flex-col h-full">
+        <a href="projects/focusxr/focusxr-case-study.html" aria-label="Read the FocusXR concept case study" class="glow-card relative block bg-zinc-50 rounded-3xl overflow-hidden border border-zinc-100 hover:border-[#ff5f00]/30 hover:shadow-xl transition-all duration-300 group flex flex-col h-full">
           <div class="relative overflow-hidden aspect-video">
             <img src="assets/home/thumb-focusxr.webp" alt="Student in a VR headset in a lecture hall, surrounded by FocusXR panels: AI tutor, live captions, notes and analytics" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
           </div>
@@ -970,65 +957,6 @@
       finish();
     });
   });
-  </script>
-  <script>
-    // Hand-drawn edges for the project cards: each card is clipped to a rounded rectangle
-    // (12px corners) whose outline wavers very slightly, like a line drawn by hand: a slow
-    // ~1px wave and a hint of jitter, seeded per card. Redrawn whenever a card changes size.
-    (function () {
-      var cards = document.querySelectorAll('.wc-card');
-      if (!cards.length || !window.CSS || !CSS.supports('clip-path', 'polygon(0 0, 1px 0, 0 1px)')) return;
-      var R = 12, INSET = 1.5, STEP = 4;
-      function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; }
-
-      // Walk the outline of a rounded rectangle: returns [x, y, nx, ny] (point and inward normal)
-      function outline(w, h) {
-        var pts = [], x0 = INSET, y0 = INSET, x1 = w - INSET, y1 = h - INSET, t, a;
-        function arc(cx, cy, from) {
-          for (a = 0; a < Math.PI / 2; a += STEP / R) {
-            var ang = from + a, nx = Math.cos(ang), ny = Math.sin(ang);
-            pts.push([cx + nx * R, cy + ny * R, -nx, -ny]);
-          }
-        }
-        for (t = x0 + R; t < x1 - R; t += STEP) pts.push([t, y0, 0, 1]);
-        arc(x1 - R, y0 + R, -Math.PI / 2);
-        for (t = y0 + R; t < y1 - R; t += STEP) pts.push([x1, t, -1, 0]);
-        arc(x1 - R, y1 - R, 0);
-        for (t = x1 - R; t > x0 + R; t -= STEP) pts.push([t, y1, 0, -1]);
-        arc(x0 + R, y1 - R, Math.PI / 2);
-        for (t = y1 - R; t > y0 + R; t -= STEP) pts.push([x0, t, 1, 0]);
-        arc(x0 + R, y0 + R, Math.PI);
-        return pts;
-      }
-
-      function shape(card, seed) {
-        var w = card.offsetWidth, h = card.offsetHeight;
-        if (!w || !h) return;
-        var rand = rng(seed), waves = [], k;
-        for (k = 0; k < 4; k++) waves.push([rand() * 6.283, 1 / (90 + rand() * 260), 0.35 + rand() * 0.35]);
-        var dist = 0, prev = null;
-        var poly = outline(w, h).map(function (p) {
-          if (prev) dist += Math.hypot(p[0] - prev[0], p[1] - prev[1]);
-          prev = p;
-          var v = 0;
-          for (k = 0; k < waves.length; k++) v += Math.sin(dist * waves[k][1] * 6.283 + waves[k][0]) * waves[k][2];
-          v += (rand() - 0.5) * 0.25;                       // the faint tremor of a hand
-          var off = Math.max(-INSET, v);                    // never wander outside the card
-          return (p[0] + p[2] * off).toFixed(1) + 'px ' + (p[1] + p[3] * off).toFixed(1) + 'px';
-        });
-        card.style.clipPath = 'polygon(' + poly.join(',') + ')';
-        card.classList.add('deckled');
-      }
-
-      var list = Array.prototype.slice.call(cards);
-      list.forEach(function (c, i) { shape(c, 1234 + i * 7919); });
-      if ('ResizeObserver' in window) {
-        var ro = new ResizeObserver(function (entries) {
-          entries.forEach(function (e) { shape(e.target, 1234 + list.indexOf(e.target) * 7919); });
-        });
-        list.forEach(function (c) { ro.observe(c); });
-      }
-    })();
   </script>
   <script src="assets/home/watercolor-hero.js" defer></script>
 </body>
