@@ -155,19 +155,22 @@
     }
     .glow-nav { --glow-size: 240px; }
 
-    /* --- Black glass header, Nothing-phone style ---
-       Clear, dark glass rather than frosted: only a light blur, so the page behind stays
-       recognisable, darkened to near-black by the glass itself (backdrop brightness) under a thin
-       black tint. A fine dot-matrix texture sits in the glass, like Nothing's wallpapers and
-       Glyph lighting; a thin gloss and a crisp hairline rim catch the light. Text inside is light;
-       the orange accents stay. */
+    /* --- Black fluted glass header (after Nothing's ribbed-glass wallpapers) ---
+       The pill is a sheet of dark glass made of vertical cylinders, 16px wide. In Chromium
+       browsers (.refract) the page behind is really refracted: an SVG displacement map bends the
+       view across each cylinder (barely at its centre, strongly at its edges), so shapes behind
+       break into curved vertical slices. Every browser gets the rib shading (a hairline seam and
+       a soft highlight on each cylinder), a dark tint, a gloss on the top half and a bright rim. */
     .glass-nav {
       background:
-        radial-gradient(circle at center, rgba(255,255,255,0.09) 0 0.7px, transparent 1.1px) 0 0 / 5px 5px,
+        repeating-linear-gradient(90deg,
+          rgba(0,0,0,0.38) 0px, rgba(0,0,0,0.10) 1px,
+          rgba(255,255,255,0.04) 3px, rgba(255,255,255,0.08) 4.5px, rgba(255,255,255,0.02) 8px,
+          rgba(0,0,0,0) 11px, rgba(0,0,0,0.14) 14.5px, rgba(0,0,0,0.38) 16px),
         linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.02) 45%, rgba(255,255,255,0) 50%),
-        linear-gradient(180deg, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.16) 60%, rgba(0,0,0,0.26) 100%);
-      -webkit-backdrop-filter: blur(6px) saturate(130%) brightness(0.32) contrast(1.1);
-      backdrop-filter: blur(6px) saturate(130%) brightness(0.32) contrast(1.1);
+        linear-gradient(180deg, rgba(0,0,0,0.12) 0%, rgba(0,0,0,0.06) 60%, rgba(0,0,0,0.16) 100%);
+      -webkit-backdrop-filter: blur(6px) saturate(220%) brightness(0.46) contrast(1.1);
+      backdrop-filter: blur(6px) saturate(220%) brightness(0.46) contrast(1.1);
       border: 1px solid rgba(255,255,255,0.14);
       box-shadow:
         inset 0 1px 0 rgba(255,255,255,0.32),
@@ -176,6 +179,9 @@
         inset 0 -1px 0 rgba(255,255,255,0.05),
         0 16px 36px -14px rgba(0,0,0,0.55),
         0 2px 6px rgba(0,0,0,0.16);
+    }
+    .glass-nav.refract {
+      backdrop-filter: url(#nav-flutes) blur(1.2px) saturate(240%) brightness(0.5) contrast(1.15);
     }
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
       .glass-nav { background: rgba(20,20,22,0.94); }   /* no blur support: stay readable */
@@ -393,6 +399,14 @@
   </div>
 
 
+  <!-- Fluted-glass refraction map for the header (used by .glass-nav.refract, Chromium only).
+       Red channel: sideways shift across each 16px cylinder (128 = none). -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="nav-flutes" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feImage href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAACWAAAAAICAIAAADyEFPdAAAAkElEQVR42u3ZMQ5AAAAEwSUqhUQh+K2nq7xBxEyu3B/cMF7XVHMttdZWe5111Fl7bbXWUnNNz/R6vV6v1+v1er1er9fr9Xq9Xq/X6/V6/Rf7MQAAAAAAAOA3HIQAAAAAAACQgxAAAAAAAADIQQgAAAAAAADkIAQAAAAAAAByEAIAAAAAAAA5CAEAAAAAAIAX3Gsflw4MBlqfAAAAAElFTkSuQmCC" x="0" y="0" width="2400" height="200" preserveAspectRatio="none" result="flutes" />
+      <feDisplacementMap in="SourceGraphic" in2="flutes" scale="34" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
   <!-- Centered, Pill-shaped Glass Header -->
   <nav class="glow-card glow-nav glass-nav fixed top-5 left-0 right-0 mx-auto w-[calc(100%-2rem)] max-w-5xl h-16 rounded-full z-50 transition-all duration-300">
     <div class="px-4 h-full flex justify-between items-center relative">
@@ -1006,6 +1020,10 @@
       finish();
     });
   });
+  </script>
+  <script>
+    // Real refraction for the fluted-glass header: Chromium renders SVG filters in backdrop-filter
+    if (navigator.userAgentData) { var gn = document.querySelector('.glass-nav'); if (gn) gn.classList.add('refract'); }
   </script>
   <script src="assets/home/watercolor-hero.js" defer></script>
 </body>
