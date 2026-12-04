@@ -69,9 +69,10 @@
       var t = clearEl.getBoundingClientRect();
       left = Math.max(left, t.right - r.left + 48);
     }
-    var right = W * 0.93;
-    if (right - left < 300) { region = null; return; }
-    region = { x0: left, x1: right, y0: H * 0.16, y1: H * 0.8 };
+    if (W - left < 300) { region = null; return; }
+    // The sketch runs off the right edge of the hero (no border), so the painting area is a
+    // little wider than the page; the composition is laid out on its visible part.
+    region = { x0: left, x1: W * 0.94, y0: H * 0.16, y1: H * 0.8, edge: W + 40 };
   }
 
   // ---------------------------------------------------------------------------
@@ -146,7 +147,7 @@
     for (var m = 0; m < 2; m++) {
       var mw = wobble(rand, 1);
       var base = groundY - rh * (0.06 + m * 0.03), peak = rh * (0.42 - m * 0.12) * (0.8 + rand() * 0.4);
-      var px = R.x0 + rw * (0.25 + rand() * 0.5);
+      var px = m === 0 ? R.x0 + rw * (0.75 + rand() * 0.35) : R.x0 + rw * (0.25 + rand() * 0.5);   // the far ridge continues off the page
       var grd = wash.createLinearGradient(0, base - peak, 0, base);
       var g = m ? 'rgba(96,100,108,' : 'rgba(130,134,140,';
       grd.addColorStop(0, g + (m ? 0.34 : 0.22) + ')');
@@ -154,12 +155,12 @@
       grd.addColorStop(1, g + '0)');
       wash.save(); wash.filter = 'blur(2.5px)';
       wash.beginPath(); wash.moveTo(R.x0, base);
-      for (var x = R.x0; x <= R.x1; x += 4) {
+      for (var x = R.x0; x <= R.edge; x += 4) {
         var t = (x - px) / (rw * (0.26 + m * 0.08));
         var hgt = peak * Math.exp(-t * t * 1.4) * (1 + 0.14 * mw(x * 0.006)) + peak * 0.08 * (1 + mw(x * 0.013 + 3));
         wash.lineTo(x, base - Math.max(0, hgt));
       }
-      wash.lineTo(R.x1, base); wash.closePath();
+      wash.lineTo(R.edge, base); wash.closePath();
       wash.fillStyle = grd; wash.fill(); wash.restore();
     }
     ops.push({ kind: 'fade', layer: 'wash', t0: 0, dur: 1.6 });
@@ -193,7 +194,8 @@
     gr.globalAlpha = 1;
     // dry-brush water lines
     for (var wl = 0; wl < 7; wl++) {
-      var wy = groundY + 6 + wl * (4 + rand() * 5), wx = R.x0 + rw * (0.05 + rand() * 0.4), wlen = rw * (0.15 + rand() * 0.45);
+      var wy = groundY + 6 + wl * (4 + rand() * 5), wx = R.x0 + rw * (0.05 + rand() * 0.4);
+      var wlen = rand() < 0.5 ? R.edge - wx : rw * (0.15 + rand() * 0.45);   // some lines run off the edge
       gr.fillStyle = 'rgba(70,72,78,' + (0.12 + rand() * 0.18) + ')';
       for (x = 0; x < wlen; x += 2) if (rand() > 0.12) gr.fillRect(wx + x, wy + Math.sin(x * 0.05) * 0.6, 2.2, 0.8 + rand() * 0.9);
     }
