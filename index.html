@@ -211,7 +211,9 @@
       background: #17181B; color: #F4F1EC; border-color: rgba(255,255,255,0.10);
     }
     .contact-form input::placeholder, .contact-form textarea::placeholder { color: #6B6E76; }
-    .contact-form input:focus, .contact-form textarea:focus { border-color: #ff5f00; background: #1B1C20; }
+    .contact-form input:focus, .contact-form textarea:focus { border-color: #ff5f00; background: #1B1C20; box-shadow: none; }
+    /* The card's cursor glow passes under the fields, not over them */
+    .contact-form input, .contact-form textarea { position: relative; z-index: 32; }
 
     .glow-card::before,
     .glow-card::after {
@@ -710,27 +712,27 @@
         <div class="grid grid-cols-2 gap-4 mb-5">
           <div>
             <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2" for="field-first-name">First Name <span class="text-[#ff5f00]">*</span></label>
-            <input type="text" id="field-first-name" name="firstName" required class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[#ff5f00] focus:ring-2 focus:ring-[#ff5f00]/20 outline-none transition font-medium text-ink" placeholder="John">
+            <input type="text" id="field-first-name" name="firstName" required class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[#ff5f00] outline-none transition font-medium text-ink" placeholder="John">
           </div>
           <div>
             <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2" for="field-last-name">Last Name <span class="text-[#ff5f00]">*</span></label>
-            <input type="text" id="field-last-name" name="lastName" required class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[#ff5f00] focus:ring-2 focus:ring-[#ff5f00]/20 outline-none transition font-medium text-ink" placeholder="Doe">
+            <input type="text" id="field-last-name" name="lastName" required class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[#ff5f00] outline-none transition font-medium text-ink" placeholder="Doe">
           </div>
         </div>
         
         <div class="mb-5">
           <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2" for="field-email">Email <span class="text-[#ff5f00]">*</span></label>
-          <input type="email" id="field-email" name="email" required class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[#ff5f00] focus:ring-2 focus:ring-[#ff5f00]/20 outline-none transition font-medium text-ink" placeholder="john@company.com">
+          <input type="email" id="field-email" name="email" required class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[#ff5f00] outline-none transition font-medium text-ink" placeholder="john@company.com">
         </div>
         
         <div class="mb-5">
           <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2" for="field-project-type">Project Type</label>
-          <input type="text" id="field-project-type" name="projectType" class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[#ff5f00] focus:ring-2 focus:ring-[#ff5f00]/20 outline-none transition font-medium text-ink" placeholder="Product Design / UX Audit...">
+          <input type="text" id="field-project-type" name="projectType" class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[#ff5f00] outline-none transition font-medium text-ink" placeholder="Product Design / UX Audit...">
         </div>
         
         <div class="mb-8">
           <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2" for="field-message">Message <span class="text-[#ff5f00]">*</span></label>
-          <textarea id="field-message" name="message" required rows="4" class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[#ff5f00] focus:ring-2 focus:ring-[#ff5f00]/20 outline-none transition font-medium text-ink resize-none" placeholder="Tell me about your project..."></textarea>
+          <textarea id="field-message" name="message" required rows="4" class="w-full px-4 py-3 rounded-xl border border-zinc-200 focus:border-[#ff5f00] outline-none transition font-medium text-ink resize-none" placeholder="Tell me about your project..."></textarea>
         </div>
         
         <button type="submit" id="form-submit-btn" class="w-full bg-[#ff5f00] text-white font-bold py-4 rounded-xl hover:bg-[#e65500] hover:-translate-y-1 transition-all duration-300 shadow-lg shadow-[#ff5f00]/20 flex items-center justify-center gap-2">
