@@ -222,6 +222,19 @@
       background-blend-mode: multiply;
     }
 
+    /* --- Project cards as sheets of watercolour paper ---
+       Each card is a lighter cream sheet with a deckled (hand-torn) edge, like the hero's
+       taped border. A small script (end of page) cuts each card to a rough outline with a
+       clip-path polygon, so photos at the card's edge get the same rough edge. Without
+       JavaScript the cards keep neat rounded corners. */
+    .wc-card {
+      background-color: #FBF8F3;
+      border-radius: 1.25rem;
+      transition: transform .3s ease;
+    }
+    .wc-card.deckled { border-radius: 0; }
+    .wc-card:hover { transform: translateY(-3px); }
+
     /* Contact form on the dark Contact section */
     .contact-form input, .contact-form textarea {
       background: #17181B; color: #F4F1EC; border-color: rgba(255,255,255,0.10);
@@ -412,7 +425,7 @@
 
 
   <!-- Centered, Pill-shaped Glass Header -->
-  <nav class="glow-card glow-nav glass-nav fixed top-5 left-0 right-0 mx-auto w-[calc(100%-2rem)] max-w-5xl h-16 rounded-full z-50 transition-all duration-300">
+  <nav class="glow-card glow-nav glass-nav fixed top-8 left-0 right-0 mx-auto w-[calc(100%-2rem)] lg:w-[61.8vw] max-w-5xl h-16 rounded-full z-50 transition-all duration-300">
     <div class="px-4 h-full flex justify-between items-center relative">
       
       <!-- Left: Logo & Branding -->
@@ -585,7 +598,7 @@
         </div>
 
         <!-- Project 1 (Full Width) -->
-        <a href="projects/maharera/maharera-case-study.html" aria-label="Read the MahaRERA Portal case study" class="glow-card relative block bg-zinc-50 rounded-[2.5rem] overflow-hidden border border-zinc-200 hover:border-[#ff5f00]/40 hover:shadow-2xl hover:shadow-[#ff5f00]/5 transition-all duration-500 group flex flex-col md:flex-row">
+        <a href="projects/maharera/maharera-case-study.html" aria-label="Read the MahaRERA Portal case study" class="glow-card wc-card relative block overflow-hidden hover:border-[#ff5f00]/40 hover:shadow-[#ff5f00]/5 transition-all duration-500 group flex flex-col md:flex-row">
           <div class="md:w-[55%] relative overflow-hidden bg-zinc-100 aspect-video md:aspect-auto">
             <img src="assets/home/maharera-hero.webp" alt="MahaRERA website and portal redesign shown on laptop, tablet and phone" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
           </div>
@@ -613,7 +626,7 @@
       <div class="grid md:grid-cols-2 gap-8">
         
         <!-- Project 2: IYR -->
-        <a href="projects/imagine-as-you-read/imagine-as-you-read-case-study.html" aria-label="Read the Imagine As You Read case study" class="glow-card relative block bg-zinc-50 rounded-3xl overflow-hidden border border-zinc-100 hover:border-[#ff5f00]/30 hover:shadow-xl transition-all duration-300 group flex flex-col h-full">
+        <a href="projects/imagine-as-you-read/imagine-as-you-read-case-study.html" aria-label="Read the Imagine As You Read case study" class="glow-card wc-card relative block overflow-hidden transition-all duration-300 group flex flex-col h-full">
           <div class="relative overflow-hidden aspect-video">
             <img src="assets/home/thumb-imagine-as-you-read.webp" alt="Imagine app on a phone above an open book, with a moonlit castle rising from the page" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
           </div>
@@ -629,7 +642,7 @@
         </a>
 
         <!-- Project 3: XP Sarthi -->
-        <a href="#" class="glow-card relative block bg-zinc-50 rounded-3xl overflow-hidden border border-zinc-100 hover:border-[#ff5f00]/30 hover:shadow-xl transition-all duration-300 group flex flex-col h-full">
+        <a href="#" class="glow-card wc-card relative block overflow-hidden transition-all duration-300 group flex flex-col h-full">
           <div class="relative overflow-hidden aspect-video">
             <img src="assets/home/thumb-xp-sarthi.webp" alt="Traveller pointing a phone at an ancient temple while XP Sarthi overlays its history in AR" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
           </div>
@@ -645,7 +658,7 @@
         </a>
 
         <!-- Project 4: ZenSphere -->
-        <div class="glow-card relative bg-zinc-50 rounded-3xl overflow-hidden border border-zinc-100 hover:border-[#ff5f00]/30 hover:shadow-xl transition-all duration-300 group flex flex-col h-full cursor-not-allowed">
+        <div class="glow-card wc-card relative overflow-hidden transition-all duration-300 group flex flex-col h-full cursor-not-allowed">
           <div class="relative overflow-hidden aspect-video grayscale group-hover:grayscale-0 transition duration-500">
             <img src="https://picsum.photos/id/401/600/400" alt="ZenSphere" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
             <div class="absolute inset-0 bg-zinc-900/40 flex items-center justify-center">
@@ -665,7 +678,7 @@
 
 
         <!-- Project 5: FocusXR (concept) -->
-        <a href="projects/focusxr/focusxr-case-study.html" aria-label="Read the FocusXR concept case study" class="glow-card relative block bg-zinc-50 rounded-3xl overflow-hidden border border-zinc-100 hover:border-[#ff5f00]/30 hover:shadow-xl transition-all duration-300 group flex flex-col h-full">
+        <a href="projects/focusxr/focusxr-case-study.html" aria-label="Read the FocusXR concept case study" class="glow-card wc-card relative block overflow-hidden transition-all duration-300 group flex flex-col h-full">
           <div class="relative overflow-hidden aspect-video">
             <img src="assets/home/thumb-focusxr.webp" alt="Student in a VR headset in a lecture hall, surrounded by FocusXR panels: AI tutor, live captions, notes and analytics" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
           </div>
@@ -957,6 +970,51 @@
       finish();
     });
   });
+  </script>
+  <script>
+    // Deckled (hand-torn) edges for the project cards: each card is clipped to a rough outline.
+    // The edge wobbles ~2px with an occasional deeper tear, sits ~4px inside the card, and is
+    // seeded per card so each sheet tears differently. Redrawn whenever a card changes size.
+    (function () {
+      var cards = document.querySelectorAll('.wc-card');
+      if (!cards.length || !window.CSS || !CSS.supports('clip-path', 'polygon(0 0, 1px 0, 0 1px)')) return;
+      function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; }
+      function edgeFn(rand) {
+        var waves = [], tears = [], i;
+        for (i = 1; i <= 7; i++) waves.push([rand() * 6.283, 0.004 + rand() * 0.05 * i, 1.6 / Math.sqrt(i)]);
+        for (i = 0; i < 2 + Math.floor(rand() * 3); i++) tears.push([rand(), 6 + rand() * 14, 2.5 + rand() * 3.5]);
+        return function (t, len) {
+          var v = 0, k;
+          for (k = 0; k < waves.length; k++) v += Math.sin(t * waves[k][1] * 6.283 + waves[k][0]) * waves[k][2];
+          v += (rand() - 0.5) * 0.45;                                   // paper fibres
+          for (k = 0; k < tears.length; k++) {
+            var d = (t - tears[k][0] * len) / tears[k][1];
+            v += tears[k][2] * Math.exp(-d * d);                        // an occasional deeper tear
+          }
+          return 4 + v * 0.75;                                          // inset from the card edge, px
+        };
+      }
+      function shape(card, seed) {
+        var w = card.offsetWidth, h = card.offsetHeight;
+        if (!w || !h) return;
+        var rand = rng(seed), step = 4, pts = [], t;
+        var top = edgeFn(rand), right = edgeFn(rand), bottom = edgeFn(rand), left = edgeFn(rand);
+        for (t = 0; t < w; t += step) pts.push([t, top(t, w)]);
+        for (t = 0; t < h; t += step) pts.push([w - right(t, h), t]);
+        for (t = w; t > 0; t -= step) pts.push([t, h - bottom(t, w)]);
+        for (t = h; t > 0; t -= step) pts.push([left(t, h), t]);
+        card.style.clipPath = 'polygon(' + pts.map(function (p) { return p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px'; }).join(',') + ')';
+        card.classList.add('deckled');
+      }
+      var list = Array.prototype.slice.call(cards);
+      list.forEach(function (c, i) { shape(c, 1234 + i * 7919); });
+      if ('ResizeObserver' in window) {
+        var ro = new ResizeObserver(function (entries) {
+          entries.forEach(function (e) { shape(e.target, 1234 + list.indexOf(e.target) * 7919); });
+        });
+        list.forEach(function (c) { ro.observe(c); });
+      }
+    })();
   </script>
   <script src="assets/home/watercolor-hero.js" defer></script>
 </body>
