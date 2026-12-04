@@ -211,6 +211,17 @@
     .glass-nav #section-title-display { color: rgba(244,241,236,0.72); }
     .glass-nav .greeting-item { color: #F4F1EC; }
 
+    /* --- Watercolor paper for the Work section ---
+       The hero's cold-press paper (same colour, same grain recipe at the same strength), as a
+       small repeating tile so a tall section stays cheap to paint. The grain is multiplied into
+       the paper colour, like the hero's overlay. */
+    .paper-texture {
+      background-color: #F5EFE6;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23F5EFE6' surfaceScale='1.35'%3E%3CfeDistantLight azimuth='45' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23p%29' opacity='0.34'/%3E%3C/svg%3E");
+      background-size: 320px 320px;
+      background-blend-mode: multiply;
+    }
+
     /* Contact form on the dark Contact section */
     .contact-form input, .contact-form textarea {
       background: #17181B; color: #F4F1EC; border-color: rgba(255,255,255,0.10);
@@ -553,7 +564,7 @@
   </section>
 
   <!-- Work Section -->
-  <section id="work" class="py-24 bg-white relative z-10 border-t border-zinc-200">
+  <section id="work" class="py-24 paper-texture relative z-10 border-t border-[#262422]/10">
     <div class="max-w-7xl mx-auto px-6">
       
       <!-- Section Header -->
