@@ -377,6 +377,22 @@
     .wc-swatch[aria-checked="true"] { box-shadow: 0 0 0 2px #F5EFE6, 0 0 0 3.5px #262422; }
     .wc-swatch:focus-visible { outline: 2px solid #262422; outline-offset: 3px; }
     .wc-hint-touch { display: none; }
+    /* Brush button: same expand-on-hover behaviour as the header icon buttons, quieter at rest */
+    .wc-brush-btn { color: rgba(38,36,34,0.55); background: rgba(245,239,230,0.55); border-color: rgba(38,36,34,0.12);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); cursor: pointer; margin-left: auto; }
+    .wc-tools { display: flex; justify-content: flex-end; }
+    .wc-tools:hover .wc-brush-btn, .wc-tools.open .wc-brush-btn { color: #fff; }
+    .wc-tools.open .wc-brush-btn { width: 100px; background: #ff5f00; border-color: #ff5f00; }
+    .wc-tools.open .wc-brush-btn .nav-icon { opacity: 0; transform: translateY(-20px) scale(0.8); }
+    .wc-tools.open .wc-brush-btn .nav-text { opacity: 1; transform: translateY(0) scale(1); }
+    .wc-brush-btn:focus-visible { outline: 2px solid #262422; outline-offset: 2px; }
+    /* Tools panel: hidden until the brush is hovered or opened, like the header dropdown */
+    .wc-panel { position: absolute; right: 0; bottom: calc(100% + 10px); display: flex; align-items: center; gap: 0.5rem; white-space: nowrap;
+      padding: 0.5rem 0.625rem; border-radius: 9999px; background: rgba(245,239,230,0.85); border: 1px solid rgba(38,36,34,0.12);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); box-shadow: 0 6px 20px -8px rgba(38,36,34,0.25);
+      opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .3s, transform .3s, visibility .3s; }
+    .wc-panel::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 12px; } /* hover bridge */
+    .wc-tools:hover .wc-panel, .wc-tools.open .wc-panel, .wc-tools:focus-within .wc-panel { opacity: 1; visibility: visible; transform: translateY(0); }
     @media (hover: none) { .wc-hint-pointer { display: none; } .wc-hint-touch { display: inline; } }
   </style>
   <noscript><style>#preloader{display:none!important} body.loading{overflow:auto!important} body.loading #brand-icon{opacity:1!important}</style></noscript>
@@ -524,7 +540,7 @@
 
     <!-- Hero Content -->
     <div class="max-w-6xl mx-auto px-6 w-full relative z-10 top-0 md:top-10 flex flex-col md:flex-row items-center gap-20">
-      <div class="space-y-5 max-w-2xl" data-wc-clear>
+      <div class="space-y-5 max-w-4xl" data-wc-clear>
 
         <!-- Role capsules -->
         <ul class="flex flex-wrap gap-2" aria-label="Roles">
@@ -544,7 +560,7 @@
         </p>
 
         <!-- Secondary Intro Text -->
-        <p class="text-lg md:text-xl text-[#484440] font-medium leading-relaxed max-w-xl">
+        <p class="text-base md:text-lg text-[#484440] font-medium leading-relaxed max-w-[52rem]">
           From planning urban journeys to mapping user journeys, I turn complex systems into simple, inclusive and intuitive experiences for people, businesses and government.
         </p>
         
@@ -557,24 +573,40 @@
       </div>
     </div>
 
-    <!-- Watercolor controls -->
-    <div class="wc-bar absolute bottom-6 left-0 right-0 z-10 max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3" data-wc-ui>
-      <p class="text-[#484440]/80 text-xs sm:text-[0.84rem] tracking-[0.01em] flex items-center gap-2 select-none">
-        <span class="font-['Inter'] text-base text-[#B65A38]/90 leading-none" aria-hidden="true">~</span>
+    <!-- Watercolor controls: a quiet hint on the left, the tools tucked behind a brush in the corner -->
+    <div class="wc-bar absolute bottom-6 left-0 right-0 z-10 max-w-6xl mx-auto px-6 flex items-center justify-between gap-3" data-wc-ui>
+      <p class="wc-hint text-[#484440]/55 text-[0.7rem] sm:text-[0.75rem] tracking-[0.01em] flex items-center gap-1.5 select-none">
+        <span class="text-sm text-[#B65A38]/60 leading-none" aria-hidden="true">~</span>
         <span class="wc-hint-pointer">Click and drag to paint. Colours blend while the paint is wet.</span>
         <span class="wc-hint-touch">Tap the paper to drop paint</span>
       </p>
-      <div class="flex flex-wrap items-center gap-2">
-        <div role="radiogroup" aria-label="Brush colour" class="flex items-center gap-1.5 mr-1">
-          <button type="button" role="radio" class="wc-swatch" data-wc-brush="sienna" aria-checked="true" aria-label="Burnt sienna" title="Burnt sienna" style="--sw:#B65A38"></button>
-          <button type="button" role="radio" class="wc-swatch" data-wc-brush="indigo" aria-checked="false" aria-label="Indigo" title="Indigo" style="--sw:#283659"></button>
-          <button type="button" role="radio" class="wc-swatch" data-wc-brush="ochre" aria-checked="false" aria-label="Warm ochre" title="Warm ochre" style="--sw:#DC9B6A"></button>
-          <button type="button" role="radio" class="wc-swatch wc-swatch-water" data-wc-brush="water" aria-checked="false" aria-label="Clear water (blends and lifts paint)" title="Clear water" style="--sw:#cfe0ea"></button>
+      <div class="wc-tools relative" id="wc-tools">
+        <div class="wc-panel" id="wc-panel">
+          <div role="radiogroup" aria-label="Brush colour" class="flex items-center gap-1.5">
+            <button type="button" role="radio" class="wc-swatch" data-wc-brush="sienna" aria-checked="true" aria-label="Burnt sienna" title="Burnt sienna" style="--sw:#B65A38"></button>
+            <button type="button" role="radio" class="wc-swatch" data-wc-brush="indigo" aria-checked="false" aria-label="Indigo" title="Indigo" style="--sw:#283659"></button>
+            <button type="button" role="radio" class="wc-swatch" data-wc-brush="ochre" aria-checked="false" aria-label="Warm ochre" title="Warm ochre" style="--sw:#DC9B6A"></button>
+            <button type="button" role="radio" class="wc-swatch wc-swatch-water" data-wc-brush="water" aria-checked="false" aria-label="Clear water (blends and lifts paint)" title="Clear water" style="--sw:#cfe0ea"></button>
+          </div>
+          <button type="button" id="wc-drop" class="wc-chip">Drop pigment</button>
+          <button type="button" id="wc-reset" class="wc-chip">Reset</button>
         </div>
-        <button type="button" id="wc-drop" class="wc-chip">Drop pigment</button>
-        <button type="button" id="wc-reset" class="wc-chip">Reset</button>
+        <button type="button" id="wc-brush-btn" class="fluid-nav-btn wc-brush-btn" aria-expanded="false" aria-controls="wc-panel" aria-label="Painting tools">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg>
+          <span class="nav-text">Paint</span>
+        </button>
       </div>
     </div>
+    <script>
+      (function () {
+        var tools = document.getElementById('wc-tools'), btn = document.getElementById('wc-brush-btn');
+        if (!tools || !btn) return;
+        function set(open) { tools.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+        btn.addEventListener('click', function (e) { e.stopPropagation(); set(!tools.classList.contains('open')); });
+        document.addEventListener('pointerdown', function (e) { if (!tools.contains(e.target)) set(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+      })();
+    </script>
   </section>
 
   <!-- Work Section -->
