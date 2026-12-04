@@ -185,10 +185,10 @@
     .glass-nav .bg-zinc-200.w-px { background-color: rgba(255,255,255,0.16); }
     .glass-nav .fluid-nav-btn { color: #F4F1EC; border-color: rgba(255,255,255,0.10); }
     .glass-nav .fluid-nav-btn:hover { color: #fff; background: #ff5f00; border-color: #ff5f00; }
-    /* The header's cursor glow passes under the buttons and the avatar, not over them:
-       the right-hand group sits above the glow, and the buttons get a solid fill so the
+    /* The header's cursor glow passes under the logo, name, buttons and avatar, not over them:
+       both side groups sit above the glow, and the buttons get a solid fill so the
        glow can't show through them. */
-    .glass-nav .nav-right { position: relative; z-index: 32; }
+    .glass-nav .nav-left, .glass-nav .nav-right { position: relative; z-index: 32; }
     .glass-nav .fluid-nav-btn { background: #1E1E21; }
 
     /* Avatar dropdown: the same matte black glass as the header */
@@ -405,7 +405,7 @@
     <div class="px-4 h-full flex justify-between items-center relative">
       
       <!-- Left: Logo & Branding -->
-      <a href="#" class="flex items-center gap-3 hover:opacity-80 transition group z-10 pl-1">
+      <a href="#" class="nav-left flex items-center gap-3 hover:opacity-80 transition group z-10 pl-1">
         <div id="brand-icon" class="w-8 h-8 flex items-center justify-center overflow-visible" style="transition: opacity .2s">
           <!-- Thickened SVG Logo with #ff5f00 -->
           <svg id="Layer_2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 317.37 376.83" class="w-full h-full overflow-visible">
