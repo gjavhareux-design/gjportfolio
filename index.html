@@ -223,13 +223,13 @@
     }
 
     /* --- Project cards as sheets of watercolour paper ---
-       Each card is a lighter cream sheet with a deckled (hand-torn) edge, like the hero's
-       taped border. A small script (end of page) cuts each card to a rough outline with a
-       clip-path polygon, so photos at the card's edge get the same rough edge. Without
-       JavaScript the cards keep neat rounded corners. */
+       Each card is a lighter cream sheet with a hand-drawn edge: a small script (end of page)
+       clips it to a 12px-rounded outline that wavers very slightly, like a line drawn by hand,
+       so photos at the card's edge follow it too. Without JavaScript the cards keep plain
+       rounded corners. */
     .wc-card {
       background-color: #FBF8F3;
-      border-radius: 1.25rem;
+      border-radius: 12px;
       transition: transform .3s ease;
     }
     .wc-card.deckled { border-radius: 0; }
@@ -972,40 +972,54 @@
   });
   </script>
   <script>
-    // Deckled (hand-torn) edges for the project cards: each card is clipped to a rough outline.
-    // The edge wobbles ~2px with an occasional deeper tear, sits ~4px inside the card, and is
-    // seeded per card so each sheet tears differently. Redrawn whenever a card changes size.
+    // Hand-drawn edges for the project cards: each card is clipped to a rounded rectangle
+    // (12px corners) whose outline wavers very slightly, like a line drawn by hand: a slow
+    // ~1px wave and a hint of jitter, seeded per card. Redrawn whenever a card changes size.
     (function () {
       var cards = document.querySelectorAll('.wc-card');
       if (!cards.length || !window.CSS || !CSS.supports('clip-path', 'polygon(0 0, 1px 0, 0 1px)')) return;
+      var R = 12, INSET = 1.5, STEP = 4;
       function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }; }
-      function edgeFn(rand) {
-        var waves = [], tears = [], i;
-        for (i = 1; i <= 7; i++) waves.push([rand() * 6.283, 0.004 + rand() * 0.05 * i, 1.6 / Math.sqrt(i)]);
-        for (i = 0; i < 2 + Math.floor(rand() * 3); i++) tears.push([rand(), 6 + rand() * 14, 2.5 + rand() * 3.5]);
-        return function (t, len) {
-          var v = 0, k;
-          for (k = 0; k < waves.length; k++) v += Math.sin(t * waves[k][1] * 6.283 + waves[k][0]) * waves[k][2];
-          v += (rand() - 0.5) * 0.45;                                   // paper fibres
-          for (k = 0; k < tears.length; k++) {
-            var d = (t - tears[k][0] * len) / tears[k][1];
-            v += tears[k][2] * Math.exp(-d * d);                        // an occasional deeper tear
+
+      // Walk the outline of a rounded rectangle: returns [x, y, nx, ny] (point and inward normal)
+      function outline(w, h) {
+        var pts = [], x0 = INSET, y0 = INSET, x1 = w - INSET, y1 = h - INSET, t, a;
+        function arc(cx, cy, from) {
+          for (a = 0; a < Math.PI / 2; a += STEP / R) {
+            var ang = from + a, nx = Math.cos(ang), ny = Math.sin(ang);
+            pts.push([cx + nx * R, cy + ny * R, -nx, -ny]);
           }
-          return 4 + v * 0.75;                                          // inset from the card edge, px
-        };
+        }
+        for (t = x0 + R; t < x1 - R; t += STEP) pts.push([t, y0, 0, 1]);
+        arc(x1 - R, y0 + R, -Math.PI / 2);
+        for (t = y0 + R; t < y1 - R; t += STEP) pts.push([x1, t, -1, 0]);
+        arc(x1 - R, y1 - R, 0);
+        for (t = x1 - R; t > x0 + R; t -= STEP) pts.push([t, y1, 0, -1]);
+        arc(x0 + R, y1 - R, Math.PI / 2);
+        for (t = y1 - R; t > y0 + R; t -= STEP) pts.push([x0, t, 1, 0]);
+        arc(x0 + R, y0 + R, Math.PI);
+        return pts;
       }
+
       function shape(card, seed) {
         var w = card.offsetWidth, h = card.offsetHeight;
         if (!w || !h) return;
-        var rand = rng(seed), step = 4, pts = [], t;
-        var top = edgeFn(rand), right = edgeFn(rand), bottom = edgeFn(rand), left = edgeFn(rand);
-        for (t = 0; t < w; t += step) pts.push([t, top(t, w)]);
-        for (t = 0; t < h; t += step) pts.push([w - right(t, h), t]);
-        for (t = w; t > 0; t -= step) pts.push([t, h - bottom(t, w)]);
-        for (t = h; t > 0; t -= step) pts.push([left(t, h), t]);
-        card.style.clipPath = 'polygon(' + pts.map(function (p) { return p[0].toFixed(1) + 'px ' + p[1].toFixed(1) + 'px'; }).join(',') + ')';
+        var rand = rng(seed), waves = [], k;
+        for (k = 0; k < 4; k++) waves.push([rand() * 6.283, 1 / (90 + rand() * 260), 0.35 + rand() * 0.35]);
+        var dist = 0, prev = null;
+        var poly = outline(w, h).map(function (p) {
+          if (prev) dist += Math.hypot(p[0] - prev[0], p[1] - prev[1]);
+          prev = p;
+          var v = 0;
+          for (k = 0; k < waves.length; k++) v += Math.sin(dist * waves[k][1] * 6.283 + waves[k][0]) * waves[k][2];
+          v += (rand() - 0.5) * 0.25;                       // the faint tremor of a hand
+          var off = Math.max(-INSET, v);                    // never wander outside the card
+          return (p[0] + p[2] * off).toFixed(1) + 'px ' + (p[1] + p[3] * off).toFixed(1) + 'px';
+        });
+        card.style.clipPath = 'polygon(' + poly.join(',') + ')';
         card.classList.add('deckled');
       }
+
       var list = Array.prototype.slice.call(cards);
       list.forEach(function (c, i) { shape(c, 1234 + i * 7919); });
       if ('ResizeObserver' in window) {
