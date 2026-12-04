@@ -158,6 +158,14 @@
     'uniform vec2 u_simTexel;',
     'uniform vec4 u_clear;',
     'uniform float u_pxScale;',   // display pixels per CSS pixel
+    'uniform float u_margin;',    // taped border width, CSS px
+    // Distance inside the tape line along one edge, with a ragged edge: fine fibre jitter plus the
+    // occasional spot where paint crept under the tape.
+    'float tapeEdge(float along, float d, float seed){',
+    '  float jag=(noise(vec2(along*0.5,seed))-0.5)*2.2+(noise(vec2(along*0.11,seed+3.0))-0.5)*2.6+(noise(vec2(along*0.012,seed+7.0))-0.5)*5.0;',
+    '  float creep=smoothstep(0.66,0.92,noise(vec2(along*0.04,seed+9.0)))*(3.0+6.0*noise(vec2(along*0.25,seed+5.0)));',
+    '  return d+jag+creep;',
+    '}',
     'void main(){',
     '  vec2 uv=gl_FragCoord.xy/u_res;',
     '  vec2 px=gl_FragCoord.xy/u_pxScale;',
@@ -175,11 +183,17 @@
     '  vec2 e=max(abs(uv-u_clear.xy)*asp-u_clear.zw*asp,0.0);',
     '  float dr=length(e)+(fbm(uv*asp*5.0)-0.5)*0.08;',
     '  c*=1.0-0.7*(1.0-smoothstep(0.0,0.2,dr));',                   // keep the headline area light
+    '  vec2 css=u_res/u_pxScale;',
+    '  float dt=min(min(tapeEdge(px.y,px.x-u_margin,1.0),tapeEdge(px.y,css.x-u_margin-px.x,2.0)),',
+    '               min(tapeEdge(px.x,px.y-u_margin,3.0),tapeEdge(px.x,css.y-u_margin-px.y,4.0)));',
+    '  float inside=smoothstep(-0.7,0.7,dt);',
+    '  c*=inside*(1.0+0.35*exp(-max(dt,0.0)/3.0));',                 // paint stops at the tape, pooling a little at the line
     '  vec3 paper=vec3(0.961,0.937,0.902);',
     '  paper*=1.0-(fbm(px*0.004)-0.5)*0.03;',
     '  vec3 aS=vec3(0.337,1.041,1.514);',    // -ln(#B65A38) burnt sienna
     '  vec3 aI=vec3(1.852,1.551,1.053);',    // -ln(#283659) indigo
     '  vec3 aO=vec3(0.147,0.498,0.877);',    // -ln(#DC9B6A) warm ochre
+    '  paper=mix(paper*1.012,paper,inside);',                         // the taped border stayed clean, a touch brighter
     '  vec3 col=paper*exp(-(c.r*aS+c.g*aI+c.b*aO));',
     '  col+=(tooth-0.5)*0.022;',
     '  gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);',
@@ -266,7 +280,7 @@
     P.sim = program(FS_SIM, ['u_state', 'u_paper', 'u_texel', 'u_evap']);
     P.stamp = program(FS_STAMP, ['u_state', 'u_paper', 'u_texel', 'u_aspect', 'u_a', 'u_b', 'u_r', 'u_pig', 'u_load', 'u_water', 'u_deposit', 'u_smudge', 'u_drop', 'u_seed']);
     P.mix = program(FS_MIX, ['u_state', 'u_init', 'u_texel', 'u_k']);
-    P.display = program(FS_DISPLAY, ['u_state', 'u_res', 'u_simTexel', 'u_clear', 'u_pxScale']);
+    P.display = program(FS_DISPLAY, ['u_state', 'u_res', 'u_simTexel', 'u_clear', 'u_pxScale', 'u_margin']);
     for (var k in P) if (!P[k]) return;
 
     quad = gl.createBuffer();
@@ -409,6 +423,9 @@
   }
   function mixToBlank(k) { mixPass(stateA.tex, initT.tex, k, stateB.fbo); swap(); }
 
+  // Width of the taped border around the painting, in CSS px
+  function tapeMargin() { return heroW < 640 ? 12 : 22; }
+
   function display() {
     gl.useProgram(P.display.p);
     var u = P.display.u;
@@ -417,6 +434,7 @@
     gl.uniform2f(u.u_simTexel, 1 / simW, 1 / simH);
     gl.uniform4f(u.u_clear, clearRect[0], clearRect[1], clearRect[2], clearRect[3]);
     gl.uniform1f(u.u_pxScale, dispW / heroW);
+    gl.uniform1f(u.u_margin, tapeMargin());
     bindTex(0, stateA.tex);
     draw(null, dispW, dispH);
   }
@@ -484,10 +502,13 @@
         var c = g[4][Math.floor(rand() * g[4].length)];
         var x = g[0] * heroW + (rand() - 0.5) * g[2] * 2, y = g[1] * heroH + (rand() - 0.5) * g[2] * 2;
         var r0 = 1.2 + Math.pow(rand(), 2.2) * (narrow ? 3.5 : 5.5);
+        var m = tapeMargin() + 3;                       // the tape caught anything that landed on it
+        if (x < m || y < m || x > heroW - m || y > heroH - m) continue;
         blot(ctx, x, y, r0, c, 0.55 + rand() * 0.35, rand);
         if (rand() < 0.4) {
           var ang = rand() * Math.PI * 2;
-          blot(ctx, x + Math.cos(ang) * r0 * 3, y + Math.sin(ang) * r0 * 3, Math.max(0.6, r0 * 0.35), c, 0.6, rand);
+          var sx = x + Math.cos(ang) * r0 * 3, sy = y + Math.sin(ang) * r0 * 3;
+          if (sx > m && sy > m && sx < heroW - m && sy < heroH - m) blot(ctx, sx, sy, Math.max(0.6, r0 * 0.35), c, 0.6, rand);
         }
       }
     });
