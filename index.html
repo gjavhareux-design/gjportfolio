@@ -256,9 +256,9 @@
       transition: opacity 0.35s ease;
     }
 
-    /* Soft pool of golden light over the surface */
+    /* Soft pool of golden light on the card's surface, behind its text, images and buttons */
     .glow-card::after {
-      z-index: 30;
+      z-index: 0;
       background: radial-gradient(
         circle var(--glow-size) at var(--mx) var(--my),
         rgba(255, 193, 54, 0.40),
@@ -282,6 +282,9 @@
       mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
       mask-composite: exclude;
     }
+
+    .glow-card > * { z-index: 1; }
+    .glow-card > :not(.absolute):not(.fixed):not(.sr-only) { position: relative; }
 
     @media (hover: hover) {
       .glow-card:hover::before,
