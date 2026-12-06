@@ -303,24 +303,6 @@
     #work { position: sticky; top: 0; }
     #work::after { content: ""; position: absolute; inset: 0; background: #1d1e21; opacity: var(--cover, 0); pointer-events: none; z-index: 40; }
     #contact { border-radius: 2rem 2rem 0 0; box-shadow: 0 -24px 48px -12px rgba(20,18,16,0.35); margin-top: -2rem; }
-    /* Contact as dark, see-through glass: the projects behind it show through, heavily blurred,
-       as it slides over them. Same matte grain and glass rim as the header. */
-    .contact-glass {
-      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), rgba(18,18,21,0.62);
-      -webkit-backdrop-filter: blur(28px) saturate(130%); backdrop-filter: blur(28px) saturate(130%);
-      border-top: 1px solid rgba(255,255,255,0.14);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.10), inset 0 12px 24px -16px rgba(255,255,255,0.08), 0 -24px 48px -12px rgba(20,18,16,0.35) !important;
-    }
-    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .contact-glass { background-color: rgba(26,26,30,0.96); } }
-    /* Panels inside: lighter panes of the same glass */
-    .contact-glass .glass-pane {
-      background: rgba(255,255,255,0.045) !important;
-      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-      border-color: rgba(255,255,255,0.12) !important;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 18px 40px -20px rgba(0,0,0,0.6) !important;
-    }
-    .contact-glass .contact-form input, .contact-glass .contact-form textarea { background: rgba(0,0,0,0.28); border-color: rgba(255,255,255,0.10); }
-    .contact-glass .contact-form input:focus, .contact-glass .contact-form textarea:focus { background: rgba(0,0,0,0.4); }
     [hidden] { display: none !important; }   /* the hidden attribute always wins over layout classes */
     body.loading { overflow: hidden !important; }
     body.loading #brand-icon { opacity: 0; }              /* header logo appears when the flying logo lands */
@@ -781,7 +763,7 @@
   </section>
 
   <!-- Contact Section -->
-  <section id="contact" class="contact-glass py-16 relative z-20">
+  <section id="contact" class="py-16 bg-[#2B2C30] relative z-20">
     <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
       
       <!-- Left Contact Info -->
@@ -791,7 +773,7 @@
         <p class="text-base text-zinc-300 font-medium">Open to freelance projects, full-time roles, and interesting collaborations.</p>
         
         <div class="pt-2 flex flex-col gap-3">
-          <a href="mailto:gjavhare.ux@gmail.com" class="glow-card glass-pane relative flex items-center gap-4 px-4 py-3 bg-[#202125] border border-white/10 rounded-2xl hover:border-[#ff5f00]/60 hover:shadow-md hover:shadow-black/30 transition-all group">
+          <a href="mailto:gjavhare.ux@gmail.com" class="glow-card relative flex items-center gap-4 px-4 py-3 bg-[#202125] border border-white/10 rounded-2xl hover:border-[#ff5f00]/60 hover:shadow-md hover:shadow-black/30 transition-all group">
             <div class="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center text-lg font-bold text-zinc-400 group-hover:bg-[#ff5f00] group-hover:text-white transition-colors">@</div>
             <div class="flex-1">
               <div class="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-0.5">Email</div>
@@ -800,7 +782,7 @@
             <i class="fa-solid fa-arrow-right text-zinc-500 group-hover:text-[#ff5f00] group-hover:-rotate-45 transition-all"></i>
           </a>
 
-          <a href="https://www.linkedin.com/in/gjuxdesigner" target="_blank" class="glow-card glass-pane relative flex items-center gap-4 px-4 py-3 bg-[#202125] border border-white/10 rounded-2xl hover:border-[#ff5f00]/60 hover:shadow-md hover:shadow-black/30 transition-all group">
+          <a href="https://www.linkedin.com/in/gjuxdesigner" target="_blank" class="glow-card relative flex items-center gap-4 px-4 py-3 bg-[#202125] border border-white/10 rounded-2xl hover:border-[#ff5f00]/60 hover:shadow-md hover:shadow-black/30 transition-all group">
             <div class="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center text-lg font-bold text-zinc-400 group-hover:bg-[#ff5f00] group-hover:text-white transition-colors">in</div>
             <div class="flex-1">
               <div class="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-0.5">LinkedIn</div>
@@ -812,7 +794,7 @@
       </div>
 
       <!-- Right Form -->
-      <form action="https://formspree.io/f/xojbgavr" method="POST" id="portfolio-form" class="glow-card glass-pane contact-form relative bg-[#202125] p-6 md:p-7 rounded-[1.75rem] border border-white/10 shadow-2xl shadow-black/40">
+      <form action="https://formspree.io/f/xojbgavr" method="POST" id="portfolio-form" class="glow-card contact-form relative bg-[#202125] p-6 md:p-7 rounded-[1.75rem] border border-white/10 shadow-2xl shadow-black/40">
         <p class="sr-only" id="required-note">Fields marked with an asterisk are required.</p>
         
         <div class="grid grid-cols-2 gap-3 mb-4">
@@ -914,7 +896,7 @@
         function shade() {
           const vh = window.innerHeight, t = contact.getBoundingClientRect().top;
           const p = Math.max(0, Math.min(1, (vh - t) / vh));
-          work.style.setProperty('--cover', (p * 0.2).toFixed(3));
+          work.style.setProperty('--cover', (p * 0.45).toFixed(3));
         }
         place(); shade();
         window.addEventListener('resize', () => { place(); shade(); });
