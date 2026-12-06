@@ -1,0 +1,2200 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO & Sitemaps Essential Tags -->
+  <title>Ink landscape experiment · Ganesh Javhare | UX Designer</title>
+  <meta name="description" content="Ganesh Javhare is a UX Designer and Researcher focused on creating simple, user-driven digital experiences.">
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://www.gjuxdesign.in/" />
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="Ganesh Javhare — UX Designer" />
+  <meta property="og:description" content="Ganesh Javhare is a UX Designer and Researcher focused on creating simple, user-driven digital experiences." />
+  <meta property="og:image" content="https://www.gjuxdesign.in/assets/home/avatar.webp" />
+  <meta property="og:url" content="https://www.gjuxdesign.in/" />
+  <meta property="og:type" content="website" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { ink: 'var(--ink)' } } } };
+  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    
+    :root {
+      --nav-height: 64px;
+      --ink: #36383d; /* Elegant dark grey — replaces near-black text */
+    }
+
+    /* --- Fluid Nav Buttons --- */
+    .fluid-nav-btn {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px; 
+        height: 40px;
+        border-radius: 20px;
+        background: rgba(0, 0, 0, 0.03);
+        border: 1px solid rgba(0,0,0,0.05);
+        transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s, color 0.3s, border-color 0.3s;
+        overflow: hidden;
+        text-decoration: none;
+        color: var(--ink);
+    }
+
+    .fluid-nav-btn .nav-icon {
+        position: absolute;
+        width: 16px; 
+        height: 16px;
+        transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .fluid-nav-btn .nav-text {
+        position: absolute;
+        opacity: 0;
+        transform: translateY(20px) scale(0.8);
+        transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        white-space: nowrap;
+        font-size: 0.85rem; 
+        font-weight: 600;
+    }
+
+    .fluid-nav-btn:hover {
+        width: 100px;
+        background: #ff5f00; /* Accent Color */
+        color: white;
+        border-color: #ff5f00;
+    }
+
+    .fluid-nav-btn:hover .nav-icon {
+        opacity: 0;
+        transform: translateY(-20px) scale(0.8); 
+    }
+
+    .fluid-nav-btn:hover .nav-text {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    /* --- Dynamic Nav Text --- */
+    .dynamic-nav-text {
+        height: var(--nav-height);
+        overflow: hidden; 
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: none; 
+    }
+
+    .greeting-roller {
+        display: flex;
+        flex-direction: column;
+        transition: opacity 0.3s ease;
+        animation: rollGreeting 6s cubic-bezier(0.64, 0, 0.35, 1) infinite;
+    }
+
+    .greeting-item {
+        height: var(--nav-height);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Inter', system-ui, sans-serif; 
+        font-size: 1.1rem; 
+        font-weight: 600;
+        color: #ff5f00; /* Accent Color */
+        width: 100%;
+        white-space: nowrap;
+    }
+
+    @keyframes rollGreeting {
+        0%, 30% { transform: translateY(0); } 
+        35%, 65% { transform: translateY(calc(var(--nav-height) * -1)); } 
+        70%, 95% { transform: translateY(calc(var(--nav-height) * -2)); } 
+        100% { transform: translateY(calc(var(--nav-height) * -3)); } 
+    }
+
+    #section-title-display {
+        font-family: 'Inter', system-ui, sans-serif;
+        font-size: 1.1rem;
+        color: #71717a;
+    }
+
+    .dynamic-nav-text.scrolled .greeting-roller {
+        opacity: 0;
+        visibility: hidden;
+        position: absolute;
+    }
+    .dynamic-nav-text.scrolled #section-title-display {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    /* Text Effect for Hero */
+    .glass-text {
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.3));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255, 255, 255, 0.4);
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,0.15));
+    }
+
+    /* --- Golden Light Glow (follows the cursor) --- */
+    .glow-card {
+      --mx: 50%;
+      --my: 50%;
+      --glow-size: 420px;
+      isolation: isolate;
+    }
+    .glow-nav { --glow-size: 240px; }
+
+    /* --- Matte black glass header ---
+       A black bar with a matte (satin) finish: no gloss or sheen. It is semi-transparent, so the
+       page behind shows through as a soft, heavily diffused glow, like frosted dark glass.
+       The edge reads as glass: a fine light outer rim, a faint inner line (the inner face of the
+       glass), light along the top inside edge and a little depth at the bottom. A very fine grain keeps the matte surface from looking like plastic.
+       (The earlier clear fluted-glass style is saved in archive/styles/.) */
+    .glass-nav {
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+        rgba(12,12,14,0.84);
+      -webkit-backdrop-filter: blur(22px) saturate(120%);
+      backdrop-filter: blur(22px) saturate(120%);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow:
+        inset 0 0 0 2px rgba(255,255,255,0.03),
+        inset 0 1px 0 rgba(255,255,255,0.14),
+        inset 0 3px 5px -3px rgba(255,255,255,0.07),
+        inset 0 -4px 6px -4px rgba(0,0,0,0.4),
+        0 14px 34px -14px rgba(0,0,0,0.55),
+        0 2px 6px rgba(0,0,0,0.16);
+    }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .glass-nav { background-color: rgba(18,18,20,0.95); }   /* no blur support: stay readable */
+    }
+    /* Hide on scroll down: the header slides up past the top edge and is gone.
+       Scroll up: it slides back down from the top into place. Transform only, no fade. */
+    .glass-nav { transition: transform .6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s, width .3s, background-color .3s; will-change: transform; }
+    .glass-nav.nav-hidden { transform: translateY(calc(-100% - 3rem)); visibility: hidden; pointer-events: none;
+      transition: transform .5s cubic-bezier(0.55, 0, 0.45, 1), visibility 0s linear .5s, width .3s, background-color .3s; }
+    .glass-nav .text-ink { color: #F4F1EC; }
+    .glass-nav .text-zinc-500 { color: rgba(244,241,236,0.6); }
+    .glass-nav .border-zinc-200 { border-color: rgba(255,255,255,0.16); }
+    .glass-nav .bg-zinc-200.w-px { background-color: rgba(255,255,255,0.16); }
+    .glass-nav .fluid-nav-btn { color: #F4F1EC; border-color: rgba(255,255,255,0.10); }
+    .glass-nav .fluid-nav-btn:hover { color: #fff; background: #ff5f00; border-color: #ff5f00; }
+    /* The header's cursor glow passes under the logo, name, buttons and avatar, not over them:
+       both side groups sit above the glow, and the buttons get a solid fill so the
+       glow can't show through them. */
+    .glass-nav .nav-left, .glass-nav .nav-right { position: relative; z-index: 32; }
+    .glass-nav .fluid-nav-btn { background: #1E1E21; }
+
+    /* Avatar dropdown: the same matte black glass as the header */
+    .glass-nav .nav-menu {
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+        rgba(12,12,14,0.88);
+      -webkit-backdrop-filter: blur(22px) saturate(120%);
+      backdrop-filter: blur(22px) saturate(120%);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      box-shadow:
+        inset 0 0 0 2px rgba(255,255,255,0.03),
+        inset 0 1px 0 rgba(255,255,255,0.14),
+        0 18px 36px -12px rgba(0,0,0,0.55),
+        0 2px 6px rgba(0,0,0,0.16);
+    }
+    .glass-nav .nav-menu a { color: rgba(244,241,236,0.88); }
+    .glass-nav .nav-menu a:hover { color: #ff7a2e; background: rgba(255,255,255,0.06); }
+    .glass-nav #section-title-display { color: rgba(244,241,236,0.72); }
+    .glass-nav .greeting-item { color: #F4F1EC; }
+
+    /* --- Watercolor paper for the Work section ---
+       The hero's cold-press paper (same colour, same grain recipe at the same strength), as a
+       small repeating tile so a tall section stays cheap to paint. The grain is multiplied into
+       the paper colour, like the hero's overlay. */
+    .paper-texture {
+      background-color: #F5EFE6;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23F5EFE6' surfaceScale='1.35'%3E%3CfeDistantLight azimuth='45' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23p%29' opacity='0.34'/%3E%3C/svg%3E");
+      background-size: 320px 320px;
+      background-blend-mode: multiply;
+    }
+
+    /* Project cards: white, with the same paper grain as the hero and Work section
+       (#work in the selector so it outranks Tailwind's bg-zinc-50 on the cards) */
+    #work .card-paper {
+      background-color: #FFFFFF;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23F5EFE6' surfaceScale='1.35'%3E%3CfeDistantLight azimuth='45' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23p%29' opacity='0.34'/%3E%3C/svg%3E");
+      background-size: 320px 320px;
+      background-blend-mode: multiply;
+    }
+
+    /* Contact form on the dark Contact section */
+    .contact-form input, .contact-form textarea {
+      background: #17181B; color: #F4F1EC; border-color: rgba(255,255,255,0.10);
+    }
+    .contact-form input::placeholder, .contact-form textarea::placeholder { color: #6B6E76; }
+    .contact-form input:focus, .contact-form textarea:focus { border-color: #ff5f00; background: #1B1C20; box-shadow: none; }
+    /* The card's cursor glow passes under the fields, not over them */
+    .contact-form input, .contact-form textarea { position: relative; z-index: 32; }
+
+    .glow-card::before,
+    .glow-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    /* Soft pool of golden light on the card's surface, behind its text, images and buttons */
+    .glow-card::after {
+      z-index: 0;
+      background: radial-gradient(
+        circle var(--glow-size) at var(--mx) var(--my),
+        rgba(255, 193, 54, 0.40),
+        rgba(230, 165, 40, 0.16) 40%,
+        transparent 70%
+      );
+    }
+
+    /* Light catching the edge of the card */
+    .glow-card::before {
+      z-index: 31;
+      padding: 1.5px;
+      background: radial-gradient(
+        circle calc(var(--glow-size) * 0.75) at var(--mx) var(--my),
+        rgba(235, 175, 45, 0.95),
+        rgba(235, 175, 45, 0.35) 45%,
+        transparent 75%
+      );
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite: exclude;
+    }
+
+    .glow-card > * { z-index: 1; }
+    .glow-card > :not(.absolute):not(.fixed):not(.sr-only) { position: relative; }
+
+    @media (hover: hover) {
+      .glow-card:hover::before,
+      .glow-card:hover::after { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .glow-card::before,
+      .glow-card::after { transition: none; }
+    }
+
+    /* Marquee Animations */
+  
+    /* ========== PRELOADER (from the CD_2 Preloader page) ========== */
+    /* Contact slides up over the Work section: Work holds still once its bottom reaches the
+       screen's bottom (its sticky top is set in JS), and Contact scrolls over it like a sheet. */
+    #work { position: sticky; top: 0; }
+    #work::after { content: ""; position: absolute; inset: 0; background: #1d1e21; opacity: var(--cover, 0); pointer-events: none; z-index: 40; }
+    #contact { border-radius: 2rem 2rem 0 0; box-shadow: 0 -24px 48px -12px rgba(20,18,16,0.35); margin-top: -2rem; }
+    [hidden] { display: none !important; }   /* the hidden attribute always wins over layout classes */
+    body.loading { overflow: hidden !important; }
+    body.loading #brand-icon { opacity: 0; }              /* header logo appears when the flying logo lands */
+    #preloader {
+      --pl-bg: #F9F7F5; --pl-border: rgba(0,0,0,0.1); --pl-text: #36383d; --pl-muted: #666677; --pl-accent: #ff5f00;
+      position: fixed; inset: 0; background: var(--pl-bg); z-index: 99999;
+      display: flex; align-items: center; justify-content: center;
+      transition: background-color 0.8s ease-in-out;
+    }
+    .preloader-grid-bg {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(var(--pl-border) 1px, transparent 1px), linear-gradient(90deg, var(--pl-border) 1px, transparent 1px);
+      background-size: 80px 80px;
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black, transparent);
+      -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 50%, black, transparent);
+      opacity: 0.7; pointer-events: none; z-index: 0; transition: opacity 0.6s ease;
+    }
+    #preloader.preloader-exit .preloader-grid-bg { opacity: 0; }
+    .preloader-content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .preloader-logo-wrap { position: relative; display: flex; align-items: center; justify-content: center; }
+    #preloader-logo { width: 250px; max-width: 60vw; height: auto; position: relative; z-index: 1; overflow: visible; }
+    .preloader-name-wrap, .preloader-subtitle-wrap { overflow: hidden; display: block; }
+    .preloader-name-wrap { margin-top: 28px; }
+    .preloader-subtitle-wrap { margin-top: 8px; }
+    .preloader-name, .preloader-subtitle { display: block; text-align: center; }
+    .preloader-name { font-family: 'Inter', system-ui, sans-serif; font-weight: 800; font-size: 2.4rem; letter-spacing: -0.01em; color: var(--pl-text); }
+    .preloader-subtitle { font-family: 'Inter', system-ui, sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--pl-muted); letter-spacing: 0.4em; text-transform: uppercase; }
+    @media (max-width: 600px) { .preloader-name { font-size: 1.9rem; } .preloader-subtitle { font-size: 1.1rem; } }
+    .preloader-name .char, .preloader-subtitle .char { display: inline-block; opacity: 0; transform: translateY(0.5em); white-space: pre; }
+    @keyframes charIn { to { opacity: 1; transform: translateY(0); } }
+    #preloader.reveal-heading .preloader-name .char,
+    #preloader.reveal-subtitle .preloader-subtitle .char { animation: charIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes preloaderTextFadeOut { from { opacity: 1; } to { opacity: 0; } }
+    #preloader.preloader-exit .preloader-name, #preloader.preloader-exit .preloader-subtitle { animation: preloaderTextFadeOut 0.3s ease forwards; }
+    #preloader .color-1, #preloader .color-2, #preloader .color-3 { fill: transparent; stroke-width: 2; stroke-dasharray: 100; stroke-dashoffset: 100; stroke: var(--pl-accent); }
+    @keyframes drawAndFill {
+      0%   { stroke-dashoffset: 100; fill: transparent; stroke: var(--pl-accent); }
+      75%  { stroke-dashoffset: 0;   fill: transparent; stroke: var(--pl-accent); }
+      100% { stroke-dashoffset: 0;   fill: var(--pl-accent); stroke: transparent; }
+    }
+    #preloader.reveal-text .color-1 { animation: drawAndFill 2s ease-in-out 1.1s forwards; }
+    #preloader.reveal-text .color-2 { animation: drawAndFill 2s ease-in-out 1.8s forwards; }
+    #preloader.reveal-text .color-3 { animation: drawAndFill 2s ease-in-out 2.0s forwards; }
+    .sketch-guides { transition: opacity 0.4s ease; }
+    #preloader.preloader-flying .sketch-guides { opacity: 0; }
+    .sketch-guides circle, .sketch-guides line, .sketch-guides path {
+      fill: none; stroke: var(--pl-muted); stroke-width: 1; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: 0;
+    }
+    .guide-mark { stroke-width: 1.25; }
+    @keyframes guideLife { 0% { opacity: 0; stroke-dashoffset: 100; } 30% { opacity: 0.5; stroke-dashoffset: 0; } 100% { opacity: 0.5; stroke-dashoffset: 0; } }
+    #preloader.reveal-text .guide-circle-outer { animation: guideLife 1.2s ease-out forwards; }
+    #preloader.reveal-text .guide-circle-inner { animation: guideLife 1.2s ease-out 0.1s forwards; }
+    #preloader.reveal-text .guide-line-v       { animation: guideLife 1.2s ease-out 0.2s forwards; }
+    #preloader.reveal-text .guide-line-h       { animation: guideLife 1.2s ease-out 0.3s forwards; }
+    #preloader.reveal-text .guide-mark         { animation: guideLife 1.2s ease-out 0.4s forwards; }
+    .skip-btn {
+      position: absolute; bottom: 40px; right: 40px; padding: 10px 20px; display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,255,255,0.6); color: var(--pl-text); border: 1px solid var(--pl-border); border-radius: 30px;
+      font-size: 0.9rem; font-family: 'Inter', system-ui, sans-serif; font-weight: 600; letter-spacing: 0.5px; cursor: pointer;
+      backdrop-filter: blur(10px); transition: all 0.3s ease; z-index: 100;
+    }
+    .skip-btn:hover { background: #fff; transform: translateY(-2px); }
+    .skip-btn svg { transition: transform 0.3s ease; }
+    .skip-btn:hover svg { transform: rotate(-45deg); }
+    @media (max-width: 600px) { .skip-btn { bottom: 24px; right: 24px; } }
+    /* ========== WATERCOLOR HERO BACKGROUND ========== */
+    #hero { background: #F5EFE6; }
+    #hero .wc-layer { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
+    #hero .wc-layer canvas, #hero .wc-grain { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+    #wc-canvas { background: #F5EFE6; }
+    #wc-ink { mix-blend-mode: multiply; }
+    #hero .wc-grain { opacity: 0.34; mix-blend-mode: multiply; }
+    .wc-chip {
+      border-radius: 9999px; padding: 0.375rem 0.875rem; font-size: 0.75rem; font-weight: 500;
+      color: rgba(38,36,34,0.85); background: rgba(245,239,230,0.7); border: 1px solid rgba(38,36,34,0.15);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); transition: background .2s, border-color .2s; cursor: pointer;
+    }
+    .wc-chip:hover { background: #F5EFE6; border-color: rgba(38,36,34,0.35); }
+    .wc-chip:focus-visible { outline: 2px solid #262422; outline-offset: 2px; }
+    .wc-swatch {
+      position: relative; width: 26px; height: 26px; border-radius: 9999px; cursor: pointer;
+      background: radial-gradient(circle at 35% 35%, color-mix(in srgb, var(--sw) 70%, #fff), var(--sw) 70%);
+      border: 1px solid rgba(38,36,34,0.2); transition: transform .15s;
+    }
+    .wc-swatch-water { background: radial-gradient(circle at 35% 35%, #fff, #cfe0ea 75%); }
+    .wc-swatch:hover { transform: scale(1.08); }
+    .wc-swatch[aria-checked="true"] { box-shadow: 0 0 0 2px #F5EFE6, 0 0 0 3.5px #262422; }
+    .wc-swatch:focus-visible { outline: 2px solid #262422; outline-offset: 3px; }
+    .wc-hint-touch { display: none; }
+    /* Painting tools: a round brush button that reshapes into a capsule holding the tools.
+       Same springy easing as the header icon buttons. */
+    .wc-tools { display: flex; align-items: center; height: 40px; border-radius: 20px; overflow: hidden;
+      background: rgba(245,239,230,0.55); border: 1px solid rgba(38,36,34,0.12);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      transition: background .3s, border-color .3s, box-shadow .3s; }
+    .wc-brush-btn { flex: none; width: 38px; height: 38px; display: grid; place-items: center; border-radius: 9999px;
+      color: rgba(38,36,34,0.55); background: transparent; border: 0; cursor: pointer; transition: color .3s; }
+    .wc-brush-btn svg { width: 16px; height: 16px; }
+    .wc-brush-btn:focus-visible { outline: 2px solid #262422; outline-offset: -3px; }
+    .wc-reveal { display: grid; grid-template-columns: 0fr; transition: grid-template-columns .55s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .wc-reveal > div { min-width: 0; overflow: hidden; }
+    .wc-reveal-inner { display: flex; align-items: center; gap: 0.5rem; padding-right: 0.4rem; white-space: nowrap;
+      opacity: 0; transform: translateX(-6px); transition: opacity .25s, transform .4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .wc-divider { width: 1px; height: 18px; background: rgba(38,36,34,0.2); margin-right: 0.15rem; }
+    .wc-tools .wc-swatch { width: 22px; height: 22px; }
+    .wc-tools .wc-chip { padding: 0.25rem 0.7rem; font-size: 0.72rem; }
+    .wc-tools:hover, .wc-tools.open, .wc-tools:has(:focus-visible) {
+      background: rgba(245,239,230,0.9); border-color: rgba(38,36,34,0.16); box-shadow: 0 6px 20px -8px rgba(38,36,34,0.25); }
+    .wc-tools:hover .wc-brush-btn, .wc-tools.open .wc-brush-btn, .wc-tools:has(:focus-visible) .wc-brush-btn { color: #ff5f00; }
+    .wc-tools:hover .wc-reveal, .wc-tools.open .wc-reveal, .wc-tools:has(:focus-visible) .wc-reveal { grid-template-columns: 1fr; }
+    .wc-tools:hover .wc-reveal-inner, .wc-tools.open .wc-reveal-inner, .wc-tools:has(:focus-visible) .wc-reveal-inner {
+      opacity: 1; transform: none; transition-delay: .08s, 0s; }
+    @media (hover: none) { .wc-hint-pointer { display: none; } .wc-hint-touch { display: inline; } }
+  </style>
+  <noscript><style>#preloader{display:none!important} body.loading{overflow:auto!important} body.loading #brand-icon{opacity:1!important}</style></noscript>
+  <script>try { if (sessionStorage.getItem('gj-intro-seen') === '1') document.documentElement.classList.add('intro-seen'); } catch (e) {}</script>
+  <style>html.intro-seen #preloader { display: none !important; } html.intro-seen body.loading { overflow: visible !important; } html.intro-seen body.loading #brand-icon { opacity: 1; }</style>
+</head>
+<body class="loading bg-[#F9F7F5] text-ink selection:bg-[#ff5f00]/20 selection:text-[#ff5f00]">
+  <!-- Preloader (from the CD_2 Preloader page). The logo draws itself, the name types in,
+       then the logo flies and stretches into the header logo (#brand-icon). -->
+  <div id="preloader" aria-hidden="true">
+    <div class="preloader-grid-bg"></div>
+    <div class="preloader-content">
+      <div class="preloader-logo-wrap">
+      <svg id="preloader-logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 317.37 376.83">
+        <g class="sketch-guides">
+          <circle class="guide-circle-outer" pathLength="100" cx="158.685" cy="188.415" r="160"/>
+          <circle class="guide-circle-inner" pathLength="100" cx="158.685" cy="188.415" r="80"/>
+          <line class="guide-line-v" pathLength="100" x1="158.685" y1="8" x2="158.685" y2="368.83"/>
+          <line class="guide-line-h" pathLength="100" x1="8" y1="188.415" x2="309.37" y2="188.415"/>
+          <path class="guide-mark" pathLength="100" d="M12,34 L12,12 L34,12"/>
+          <path class="guide-mark" pathLength="100" d="M283.37,12 L305.37,12 L305.37,34"/>
+          <path class="guide-mark" pathLength="100" d="M305.37,342.83 L305.37,364.83 L283.37,364.83"/>
+          <path class="guide-mark" pathLength="100" d="M34,364.83 L12,364.83 L12,342.83"/>
+        </g>
+        <g id="Layer_1-2" data-name="Layer_1">
+          <g>
+            <path pathLength="100" class="color-1" d="M18.69,310.17c17.93-1.04,23.41-19.33,29.15-33.67,14.63-38.69,27.52-93.26,73.27-106.16,6.4-1.71,12.9-2.38,19.44-2.24,2.45.11,5.52.1,8.02.04,12.72-.16,38.28-.54,50.99-.84,0,0,50.74-1.25,50.74-1.25,7.11-.38,14.04-2.34,20.21-5.74,12.41-6.77,21.51-19.12,24.64-32.89,1.71-6.26,1.28-16.53,1.4-23.04.13-8.52.33-17.03.67-25.55.7-17.62,1.79-36.62,2.38-54.28,0,0,.05-1.6.05-1.6.31-3.94-2.24-7.98-6-9.15-1.3-.55-3.05-.4-4.44-.47-21.03-.54-49.09-.67-70.25-.92-5.84.01-16.46-.3-22.18-.11-4.84.44-9.71,1.26-14.34,2.71-18.31,6.03-33.34,20.31-42.03,37.31-5.4,10.6-7.26,22.75-7.4,34.58-1.31,29.84-2.93,59.62-5.5,89.41-2.21-25.54-3.62-51.06-4.87-76.64-.31-8.55-1.03-17.46-.79-26.03.79-18.44,8.22-36.99,21.06-50.43,13-13.46,31.55-21.13,50.07-21.97,16.88-.14,60.74-.58,77.07-.82,6.19-.13,12.94-.18,19.16-.35,9.25-.74,17.73,3.81,22.13,11.96,2.12,3.8,2.94,8.21,2.91,12.52,0,0,.1,3.19.1,3.19,0,0,.51,12.77.51,12.77,1.1,23.3,2.41,46.95,2.49,70.25.15,7.16-.22,14.43-1.95,21.41-6.74,29.68-33.92,52.65-64.64,52.47-14.56-.22-36.68-.87-51.44-1.18-16.52-.5-42.67-.55-59.14-1.05-27.39-1.35-43.63,18.61-54.56,41.43-7.38,15-12.97,30.87-19.67,46.34-3.46,8.08-7.26,16.06-12.23,23.46-7.37,11.38-20.76,23.07-35.03,16.52h0Z"/>
+            <path pathLength="100" class="color-2" d="M192.9,12.47c-21.83-.35-43.56,5.7-63.41,14.31C69.29,52.25,24.39,108.18,20.17,174.3c-7.76,100.38,77.21,188.92,178.28,181.83,30.27-2.43,62.93-14.17,80.75-39.77,17.74-25.77,15.18-67.35-11.29-86.29-32.01-22.07-75.72.34-78.56,38.69-2.44,20.53,16.97,41.66,38.12,35.79,14.89-3.59,25.12-18.82,23.24-34.01-1.08-10.46-7.3-19.94-16.31-25.45-4.58-2.83-9.88-4.59-15.47-5.23v-.83c10.22-1.19,21.07,2.95,28.35,10.31,15.01,14.77,14.24,40.22-.8,54.78-9.12,9.17-22.87,13.59-35.62,10.98-12.97-2.69-23.63-11.87-29.77-23.34-3.04-5.74-4.96-12.2-5.3-18.95-1.44-25.64,13.8-51.11,37.19-62.06,38.67-18.29,81.29,2.81,92.99,43.3,3.57,12.21,4.27,24.93,2.7,37.56-4.73,39.26-37.24,66.52-73.12,77.69-22.99,7.53-47.58,9.16-71.47,5.99C37,359.32-38.06,218.6,19.85,104.3,41.27,62.01,78.66,27.29,123.61,11.66c16.76-5.74,34.21-8.82,51.8-9.91,5.84-.31,11.66-.45,17.49-.68,0,0,0,11.4,0,11.4h0Z"/>
+            <path pathLength="100" class="color-3" d="M93.48,135.7c.18,9.29-8.53,17.06-17.69,15.57-17.86-3.11-17.86-28.03,0-31.14,9.16-1.48,17.87,6.28,17.69,15.57h0ZM80.4,135.7c.19-5.25-5.77-9.16-10.45-5.85-3.95,2.59-3.95,9.11,0,11.69,4.68,3.32,10.65-.6,10.45-5.85h0Z"/>
+          </g>
+        </g>
+      </svg>
+      </div>
+      <div class="preloader-name-wrap"><span class="preloader-name">Ganesh Javhare</span></div>
+      <div class="preloader-subtitle-wrap"><span class="preloader-subtitle">UX Designer</span></div>
+    </div>
+    <button id="skip-preloader" class="skip-btn" aria-label="Skip intro animation">
+      Skip
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </button>
+  </div>
+
+
+  <!-- Centered, Pill-shaped Glass Header -->
+  <nav class="glow-card glow-nav glass-nav fixed top-8 left-0 right-0 mx-auto w-[calc(100%-2rem)] lg:w-[61.8vw] max-w-5xl h-16 rounded-full z-50">
+    <div class="px-4 h-full flex justify-between items-center relative">
+      
+      <!-- Left: Logo & Branding -->
+      <a href="#" class="nav-left flex items-center gap-3 hover:opacity-80 transition group z-10 pl-1">
+        <div id="brand-icon" class="w-8 h-8 flex items-center justify-center overflow-visible" style="transition: opacity .2s">
+          <!-- Thickened SVG Logo with #ff5f00 -->
+          <svg id="Layer_2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 317.37 376.83" class="w-full h-full overflow-visible">
+            <defs>
+              <style>
+                .cls-1, .cls-2, .cls-3 { 
+                  fill: #ff5f00; 
+                  stroke: #ff5f00;
+                  stroke-width: 8px; /* Increased thickness */
+                  stroke-linejoin: round;
+                }
+              </style>
+            </defs>
+            <g id="Layer_1-2" data-name="Layer_1">
+              <g>
+                <path class="cls-2" d="M192.9,12.47c-21.83-.35-43.56,5.7-63.41,14.31C69.29,52.25,24.39,108.18,20.17,174.3c-7.76,100.38,77.21,188.92,178.28,181.83,30.27-2.43,62.93-14.17,80.75-39.77,17.74-25.77,15.18-67.35-11.29-86.29-32.01-22.07-75.72.34-78.56,38.69-2.44,20.53,16.97,41.66,38.12,35.79,14.89-3.59,25.12-18.82,23.24-34.01-1.08-10.46-7.3-19.94-16.31-25.45-4.58-2.83-9.88-4.59-15.47-5.23v-.83c10.22-1.19,21.07,2.95,28.35,10.31,15.01,14.77,14.24,40.22-.8,54.78-9.12,9.17-22.87,13.59-35.62,10.98-12.97-2.69-23.63-11.87-29.77-23.34-3.04-5.74-4.96-12.2-5.3-18.95-1.44-25.64,13.8-51.11,37.19-62.06,38.67-18.29,81.29,2.81,92.99,43.3,3.57,12.21,4.27,24.93,2.7,37.56-4.73,39.26-37.24,66.52-73.12,77.69-22.99,7.53-47.58,9.16-71.47,5.99C37,359.32-38.06,218.6,19.85,104.3,41.27,62.01,78.66,27.29,123.61,11.66c16.76-5.74,34.21-8.82,51.8-9.91,5.84-.31,11.66-.45,17.49-.68,0,0,0,11.4,0,11.4h0Z"/>
+                <path class="cls-1" d="M18.69,310.17c17.93-1.04,23.41-19.33,29.15-33.67,14.63-38.69,27.52-93.26,73.27-106.16,6.4-1.71,12.9-2.38,19.44-2.24,2.45.11,5.52.1,8.02.04,12.72-.16,38.28-.54,50.99-.84,0,0,50.74-1.25,50.74-1.25,7.11-.38,14.04-2.34,20.21-5.74,12.41-6.77,21.51-19.12,24.64-32.89,1.71-6.26,1.28-16.53,1.4-23.04.13-8.52.33-17.03.67-25.55.7-17.62,1.79-36.62,2.38-54.28,0,0,.05-1.6.05-1.6.31-3.94-2.24-7.98-6-9.15-1.3-.55-3.05-.4-4.44-.47-21.03-.54-49.09-.67-70.25-.92-5.84.01-16.46-.3-22.18-.11-4.84.44-9.71,1.26-14.34,2.71-18.31,6.03-33.34,20.31-42.03,37.31-5.4,10.6-7.26,22.75-7.4,34.58-1.31,29.84-2.93,59.62-5.5,89.41-2.21-25.54-3.62-51.06-4.87-76.64-.31-8.55-1.03-17.46-.79-26.03.79-18.44,8.22-36.99,21.06-50.43,13-13.46,31.55-21.13,50.07-21.97,16.88-.14,60.74-.58,77.07-.82,6.19-.13,12.94-.18,19.16-.35,9.25-.74,17.73,3.81,22.13,11.96,2.12,3.8,2.94,8.21,2.91,12.52,0,0,.1,3.19.1,3.19,0,0,.51,12.77.51,12.77,1.1,23.3,2.41,46.95,2.49,70.25.15,7.16-.22,14.43-1.95,21.41-6.74,29.68-33.92,52.65-64.64,52.47-14.56-.22-36.68-.87-51.44-1.18-16.52-.5-42.67-.55-59.14-1.05-27.39-1.35-43.63,18.61-54.56,41.43-7.38,15-12.97,30.87-19.67,46.34-3.46,8.08-7.26,16.06-12.23,23.46-7.37,11.38-20.76,23.07-35.03,16.52h0Z"/>
+                <path class="cls-3" d="M93.48,135.7c.18,9.29-8.53,17.06-17.69,15.57-17.86-3.11-17.86-28.03,0-31.14,9.16-1.48,17.87,6.28,17.69,15.57h0ZM80.4,135.7c.19-5.25-5.77-9.16-10.45-5.85-3.95,2.59-3.95,9.11,0,11.69,4.68,3.32,10.65-.6,10.45-5.85h0Z"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <div class="flex flex-col justify-center border-l-2 border-zinc-200 pl-3">
+          <span class="text-[16px] font-bold tracking-tight leading-none text-ink group-hover:text-[#ff5f00] transition-colors font-['Inter']">Ganesh Javhare</span>
+          <span class="text-[10px] font-bold tracking-widest uppercase text-zinc-500 mt-1">UX Designer</span>
+        </div>
+      </a>
+
+      <!-- Center: Dynamic Greeting Roller -->
+      <div id="dynamic-nav-text" class="dynamic-nav-text absolute left-1/2 transform -translate-x-1/2 hidden md:flex w-48">
+          <div class="greeting-roller">
+              <div class="greeting-item">नमस्ते</div>
+              <div class="greeting-item">Welcome</div>
+              <div class="greeting-item">Hello</div>
+              <div class="greeting-item">Bonjour</div> 
+              <div class="greeting-item">नमस्ते</div>
+          </div>
+          <div id="section-title-display" class="absolute inset-0 flex items-center justify-center opacity-0 translate-y-5 transition-all duration-400"></div>
+      </div>
+
+      <!-- Right: Fluid Buttons & Dropdown Avatar -->
+      <div class="nav-right flex items-center gap-2 z-10 pr-1">
+        
+        <!-- Fluid Nav Buttons (Moved to the Right) -->
+        <div class="hidden md:flex items-center gap-1">
+            <a href="#work" class="fluid-nav-btn">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                <span class="nav-text">Work</span>
+            </a>
+            <a href="#contact" class="fluid-nav-btn">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <span class="nav-text">Contact</span>
+            </a>
+        </div>
+
+        <!-- Vertical Divider -->
+        <div class="hidden md:block w-px h-6 bg-zinc-200 mx-2"></div>
+
+        <!-- Dropdown Avatar -->
+        <div class="relative group flex items-center">
+          <div class="cursor-pointer border-2 border-transparent group-hover:border-[#ff5f00] rounded-full transition-all duration-200 p-[2px]">
+            <img src="https://www.gjuxdesign.in/assets/home/avatar.webp" alt="Ganesh Javhare Profile" class="w-9 h-9 rounded-full object-cover bg-zinc-200 shadow-sm">
+          </div>
+          
+          <!-- Dropdown menu on hover -->
+          <div class="nav-menu absolute right-0 top-full mt-3 w-48 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform translate-y-2 group-hover:translate-y-0 overflow-hidden">
+            <div class="py-2 flex flex-col">
+              <a href="https://www.gjuxdesign.in/about.html" class="px-5 py-3 text-sm font-semibold transition">About Me</a>
+              <a href="https://www.gjuxdesign.in/projects/otherworks-gallery/" class="px-5 py-3 text-sm font-semibold transition">Other Work</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative min-h-[100svh] flex items-center pt-[6.875rem] pb-[6.875rem] overflow-hidden">
+    
+    <!-- Watercolor background (assets/home/watercolor-hero.js): live wash, static splatters, paper grain -->
+    <div class="wc-layer" aria-hidden="true">
+      <canvas id="wc-canvas"></canvas>
+      <canvas id="wc-splatter"></canvas>
+      <canvas id="wc-ink"></canvas>
+      <svg class="wc-grain" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <filter id="wc-cold-press" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="4" stitchTiles="stitch" result="noise" />
+          <feDiffuseLighting in="noise" lighting-color="#F5EFE6" surfaceScale="1.35">
+            <feDistantLight azimuth="45" elevation="58" />
+          </feDiffuseLighting>
+        </filter>
+        <rect width="100%" height="100%" filter="url(#wc-cold-press)" />
+      </svg>
+    </div>
+
+    <!-- Hero Content -->
+    <div class="max-w-6xl mx-auto px-6 w-full relative z-10 top-0 md:top-10 flex flex-col md:flex-row items-center gap-20">
+      <div class="hero-copy max-w-4xl" data-wc-clear>
+
+        <!-- Role capsules -->
+        <ul class="flex flex-wrap gap-2" aria-label="Roles">
+          <li class="rounded-full border border-[#262422]/15 bg-[#F5EFE6]/70 backdrop-blur-sm px-4 py-1.5 text-sm font-medium text-[#262422]">UX Designer</li>
+          <li class="rounded-full border border-[#262422]/15 bg-[#F5EFE6]/70 backdrop-blur-sm px-4 py-1.5 text-sm font-medium text-[#262422]">Product Designer</li>
+          <li class="rounded-full border border-[#262422]/15 bg-[#F5EFE6]/70 backdrop-blur-sm px-4 py-1.5 text-sm font-medium text-[#262422]">Service Designer</li>
+        </ul>
+
+        <!-- Emphasized Name with 70% White Transparency -->
+        <h1 class="mt-[1.618rem] text-6xl lg:text-[clamp(3.5rem,8.2vh,4.5rem)] font-extrabold leading-[1.05] tracking-tight font-['Inter'] text-[#262422]">
+          Hello,<br>I'm Ganesh<span class="text-[#ff5f00]">.</span>
+        </h1>
+        
+        <!-- What I do -->
+        <p class="mt-[1.618rem] text-2xl md:text-[1.75rem] font-semibold leading-snug tracking-tight text-[#262422] max-w-xl">
+          I design products, experiences and services.
+        </p>
+
+        <!-- Secondary Intro Text -->
+        <p class="mt-4 text-[0.95rem] md:text-base text-[#484440] font-medium leading-relaxed max-w-[48rem]">
+          From planning urban journeys to mapping user journeys, I turn complex systems into simple, inclusive and intuitive experiences for people, businesses and government.
+        </p>
+        
+        <div class="mt-[2.618rem]">
+          <a href="#work" class="inline-flex items-center gap-3 bg-[#ff5f00] text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-[#e65500] hover:-translate-y-1 transition-all duration-300 shadow-xl shadow-[#ff5f00]/30 group">
+            View Case Studies <i class="fa-solid fa-arrow-down group-hover:translate-y-1 transition-transform"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Watercolor controls: a quiet hint on the left, the tools tucked behind a brush in the corner -->
+    <div class="wc-bar absolute bottom-6 left-0 right-0 z-10 max-w-6xl mx-auto px-6 flex items-center justify-between gap-3" data-wc-ui>
+      <p class="wc-hint text-[#484440]/55 text-[0.7rem] sm:text-[0.75rem] tracking-[0.01em] flex items-center gap-1.5 select-none">
+        <span class="text-sm text-[#B65A38]/60 leading-none" aria-hidden="true">~</span>
+        <span class="wc-hint-pointer">Click and drag to paint. Colours blend while the paint is wet.</span>
+        <span class="wc-hint-touch">Tap the paper to drop paint</span>
+      </p>
+      <div class="wc-tools" id="wc-tools">
+        <button type="button" id="wc-brush-btn" class="wc-brush-btn" aria-expanded="false" aria-controls="wc-panel" aria-label="Painting tools" title="Painting tools">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.06 11.9 8.07-8.06a2.85 2.85 0 1 1 4.03 4.03l-8.06 8.08"/><path d="M7.07 14.94c-1.66 0-3 1.35-3 3.02 0 1.33-2.5 1.52-2 2.02 1.08 1.1 2.49 2.02 4 2.02 2.2 0 4-1.8 4-4.04a3.01 3.01 0 0 0-3-3.02z"/></svg>
+        </button>
+        <div class="wc-reveal" id="wc-panel">
+          <div>
+            <div class="wc-reveal-inner">
+              <span class="wc-divider" aria-hidden="true"></span>
+              <div role="radiogroup" aria-label="Brush colour" class="flex items-center gap-1.5">
+                <button type="button" role="radio" class="wc-swatch" data-wc-brush="sienna" aria-checked="true" aria-label="Burnt sienna" title="Burnt sienna" style="--sw:#B65A38"></button>
+                <button type="button" role="radio" class="wc-swatch" data-wc-brush="indigo" aria-checked="false" aria-label="Indigo" title="Indigo" style="--sw:#283659"></button>
+                <button type="button" role="radio" class="wc-swatch" data-wc-brush="ochre" aria-checked="false" aria-label="Warm ochre" title="Warm ochre" style="--sw:#DC9B6A"></button>
+                <button type="button" role="radio" class="wc-swatch wc-swatch-water" data-wc-brush="water" aria-checked="false" aria-label="Clear water (blends and lifts paint)" title="Clear water" style="--sw:#cfe0ea"></button>
+              </div>
+              <button type="button" id="wc-drop" class="wc-chip">Drop pigment</button>
+              <button type="button" id="wc-reset" class="wc-chip">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var tools = document.getElementById('wc-tools'), btn = document.getElementById('wc-brush-btn');
+        if (!tools || !btn) return;
+        function set(open) { tools.classList.toggle('open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+        btn.addEventListener('click', function (e) { e.stopPropagation(); set(!tools.classList.contains('open')); });
+        document.addEventListener('pointerdown', function (e) { if (!tools.contains(e.target)) set(false); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+      })();
+    </script>
+  </section>
+
+  <!-- Work Section -->
+  <section id="work" class="py-24 bg-[#F5EFE6] z-10 border-t border-[#262422]/10">
+    <div class="max-w-7xl mx-auto px-6">
+      
+      <!-- Section Header -->
+      <div class="mb-16">
+        <span class="text-sm font-bold text-[#ff5f00] tracking-widest uppercase">Selected Work</span>
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight mt-2 font-['Inter']">Case Studies</h2>
+      </div>
+
+      <!-- Launched Project Indicator & Full Width Card -->
+      <div>
+        <!-- Pulse Indicator -->
+        <div class="flex items-center gap-3 mb-6 pl-2">
+          <span class="relative flex h-3.5 w-3.5">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff5f00] opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#ff5f00]"></span>
+          </span>
+          <h3 class="text-xl font-bold text-ink font-['Inter'] tracking-wide uppercase">Launched Project</h3>
+        </div>
+
+        <!-- Project 1 (Full Width) -->
+        <a href="https://www.gjuxdesign.in/projects/maharera/maharera-case-study.html" aria-label="Read the MahaRERA Portal case study" class="glow-card card-paper relative block bg-zinc-50 rounded-[2.5rem] overflow-hidden border border-zinc-200 hover:border-[#ff5f00]/40 hover:shadow-2xl hover:shadow-[#ff5f00]/5 transition-all duration-500 group flex flex-col md:flex-row">
+          <div class="md:w-[55%] relative overflow-hidden bg-zinc-100 aspect-video md:aspect-auto">
+            <img src="https://www.gjuxdesign.in/assets/home/maharera-hero.webp" alt="MahaRERA website and portal redesign shown on laptop, tablet and phone" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
+          </div>
+          <div class="md:w-[45%] p-8 md:p-14 flex flex-col justify-center">
+            <div class="flex gap-2 flex-wrap mb-6">
+              <span class="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-xs font-bold rounded-full uppercase tracking-wide">Gov. Tech</span>
+              <span class="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-xs font-bold rounded-full uppercase tracking-wide">Web Design</span>
+            </div>
+            <h3 class="text-3xl md:text-4xl font-bold mb-4 font-['Inter'] text-ink group-hover:text-[#ff5f00] transition-colors">MahaRERA Portal</h3>
+            <p class="text-zinc-600 font-medium text-base leading-relaxed mb-8">Redesign of a complex, fragmented government template into a unified, accessible, and citizen-first transparency platform used by millions across the state.</p>
+            <div class="inline-flex items-center gap-2 text-[#ff5f00] font-bold text-lg">
+              Read Case Study <span class="group-hover:translate-x-1 transition-transform">→</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Academic Projects: hidden for now (only MahaRERA shows). Remove the `hidden` attribute
+           on this divider and on the grid below to bring them back. -->
+      <div hidden class="mt-20 mb-10 flex items-center gap-6">
+        <h3 class="text-2xl font-bold text-ink font-['Inter']">Academic Projects</h3>
+        <div class="h-px bg-zinc-200 flex-1"></div>
+      </div>
+      
+      <!-- Academic Projects Grid (2 Columns) -->
+      <div hidden class="grid md:grid-cols-2 gap-8">
+        
+        <!-- Project 2: IYR -->
+        <a href="https://www.gjuxdesign.in/projects/imagine-as-you-read/imagine-as-you-read-case-study.html" aria-label="Read the Imagine As You Read case study" class="glow-card card-paper relative block bg-zinc-50 rounded-3xl overflow-hidden border border-zinc-100 hover:border-[#ff5f00]/30 hover:shadow-xl transition-all duration-300 group flex flex-col h-full">
+          <div class="relative overflow-hidden aspect-video">
+            <img src="https://www.gjuxdesign.in/assets/home/thumb-imagine-as-you-read.webp" alt="Imagine app on a phone above an open book, with a moonlit castle rising from the page" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+          </div>
+          <div class="p-8 flex flex-col flex-1">
+            <div class="flex gap-2 flex-wrap mb-4">
+              <span class="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">UX Research</span>
+              <span class="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">Mobile App</span>
+            </div>
+            <h3 class="text-xl font-bold mb-3 font-['Inter'] group-hover:text-[#ff5f00] transition-colors">Imagine As You Read</h3>
+            <p class="text-zinc-600 font-medium text-sm leading-relaxed mb-6 flex-1">A research-led exploration of reading habits and experiences in the modern era, integrating AI for immersive storytelling.</p>
+            <div class="inline-flex items-center gap-2 text-[#ff5f00] font-bold text-sm">Read Case Study <span class="group-hover:translate-x-1 transition-transform">→</span></div>
+          </div>
+        </a>
+
+        <!-- Project 3: XP Sarthi -->
+        <a href="#" class="glow-card card-paper relative block bg-zinc-50 rounded-3xl overflow-hidden border border-zinc-100 hover:border-[#ff5f00]/30 hover:shadow-xl transition-all duration-300 group flex flex-col h-full">
+          <div class="relative overflow-hidden aspect-video">
+            <img src="https://www.gjuxdesign.in/assets/home/thumb-xp-sarthi.webp" alt="Traveller pointing a phone at an ancient temple while XP Sarthi overlays its history in AR" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+          </div>
+          <div class="p-8 flex flex-col flex-1">
+            <div class="flex gap-2 flex-wrap mb-4">
+              <span class="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">AI</span>
+              <span class="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">AR / Travel</span>
+            </div>
+            <h3 class="text-xl font-bold mb-3 font-['Inter'] group-hover:text-[#ff5f00] transition-colors">XP Sarthi</h3>
+            <p class="text-zinc-600 font-medium text-sm leading-relaxed mb-6 flex-1">An AI-powered AR travel companion that brings destinations to life with personalised recommendations, real-time storytelling, and historical insights.</p>
+            <div class="inline-flex items-center gap-2 text-[#ff5f00] font-bold text-sm">Read Case Study <span class="group-hover:translate-x-1 transition-transform">→</span></div>
+          </div>
+        </a>
+
+        <!-- Project 4: ZenSphere -->
+        <div class="glow-card card-paper relative bg-zinc-50 rounded-3xl overflow-hidden border border-zinc-100 hover:border-[#ff5f00]/30 hover:shadow-xl transition-all duration-300 group flex flex-col h-full cursor-not-allowed">
+          <div class="relative overflow-hidden aspect-video grayscale group-hover:grayscale-0 transition duration-500">
+            <img src="https://picsum.photos/id/401/600/400" alt="ZenSphere" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+            <div class="absolute inset-0 bg-zinc-900/40 flex items-center justify-center">
+              <span class="text-white font-bold tracking-widest uppercase border-2 border-white px-4 py-1 rounded">In Progress</span>
+            </div>
+          </div>
+          <div class="p-8 flex flex-col flex-1">
+            <div class="flex gap-2 flex-wrap mb-4">
+              <span class="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">Mobile App</span>
+              <span class="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">Wellness</span>
+            </div>
+            <h3 class="text-xl font-bold mb-3 font-['Inter']">ZenSphere</h3>
+            <p class="text-zinc-600 font-medium text-sm leading-relaxed mb-6 flex-1">A mindful wellbeing platform designed to create personalised meditation and focus experiences through distraction-free interactions.</p>
+            <span class="inline-flex items-center gap-2 text-zinc-400 font-bold text-sm">Coming Soon</span>
+          </div>
+        </div>
+
+
+        <!-- Project 5: FocusXR (concept) -->
+        <a href="https://www.gjuxdesign.in/projects/focusxr/focusxr-case-study.html" aria-label="Read the FocusXR concept case study" class="glow-card card-paper relative block bg-zinc-50 rounded-3xl overflow-hidden border border-zinc-100 hover:border-[#ff5f00]/30 hover:shadow-xl transition-all duration-300 group flex flex-col h-full">
+          <div class="relative overflow-hidden aspect-video">
+            <img src="https://www.gjuxdesign.in/assets/home/thumb-focusxr.webp" alt="Student in a VR headset in a lecture hall, surrounded by FocusXR panels: AI tutor, live captions, notes and analytics" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+          </div>
+          <div class="p-8 flex flex-col flex-1">
+            <div class="flex gap-2 flex-wrap mb-4">
+              <span class="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">Ed. Tech</span>
+              <span class="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">AR/VR</span>
+              <span class="px-3 py-1 bg-[#ff5f00]/10 border border-[#ff5f00]/30 text-[#ff5f00] text-[10px] font-bold rounded-full uppercase tracking-wide">Concept</span>
+            </div>
+            <h3 class="text-xl font-bold mb-3 font-['Inter'] group-hover:text-[#ff5f00] transition-colors">FocusXR</h3>
+            <p class="text-zinc-600 font-medium text-sm leading-relaxed mb-6 flex-1">A conceptual XR classroom that gives remote students social superpowers, like rewinding a live lecture, and shows lecturers how the room is following.</p>
+            <div class="inline-flex items-center gap-2 text-[#ff5f00] font-bold text-sm">Read Case Study <span class="group-hover:translate-x-1 transition-transform">→</span></div>
+          </div>
+        </a>
+      </div>
+      
+      <div class="mt-16 text-center">
+        <a href="https://www.gjuxdesign.in/projects/otherworks-gallery/" class="inline-flex items-center justify-center gap-3 px-8 py-4 bg-white border border-zinc-200 rounded-full text-ink font-bold hover:border-[#ff5f00] hover:text-[#ff5f00] hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+          Explore All Projects <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-16 bg-[#2B2C30] relative z-20">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
+      
+      <!-- Left Contact Info -->
+      <div class="space-y-4">
+        <div class="text-sm font-bold text-[#ff5f00] tracking-widest uppercase">Get In Touch</div>
+        <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-[#F4F1EC] font-['Inter']">Let's build something great together.</h2>
+        <p class="text-base text-zinc-300 font-medium">Open to freelance projects, full-time roles, and interesting collaborations.</p>
+        
+        <div class="pt-2 flex flex-col gap-3">
+          <a href="mailto:gjavhare.ux@gmail.com" class="glow-card relative flex items-center gap-4 px-4 py-3 bg-[#202125] border border-white/10 rounded-2xl hover:border-[#ff5f00]/60 hover:shadow-md hover:shadow-black/30 transition-all group">
+            <div class="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center text-lg font-bold text-zinc-400 group-hover:bg-[#ff5f00] group-hover:text-white transition-colors">@</div>
+            <div class="flex-1">
+              <div class="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-0.5">Email</div>
+              <div class="font-semibold text-[#F4F1EC]">gjavhare.ux@gmail.com</div>
+            </div>
+            <i class="fa-solid fa-arrow-right text-zinc-500 group-hover:text-[#ff5f00] group-hover:-rotate-45 transition-all"></i>
+          </a>
+
+          <a href="https://www.linkedin.com/in/gjuxdesigner" target="_blank" class="glow-card relative flex items-center gap-4 px-4 py-3 bg-[#202125] border border-white/10 rounded-2xl hover:border-[#ff5f00]/60 hover:shadow-md hover:shadow-black/30 transition-all group">
+            <div class="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center text-lg font-bold text-zinc-400 group-hover:bg-[#ff5f00] group-hover:text-white transition-colors">in</div>
+            <div class="flex-1">
+              <div class="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-0.5">LinkedIn</div>
+              <div class="font-semibold text-[#F4F1EC]">/in/gjuxdesigner</div>
+            </div>
+            <i class="fa-solid fa-arrow-right text-zinc-500 group-hover:text-[#ff5f00] group-hover:-rotate-45 transition-all"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Right Form -->
+      <form action="https://formspree.io/f/xojbgavr" method="POST" id="portfolio-form" class="glow-card contact-form relative bg-[#202125] p-6 md:p-7 rounded-[1.75rem] border border-white/10 shadow-2xl shadow-black/40">
+        <p class="sr-only" id="required-note">Fields marked with an asterisk are required.</p>
+        
+        <div class="grid grid-cols-2 gap-3 mb-4">
+          <div>
+            <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5" for="field-first-name">First Name <span class="text-[#ff5f00]">*</span></label>
+            <input type="text" id="field-first-name" name="firstName" required class="w-full px-4 py-2.5 rounded-xl border border-zinc-200 focus:border-[#ff5f00] outline-none transition font-medium text-ink" placeholder="John">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5" for="field-last-name">Last Name <span class="text-[#ff5f00]">*</span></label>
+            <input type="text" id="field-last-name" name="lastName" required class="w-full px-4 py-2.5 rounded-xl border border-zinc-200 focus:border-[#ff5f00] outline-none transition font-medium text-ink" placeholder="Doe">
+          </div>
+        </div>
+        
+        <div class="grid sm:grid-cols-2 gap-3 mb-4">
+          <div>
+            <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5" for="field-email">Email <span class="text-[#ff5f00]">*</span></label>
+            <input type="email" id="field-email" name="email" required class="w-full px-4 py-2.5 rounded-xl border border-zinc-200 focus:border-[#ff5f00] outline-none transition font-medium text-ink" placeholder="john@company.com">
+          </div>
+        
+          <div>
+            <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5" for="field-project-type">Project Type</label>
+            <input type="text" id="field-project-type" name="projectType" class="w-full px-4 py-2.5 rounded-xl border border-zinc-200 focus:border-[#ff5f00] outline-none transition font-medium text-ink" placeholder="Product Design / UX Audit...">
+          </div>
+        </div>
+
+        <div class="mb-5">
+          <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5" for="field-message">Message <span class="text-[#ff5f00]">*</span></label>
+          <textarea id="field-message" name="message" required rows="3" class="w-full px-4 py-2.5 rounded-xl border border-zinc-200 focus:border-[#ff5f00] outline-none transition font-medium text-ink resize-none" placeholder="Tell me about your project..."></textarea>
+        </div>
+        
+        <button type="submit" id="form-submit-btn" class="w-full bg-[#ff5f00] text-white font-bold py-3 rounded-xl hover:bg-[#e65500] hover:-translate-y-1 transition-all duration-300 shadow-lg shadow-[#ff5f00]/20 flex items-center justify-center gap-2">
+          Send Message <i class="fa-solid fa-arrow-right btn-arrow transition-transform duration-300"></i>
+        </button>
+      </form>
+
+    </div>
+  </section>
+
+  <!-- Footer: one strip. The small links double as the HTML sitemap for search engines. -->
+  <footer class="site-footer relative z-20 bg-[#1d1e21] border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3 text-sm">
+        <span class="font-bold text-[#F4F1EC]">Ganesh Javhare<span class="text-[#ff5f00]">.</span></span>
+        <span class="text-zinc-500">© 2026 · London</span>
+      </div>
+      <nav aria-label="Site pages" class="flex flex-wrap justify-center gap-x-5 gap-y-1 text-xs text-zinc-500">
+        <a href="https://www.gjuxdesign.in/" class="hover:text-[#F4F1EC] transition">Home</a>
+        <a href="#work" class="hover:text-[#F4F1EC] transition">Case studies</a>
+        <a href="https://www.gjuxdesign.in/about.html" class="hover:text-[#F4F1EC] transition">About</a>
+        <a href="https://www.gjuxdesign.in/projects/otherworks-gallery/" class="hover:text-[#F4F1EC] transition">Gallery</a>
+        <a href="https://www.gjuxdesign.in/articles/designing-for-a-regulator.html" class="hover:text-[#F4F1EC] transition">Writing</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a href="https://www.linkedin.com/in/gjuxdesigner" target="_blank" rel="noopener" aria-label="LinkedIn" class="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-500 hover:text-[#ff5f00] hover:bg-white/5 transition"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://github.com/gjavhareux-design" target="_blank" rel="noopener" aria-label="GitHub" class="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-500 hover:text-[#ff5f00] hover:bg-white/5 transition"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.behance.net/ganeshjavhare" target="_blank" rel="noopener" aria-label="Behance" class="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-500 hover:text-[#ff5f00] hover:bg-white/5 transition"><i class="fa-brands fa-behance"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Dynamic Header Text & Nav Positioning
+      const dynamicNavText = document.getElementById('dynamic-nav-text');
+      const sectionTitleDisplay = document.getElementById('section-title-display');
+      const pageSections = document.querySelectorAll('section');
+      
+      function updateHeaderTitle() {
+          if (window.scrollY < 200) {
+              if (dynamicNavText) dynamicNavText.classList.remove('scrolled');
+              if (sectionTitleDisplay) sectionTitleDisplay.innerText = ''; 
+              return;
+          }
+          
+          let currentSectionName = '';
+          pageSections.forEach(sec => {
+              const sectionTop = sec.offsetTop - 200; 
+              if (window.scrollY >= sectionTop) {
+                  if (sec.id === 'work') currentSectionName = 'Selected Work';
+                  else if (sec.id === 'contact') currentSectionName = 'Contact Me';
+              }
+          });
+          const footer = document.querySelector('footer');
+          if (footer && window.scrollY >= footer.offsetTop - 300) currentSectionName = 'Contact';
+          
+          if (currentSectionName && dynamicNavText && sectionTitleDisplay) {
+              dynamicNavText.classList.add('scrolled');
+              sectionTitleDisplay.innerText = currentSectionName;
+          }
+      }
+      window.addEventListener('scroll', updateHeaderTitle);
+      updateHeaderTitle(); // Call once on load
+
+      // Work section stays put while Contact rises over it; Work dims a little as it is covered
+      (function () {
+        const work = document.getElementById('work'), contact = document.getElementById('contact');
+        if (!work || !contact) return;
+        function place() { work.style.top = Math.min(0, window.innerHeight - work.offsetHeight) + 'px'; }
+        function shade() {
+          const vh = window.innerHeight, t = contact.getBoundingClientRect().top;
+          const p = Math.max(0, Math.min(1, (vh - t) / vh));
+          work.style.setProperty('--cover', (p * 0.45).toFixed(3));
+        }
+        place(); shade();
+        window.addEventListener('resize', () => { place(); shade(); });
+        window.addEventListener('load', () => { place(); shade(); });
+        window.addEventListener('scroll', () => requestAnimationFrame(shade), { passive: true });
+        if (window.ResizeObserver) new ResizeObserver(place).observe(work);
+      })();
+
+      // Header hides while scrolling down and comes back on any scroll up
+      (function () {
+        const nav = document.querySelector('nav.glass-nav');
+        if (!nav) return;
+        let lastY = window.scrollY, ticking = false;
+        function onScroll() {
+          const y = window.scrollY, dy = y - lastY;
+          if (y < 80) nav.classList.remove('nav-hidden');                     // always shown near the top
+          else if (dy > 6 && !nav.matches(':hover, :focus-within')) nav.classList.add('nav-hidden');
+          else if (dy < -6) nav.classList.remove('nav-hidden');
+          if (Math.abs(dy) > 6) lastY = y;
+          ticking = false;
+        }
+        window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+        nav.addEventListener('focusin', () => nav.classList.remove('nav-hidden'));
+      })();
+
+      // Golden glow: light follows the cursor inside the header and cards
+      document.querySelectorAll('.glow-card').forEach(el => {
+        const moveGlow = (e) => {
+          const r = el.getBoundingClientRect();
+          const x = Math.min(Math.max(e.clientX - r.left, 0), r.width);
+          const y = Math.min(Math.max(e.clientY - r.top, 0), r.height);
+          el.style.setProperty('--mx', x + 'px');
+          el.style.setProperty('--my', y + 'px');
+        };
+        el.addEventListener('pointerenter', moveGlow);
+        el.addEventListener('pointermove', moveGlow);
+      });
+
+      // Formspree AJAX Submit Logic
+      const contactForm = document.getElementById("portfolio-form");
+      const submitBtn = document.getElementById("form-submit-btn");
+
+      if (contactForm) {
+        contactForm.addEventListener("submit", async function(event) {
+          event.preventDefault(); 
+          const originalHTML = submitBtn.innerHTML;
+          submitBtn.innerHTML = 'Sending... <i class="fa-solid fa-spinner fa-spin ml-2"></i>'; 
+          submitBtn.style.opacity = '0.8';
+
+          try {
+            const response = await fetch(contactForm.action, { 
+              method: contactForm.method, 
+              body: new FormData(contactForm), 
+              headers: { 'Accept': 'application/json' } 
+            });
+            if (response.ok) {
+              submitBtn.innerHTML = '✓ Message Sent!'; 
+              submitBtn.classList.replace('bg-[#ff5f00]', 'bg-teal-500');
+              submitBtn.style.opacity = '1';
+              contactForm.reset(); 
+              setTimeout(() => { 
+                submitBtn.innerHTML = originalHTML; 
+                submitBtn.classList.replace('bg-teal-500', 'bg-[#ff5f00]'); 
+              }, 3000);
+            } else {
+              submitBtn.innerHTML = 'Oops! Error.'; 
+              submitBtn.classList.replace('bg-[#ff5f00]', 'bg-red-500');
+              submitBtn.style.opacity = '1';
+              setTimeout(() => { 
+                submitBtn.innerHTML = originalHTML; 
+                submitBtn.classList.replace('bg-red-500', 'bg-[#ff5f00]'); 
+              }, 3000);
+            }
+          } catch (error) {
+            submitBtn.innerHTML = 'Oops! Error.'; 
+            submitBtn.classList.replace('bg-[#ff5f00]', 'bg-red-500');
+            submitBtn.style.opacity = '1';
+            setTimeout(() => { 
+              submitBtn.innerHTML = originalHTML; 
+              submitBtn.classList.replace('bg-red-500', 'bg-[#ff5f00]'); 
+            }, 3000);
+          }
+        });
+      }
+
+    });
+  </script>
+
+  <!-- ================= PRELOADER SEQUENCE (from the CD_2 Preloader page) ================= -->
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const preloader = document.getElementById('preloader');
+    const targetLogo = document.getElementById('brand-icon');
+    if (!preloader || !targetLogo) { document.body.classList.remove('loading'); return; }
+
+    // Play the intro once per visit: coming back from a case study or the About page skips it
+    let seen = false;
+    try { seen = sessionStorage.getItem('gj-intro-seen') === '1'; sessionStorage.setItem('gj-intro-seen', '1'); } catch (e) {}
+    if (seen) {
+      preloader.remove();
+      document.body.classList.remove('loading');
+      if (location.hash) { const t = document.querySelector(location.hash); if (t) t.scrollIntoView(); }
+      return;
+    }
+
+    // Each letter of the name / subtitle reveals one at a time
+    function wrapChars(el, stepMs) {
+      const text = el.textContent; el.textContent = '';
+      Array.from(text).forEach((ch, i) => {
+        const span = document.createElement('span');
+        span.className = 'char'; span.textContent = ch;
+        span.style.animationDelay = (i * stepMs) + 'ms';
+        el.appendChild(span);
+      });
+    }
+    wrapChars(preloader.querySelector('.preloader-name'), 50);
+    wrapChars(preloader.querySelector('.preloader-subtitle'), 40);
+
+    // 0–1.4s guides sketch in · 1.1–4s logo draws and fills · 2s name · 3s subtitle · 5s text fades · 6s logo flies to header
+    preloader.classList.add('reveal-text');
+    const t1 = setTimeout(() => preloader.classList.add('reveal-heading'), 2000);
+    const t2 = setTimeout(() => preloader.classList.add('reveal-subtitle'), 3000);
+    const t3 = setTimeout(() => preloader.classList.add('preloader-exit'), 5000);
+    let flyAnim = null;
+
+    const t4 = setTimeout(() => {
+      const pLogo = document.getElementById('preloader-logo');
+      // measure where the header logo is on THIS page, so the flight always lands exactly on it
+      const pRect = pLogo.getBoundingClientRect();
+      const tRect = targetLogo.getBoundingClientRect();
+      const scale = tRect.width / pRect.width;
+      const deltaX = (tRect.left + tRect.width / 2) - (pRect.left + pRect.width / 2);
+      const deltaY = (tRect.top + tRect.height / 2) - (pRect.top + pRect.height / 2);
+
+      preloader.style.backgroundColor = 'transparent';
+      preloader.style.pointerEvents = 'none';
+      preloader.classList.add('preloader-flying');
+
+      // "Genie" fly: the logo stretches along its direction of travel and thins mid-flight,
+      // then settles exactly onto the header logo
+      const angle = Math.atan2(deltaY, deltaX) * (180 / Math.PI);
+      const smoothstep = t => t * t * (3 - 2 * t);
+      const stretchAmount = 2;
+      const steps = 10, frames = [];
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps, e = smoothstep(t);
+        const along = 1 + stretchAmount * Math.sin(Math.PI * t);
+        const across = 1 - stretchAmount * 0.5 * Math.sin(Math.PI * t);
+        const base = 1 + (scale - 1) * e;
+        frames.push({ transform: `translate(${deltaX * e}px, ${deltaY * e}px) rotate(${angle}deg) scale(${base * along}, ${base * across}) rotate(${-angle}deg)` });
+      }
+      frames[steps] = { transform: `translate(${deltaX}px, ${deltaY}px) scale(${scale})` };
+      flyAnim = pLogo.animate(frames, { duration: 900, easing: 'cubic-bezier(0.6, 0, 0.35, 1)', fill: 'forwards' });
+      flyAnim.onfinish = finish;
+    }, 6000);
+
+    function finish() {
+      if (!document.getElementById('preloader')) return;
+      document.body.classList.remove('loading');   // header logo shows, page can scroll
+      preloader.remove();
+    }
+
+    document.getElementById('skip-preloader').addEventListener('click', () => {
+      [t1, t2, t3, t4].forEach(clearTimeout);
+      if (flyAnim) flyAnim.cancel();
+      finish();
+    });
+  });
+  </script>
+  <script>
+/* watercolor-hero.js (borderless version from the ink experiment) */
+/*
+ * Watercolor hero background — homepage only.
+ *
+ * This is a small paint simulation, not an animation. Three things live on the GPU:
+ *   paper   fibre height and how easily water soaks along the fibres (made once)
+ *   state   per pixel: amount of sienna, indigo, ochre pigment (rgb) and water (a)
+ *   blank   empty paper, which Reset fades back to
+ *
+ * Every simulation step:
+ *   - water spreads to neighbours, but only crosses onto dry paper where there is enough of it,
+ *     and more easily along fibres, so wet edges stop in ragged, fibrous lines;
+ *   - pigment travels with the water and mixes with pigment already in the wet film,
+ *     so two colours touching while wet blend into each other (wet-on-wet);
+ *   - water evaporates fastest at the edge of a wet area, so water flows outward and carries
+ *     pigment to the rim: the darker edge a real wash gets when it dries;
+ *   - once dry, pigment stays put. Re-wetting it lifts and moves it again.
+ *
+ * The display pass turns pigment amounts into colour the way glazes work (each pigment absorbs
+ * light, Beer–Lambert), adds paper tooth and granulation, and keeps the headline area light.
+ *
+ * Interaction, modelled on a wet round brush in Krita:
+ *   press and drag      paint a stroke; the brush smudges wet paint along the stroke, lays down
+ *                       its colour, and runs dry the further you go (broken, dry-brush texture)
+ *   click / tap         drop a loaded bloom of paint that spreads and dries with a dark rim
+ *   colour swatches     sienna, indigo, ochre, or clear water (lifts and blends what's there)
+ *
+ * The loop only runs while something is wet, the hero is on screen and the tab is visible.
+ * Opening: once the preloader has gone, a new random painting is made on every visit from
+ * ordinary pigment drops (the same drops a click makes), landing one after another in the
+ * top-left corner and down the top-right edge; they spread, blend while wet and dry.
+ * Reset fades the paint away and drops a new painting.
+ */
+(function () {
+  'use strict';
+
+  var hero = document.getElementById('hero');
+  var canvas = document.getElementById('wc-canvas');
+  var splatterCanvas = document.getElementById('wc-splatter');
+  if (!hero || !canvas) return;
+
+  var clearEl = hero.querySelector('[data-wc-clear]');
+
+  // ---------------------------------------------------------------------------
+  // GLSL
+  // ---------------------------------------------------------------------------
+  var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}';
+
+  var NOISE = [
+    'precision highp float;',
+    'vec2 hash2(vec2 p){p=vec2(dot(p,vec2(127.1,311.7)),dot(p,vec2(269.5,183.3)));return -1.0+2.0*fract(sin(p)*43758.5453123);}',
+    'float noise(vec2 p){vec2 i=floor(p);vec2 f=fract(p);vec2 u=f*f*(3.0-2.0*f);',
+    '  return mix(mix(dot(hash2(i),f),dot(hash2(i+vec2(1.0,0.0)),f-vec2(1.0,0.0)),u.x),',
+    '             mix(dot(hash2(i+vec2(0.0,1.0)),f-vec2(0.0,1.0)),dot(hash2(i+vec2(1.0,1.0)),f-vec2(1.0,1.0)),u.x),u.y)*0.5+0.5;}',
+    'float fbm(vec2 p){float v=0.0;float a=0.5;mat2 r=mat2(0.8,0.6,-0.6,0.8);',
+    '  for(int i=0;i<5;i++){v+=a*noise(p);p=r*p*2.03+vec2(1.7,9.2);a*=0.5;}return v/0.97;}',
+    ''
+  ].join('\n');
+
+  // Paper: r = height (tooth), g = permeability along fibres. Scale is in CSS pixels.
+  var FS_PAPER = NOISE + [
+    'uniform vec2 u_size;', // texture size
+    'uniform vec2 u_css;',  // hero size in CSS px
+    'void main(){',
+    '  vec2 px=gl_FragCoord.xy/u_size*u_css;',
+    '  float tooth=fbm(px*0.09)*0.65+noise(px*0.33)*0.35;',
+    '  float f=0.0;',                               // cotton fibres: short stretched streaks
+    '  for(int i=0;i<3;i++){',
+    '    float an=float(i)*2.1+0.4; vec2 d=vec2(cos(an),sin(an));',
+    '    vec2 q=vec2(dot(px,d),dot(px,vec2(-d.y,d.x)));',
+    '    f+=smoothstep(0.62,0.9,noise(q*vec2(0.035,0.42)+float(i)*13.7));',
+    '  }',
+    '  float perm=clamp(0.28+0.5*fbm(px*0.05+7.3)+0.35*f,0.0,1.0);',
+    '  gl_FragColor=vec4(tooth,perm,0.0,1.0);',
+    '}'
+  ].join('\n');
+
+  // One simulation step
+  var FS_SIM = NOISE + [
+    'uniform sampler2D u_state;',
+    'uniform sampler2D u_paper;',
+    'uniform vec2 u_texel;',
+    'uniform float u_evap;',
+    'void flowFrom(vec4 s, vec4 nb, float k, inout float dw, inout vec3 dc){',
+    '  float w=s.a, wn=nb.a;',
+    '  float lo=min(w,wn), hi=max(w,wn);',
+    '  float thr=0.09+0.24*(1.0-k);',                    // water only crosses dry paper when there is enough
+    '  float open=max(step(0.012,lo),step(thr,hi));',
+    '  float fw=(wn-w)*0.2*k*open;',                     // >0: water flows in from the neighbour
+    '  dw+=fw;',
+    '  vec3 conc=fw>0.0 ? nb.rgb/max(wn,0.05) : s.rgb/max(w,0.05);',
+    '  dc+=fw*min(conc,vec3(6.0))*0.32;',                 // pigment carried by the water
+    '  dc+=(nb.rgb-s.rgb)*0.028*k*smoothstep(0.0,0.1,lo);', // pigments mixing inside the wet film
+    '}',
+    'void main(){',
+    '  vec2 uv=gl_FragCoord.xy*u_texel;',
+    '  vec2 dx=vec2(u_texel.x,0.0), dy=vec2(0.0,u_texel.y);',
+    '  vec4 s=texture2D(u_state,uv);',
+    '  vec4 a=texture2D(u_state,uv+dx), b=texture2D(u_state,uv-dx), c=texture2D(u_state,uv+dy), d=texture2D(u_state,uv-dy);',
+    '  float k0=texture2D(u_paper,uv).g;',
+    '  float ka=0.5*(k0+texture2D(u_paper,uv+dx).g), kb=0.5*(k0+texture2D(u_paper,uv-dx).g);',
+    '  float kc=0.5*(k0+texture2D(u_paper,uv+dy).g), kd=0.5*(k0+texture2D(u_paper,uv-dy).g);',
+    '  float dw=0.0; vec3 dc=vec3(0.0);',
+    '  flowFrom(s,a,ka,dw,dc); flowFrom(s,b,kb,dw,dc); flowFrom(s,c,kc,dw,dc); flowFrom(s,d,kd,dw,dc);',
+    '  float minN=min(min(a.a,b.a),min(c.a,d.a));',
+    '  float edge=smoothstep(0.0,0.12,s.a-minN);',       // the rim of a wet area dries first
+    '  float w=max(s.a+dw-u_evap*(1.0+5.0*edge),0.0);',
+    '  vec3 col=max(s.rgb+dc,vec3(0.0));',
+    '  gl_FragColor=vec4(min(col,vec3(2.0)),min(w,1.2));',
+    '}'
+  ].join('\n');
+
+  // Brush stamp / pigment drop: one capsule-shaped dab from u_a to u_b
+  var FS_STAMP = NOISE + [
+    'uniform sampler2D u_state;',
+    'uniform sampler2D u_paper;',
+    'uniform vec2 u_texel;',
+    'uniform float u_aspect;',
+    'uniform vec2 u_a; uniform vec2 u_b;',   // segment, uv
+    'uniform float u_r;',                    // radius, in hero-height units
+    'uniform vec3 u_pig;',                   // brush colour (pigment mix)
+    'uniform float u_load;',                 // 1 = freshly loaded, 0 = dry brush
+    'uniform float u_water;',
+    'uniform float u_deposit;',
+    'uniform float u_smudge;',
+    'uniform float u_drop;',                 // 1 = pigment drop instead of a stroke
+    'uniform float u_seed;',
+    'void main(){',
+    '  vec2 uv=gl_FragCoord.xy*u_texel;',
+    '  vec2 asp=vec2(u_aspect,1.0);',
+    '  vec2 p=uv*asp, a=u_a*asp, b=u_b*asp, ab=b-a;',
+    '  float t=clamp(dot(p-a,ab)/max(dot(ab,ab),1e-9),0.0,1.0);',
+    '  float d=length(p-(a+ab*t));',
+    '  vec4 pp=texture2D(u_paper,uv);',
+    '  float rag=(fbm(p/u_r*1.3+u_seed)-0.5)*mix(0.35,0.9,u_drop);',
+    '  float m=1.0-smoothstep(0.55,1.0,d/u_r+rag);',
+    '  float dry=1.0-u_load;',                                    // a drying brush skips the valleys of the paper
+    '  m*=mix(1.0,smoothstep(dry*0.85-0.05,dry*0.85+0.2,pp.r+0.15*noise(p/u_r*6.0)),step(u_drop,0.5));',
+    '  vec4 s=texture2D(u_state,uv);',
+    // smudge: pull the wet paint behind the brush forward along the stroke
+    '  vec2 dir=length(ab)>1e-6?normalize(ab):vec2(0.0);',
+    '  vec4 behind=texture2D(u_state,uv-dir/asp*u_r*0.7);',
+    '  float sm=m*u_smudge*mix(0.35,1.0,smoothstep(0.0,0.3,max(s.a,behind.a)));',
+    '  s.rgb=mix(s.rgb,behind.rgb,sm);',
+    '  s.rgb+=u_pig*m*u_deposit;',
+    '  s.a=max(s.a,u_water*m)+u_water*m*0.08;',
+    '  gl_FragColor=vec4(min(s.rgb,vec3(1.6)),min(s.a,1.2));',
+    '}'
+  ].join('\n');
+
+  // Blend the state toward a second texture (Reset), or copy (u_k = 0)
+  var FS_MIX = 'precision highp float;uniform sampler2D u_state;uniform sampler2D u_init;uniform vec2 u_texel;uniform float u_k;' +
+    'void main(){vec2 uv=gl_FragCoord.xy*u_texel;gl_FragColor=mix(texture2D(u_state,uv),texture2D(u_init,uv),u_k);}';
+
+  // Final colour
+  var FS_DISPLAY = NOISE + [
+    'uniform sampler2D u_state;',
+    'uniform vec2 u_res;',
+    'uniform vec2 u_simTexel;',
+    'uniform vec4 u_clear;',
+    'uniform float u_pxScale;',   // display pixels per CSS pixel
+    'void main(){',
+    '  vec2 uv=gl_FragCoord.xy/u_res;',
+    '  vec2 px=gl_FragCoord.xy/u_pxScale;',
+    '  float aspect=u_res.x/u_res.y; vec2 asp=vec2(aspect,1.0);',
+    // jitter the lookup by a fibre-scale amount so edges read as paper, not as a blurred upscale
+    '  vec2 j=(vec2(noise(px*0.11),noise(px*0.11+17.3))-0.5)*u_simTexel*2.2;',
+    '  vec4 s=texture2D(u_state,uv+j);',
+    '  vec3 c=s.rgb; float w=s.a;',
+    '  vec2 o=u_simTexel*2.0;',
+    '  vec3 avg=(texture2D(u_state,uv+j+vec2(o.x,0.0)).rgb+texture2D(u_state,uv+j-vec2(o.x,0.0)).rgb+texture2D(u_state,uv+j+vec2(0.0,o.y)).rgb+texture2D(u_state,uv+j-vec2(0.0,o.y)).rgb)*0.25;',
+    '  c+=max(c-avg,vec3(0.0))*1.4;',                       // darker rim where a wash ends
+    '  float tooth=noise(px*0.45)*0.55+noise(px*0.14)*0.45;',
+    '  c*=vec3(0.82+0.36*tooth, 0.62+0.76*tooth, 0.88+0.24*tooth);',   // indigo granulates most
+    '  c*=1.0+0.22*smoothstep(0.0,0.25,w);',                         // wet paint reads darker
+    '  vec2 e=max(abs(uv-u_clear.xy)*asp-u_clear.zw*asp,0.0);',
+    '  float dr=length(e)+(fbm(uv*asp*5.0)-0.5)*0.08;',
+    '  c*=1.0-0.7*(1.0-smoothstep(0.0,0.2,dr));',                   // keep the headline area light
+    '  vec3 paper=vec3(0.961,0.937,0.902);',
+    '  paper*=1.0-(fbm(px*0.004)-0.5)*0.03;',
+    '  vec3 aS=vec3(0.337,1.041,1.514);',    // -ln(#B65A38) burnt sienna
+    '  vec3 aI=vec3(1.852,1.551,1.053);',    // -ln(#283659) indigo
+    '  vec3 aO=vec3(0.147,0.498,0.877);',    // -ln(#DC9B6A) warm ochre
+    '  vec3 col=paper*exp(-(c.r*aS+c.g*aI+c.b*aO));',
+    '  col+=(tooth-0.5)*0.022;',
+    '  gl_FragColor=vec4(clamp(col,0.0,1.0),1.0);',
+    '}'
+  ].join('\n');
+
+  // ---------------------------------------------------------------------------
+  // WebGL plumbing
+  // ---------------------------------------------------------------------------
+  var gl, isGL2 = false, P = {}, quad, texFmt, simOK = false;
+  var paperT, initT, stateA, stateB;            // {tex, fbo}
+  var simW = 2, simH = 2, dispW = 2, dispH = 2, heroW = 1, heroH = 1;
+  var EVAP = 0.0011, STEPS_PER_SEC = 150;
+  var opening = { state: 'waiting', elapsed: 0, drops: [], next: 0 };   // waiting → running → done
+
+  function sh(type, src) {
+    var s = gl.createShader(type);
+    gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) { console.error('[watercolor]', gl.getShaderInfoLog(s)); return null; }
+    return s;
+  }
+  function program(fs, names) {
+    var v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, fs);
+    if (!v || !f) return null;
+    var p = gl.createProgram();
+    gl.attachShader(p, v); gl.attachShader(p, f);
+    gl.bindAttribLocation(p, 0, 'a');
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { console.error('[watercolor] link'); return null; }
+    var u = {};
+    names.forEach(function (n) { u[n] = gl.getUniformLocation(p, n); });
+    return { p: p, u: u };
+  }
+
+  // Pick a render target format: half float where possible, 8-bit as a last resort
+  function chooseFormat() {
+    var cands = [];
+    if (isGL2) {
+      if (gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'))
+        cands.push({ internal: gl.RGBA16F, type: gl.HALF_FLOAT, float: true });
+    } else {
+      var hf = gl.getExtension('OES_texture_half_float');
+      gl.getExtension('OES_texture_half_float_linear');
+      gl.getExtension('EXT_color_buffer_half_float');
+      if (hf) cands.push({ internal: gl.RGBA, type: hf.HALF_FLOAT_OES, float: true });
+    }
+    cands.push({ internal: gl.RGBA, type: gl.UNSIGNED_BYTE, float: false });
+    for (var i = 0; i < cands.length; i++) {
+      var t = target(4, 4, cands[i]);
+      var ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+      gl.deleteFramebuffer(t.fbo); gl.deleteTexture(t.tex);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      if (ok) return cands[i];
+    }
+    return null;
+  }
+
+  function target(w, h, fmt) {
+    var tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, fmt.internal, w, h, 0, gl.RGBA, fmt.type, null);
+    var fbo = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
+    return { tex: tex, fbo: fbo };
+  }
+
+  function initGL() {
+    simOK = false;
+    var opts = { alpha: false, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: true };
+    gl = canvas.getContext('webgl2', opts);
+    isGL2 = !!gl;
+    if (!gl) gl = canvas.getContext('webgl', opts);
+    if (!gl) return;
+    texFmt = chooseFormat();
+    if (!texFmt) return;
+    if (!texFmt.float) { EVAP = 0.005; STEPS_PER_SEC = 60; } // 8-bit can't hold tiny changes
+
+    P.paper = program(FS_PAPER, ['u_size', 'u_css']);
+    P.sim = program(FS_SIM, ['u_state', 'u_paper', 'u_texel', 'u_evap']);
+    P.stamp = program(FS_STAMP, ['u_state', 'u_paper', 'u_texel', 'u_aspect', 'u_a', 'u_b', 'u_r', 'u_pig', 'u_load', 'u_water', 'u_deposit', 'u_smudge', 'u_drop', 'u_seed']);
+    P.mix = program(FS_MIX, ['u_state', 'u_init', 'u_texel', 'u_k']);
+    P.display = program(FS_DISPLAY, ['u_state', 'u_res', 'u_simTexel', 'u_clear', 'u_pxScale']);
+    for (var k in P) if (!P[k]) return;
+
+    quad = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, quad);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+    simOK = true;
+  }
+
+  function bindTex(unit, tex) { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, tex); }
+  function draw(fbo, w, h) { gl.bindFramebuffer(gl.FRAMEBUFFER, fbo); gl.viewport(0, 0, w, h); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+  function swap() { var t = stateA; stateA = stateB; stateB = t; }
+
+  function freeTargets() {
+    [paperT, initT, stateA, stateB].forEach(function (t) { if (t) { gl.deleteFramebuffer(t.fbo); gl.deleteTexture(t.tex); } });
+    paperT = initT = stateA = stateB = null;
+  }
+
+  // (Re)create the paper at the current size. initT is kept blank: Reset fades back to it.
+  function clearTarget(t) {
+    gl.bindFramebuffer(gl.FRAMEBUFFER, t.fbo);
+    gl.viewport(0, 0, simW, simH);
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+  }
+
+  function buildSim() {
+    freeTargets();
+    simW = Math.max(64, Math.round(Math.min(heroW * 0.6, 820)));
+    simH = Math.max(64, Math.round(simW * heroH / heroW));
+    var u8 = { internal: gl.RGBA, type: gl.UNSIGNED_BYTE };
+    paperT = target(simW, simH, u8);
+    initT = target(simW, simH, texFmt);
+    stateA = target(simW, simH, texFmt);
+    stateB = target(simW, simH, texFmt);
+
+    gl.useProgram(P.paper.p);
+    gl.uniform2f(P.paper.u.u_size, simW, simH);
+    gl.uniform2f(P.paper.u.u_css, heroW, heroH);
+    draw(paperT.fbo, simW, simH);
+    clearTarget(initT);
+    clearTarget(stateA);
+
+    // A resize after drops have landed: lay the same drops down again so the painting survives
+    if (opening.state !== 'waiting') {
+      for (var i = 0; i < opening.next; i++) landDrop(opening.drops[i]);
+      if (opening.state === 'done') { step(900); wake(0.2); } else wake(9);
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Opening: a fresh, random painting on every visit, made of ordinary pigment drops
+  // (the same drops a visitor makes by clicking), landing one after another in the
+  // top-left corner and down the top-right edge.
+  // ---------------------------------------------------------------------------
+  function pickPigment() {
+    var r = Math.random();
+    return r < 0.45 ? 'sienna' : r < 0.75 ? 'ochre' : 'indigo';
+  }
+
+  function planOpening() {
+    var left = [], right = [], i;
+    for (i = 0; i < 6; i++) {
+      left.push({ uv: [0.15 * Math.pow(Math.random(), 1.4), 1 - 0.36 * Math.pow(Math.random(), 1.2)],
+        name: pickPigment(), r: 0.075 + 0.06 * Math.random() });
+    }
+    for (i = 0; i < 8; i++) {
+      right.push({ uv: [1 - 0.15 * Math.pow(Math.random(), 1.4), 1 - 0.66 * Math.random()],
+        name: pickPigment(), r: 0.07 + 0.06 * Math.random() });
+    }
+    // at least one indigo in each wash, so warm and cool colours meet and blend
+    left[1 + Math.floor(Math.random() * 5)].name = 'indigo';
+    right[1 + Math.floor(Math.random() * 7)].name = 'indigo';
+    // left grows out from the corner; right runs from the top down towards the middle
+    left.sort(function (a, b) { return Math.hypot(a.uv[0], 1 - a.uv[1]) - Math.hypot(b.uv[0], 1 - b.uv[1]); });
+    right.sort(function (a, b) { return b.uv[1] - a.uv[1]; });
+    var drops = [], t = 0;
+    while (left.length || right.length) {
+      var from = !left.length ? right : !right.length ? left : (drops.length % 2 ? left : right);
+      var d = from.shift();
+      d.t = t;
+      t += 0.16 + 0.22 * Math.random();
+      drops.push(d);
+    }
+    return drops;
+  }
+
+  function landDrop(d) { dropAt(d.uv, d.name, d.r); }
+
+  function startOpening() {
+    if (opening.state !== 'waiting' || !simOK) return;
+    opening.drops = planOpening();
+    opening.next = 0;
+    opening.elapsed = 0;   // counts only time the hero is actually on screen
+    opening.state = 'running';
+    wake(9);
+  }
+
+  function step(n) {
+    gl.useProgram(P.sim.p);
+    gl.uniform1i(P.sim.u.u_state, 0);
+    gl.uniform1i(P.sim.u.u_paper, 1);
+    gl.uniform2f(P.sim.u.u_texel, 1 / simW, 1 / simH);
+    gl.uniform1f(P.sim.u.u_evap, EVAP);
+    bindTex(1, paperT.tex);
+    for (var i = 0; i < n; i++) {
+      bindTex(0, stateA.tex);
+      draw(stateB.fbo, simW, simH);
+      swap();
+    }
+  }
+
+  function stamp(a, b, o) {
+    gl.useProgram(P.stamp.p);
+    var u = P.stamp.u;
+    gl.uniform1i(u.u_state, 0); gl.uniform1i(u.u_paper, 1);
+    gl.uniform2f(u.u_texel, 1 / simW, 1 / simH);
+    gl.uniform1f(u.u_aspect, heroW / heroH);
+    gl.uniform2f(u.u_a, a[0], a[1]); gl.uniform2f(u.u_b, b[0], b[1]);
+    gl.uniform1f(u.u_r, o.r);
+    gl.uniform3f(u.u_pig, o.pig[0], o.pig[1], o.pig[2]);
+    gl.uniform1f(u.u_load, o.load);
+    gl.uniform1f(u.u_water, o.water);
+    gl.uniform1f(u.u_deposit, o.deposit);
+    gl.uniform1f(u.u_smudge, o.smudge);
+    gl.uniform1f(u.u_drop, o.drop ? 1 : 0);
+    gl.uniform1f(u.u_seed, Math.random() * 50);
+    bindTex(0, stateA.tex); bindTex(1, paperT.tex);
+    draw(stateB.fbo, simW, simH);
+    swap();
+  }
+
+  function mixPass(srcTex, otherTex, k, dstFbo) {
+    gl.useProgram(P.mix.p);
+    gl.uniform1i(P.mix.u.u_state, 0); gl.uniform1i(P.mix.u.u_init, 1);
+    gl.uniform2f(P.mix.u.u_texel, 1 / simW, 1 / simH);
+    gl.uniform1f(P.mix.u.u_k, k);
+    bindTex(0, srcTex); bindTex(1, otherTex);
+    draw(dstFbo, simW, simH);
+  }
+  function mixToBlank(k) { mixPass(stateA.tex, initT.tex, k, stateB.fbo); swap(); }
+
+  function display() {
+    gl.useProgram(P.display.p);
+    var u = P.display.u;
+    gl.uniform1i(u.u_state, 0);
+    gl.uniform2f(u.u_res, dispW, dispH);
+    gl.uniform2f(u.u_simTexel, 1 / simW, 1 / simH);
+    gl.uniform4f(u.u_clear, clearRect[0], clearRect[1], clearRect[2], clearRect[3]);
+    gl.uniform1f(u.u_pxScale, dispW / heroW);
+    bindTex(0, stateA.tex);
+    draw(null, dispW, dispH);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Size, headline clear zone, splatters
+  // ---------------------------------------------------------------------------
+  var clearRect = [0.3, 0.55, 0.25, 0.2];
+
+  function updateClearRect() {
+    if (!clearEl) return;
+    var h = hero.getBoundingClientRect(), r = clearEl.getBoundingClientRect();
+    if (!h.width || !h.height) return;
+    var pad = 16;
+    clearRect = [(r.left + r.width / 2 - h.left) / h.width, 1 - (r.top + r.height / 2 - h.top) / h.height,
+      (r.width / 2 + pad) / h.width, (r.height / 2 + pad) / h.height];
+  }
+
+  var builtW = 0, builtH = 0;
+  function resize() {
+    var r = hero.getBoundingClientRect();
+    heroW = Math.max(1, r.width); heroH = Math.max(1, r.height);
+    var s = Math.min(window.devicePixelRatio || 1, 1.5);
+    if (heroW * s > 2400) s = 2400 / heroW;
+    dispW = canvas.width = Math.max(2, Math.round(heroW * s));
+    dispH = canvas.height = Math.max(2, Math.round(heroH * s));
+    updateClearRect();
+    drawSplatters();
+    if (!simOK) { drawFallback(); return; }
+    // Repaint only when the shape really changes (not when a phone's address bar slides)
+    var changed = !builtW || Math.abs(heroW - builtW) / builtW > 0.12 || Math.abs(heroH - builtH) / builtH > 0.25;
+    if (changed) { builtW = heroW; builtH = heroH; buildSim(); }
+    display();
+  }
+
+  function rng(seed) {
+    return function () {
+      seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+      var t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  // Flicked-brush splatters near the painted edges, fixed to the paper
+  function drawSplatters() {
+    if (!splatterCanvas) return;
+    var ctx = splatterCanvas.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    splatterCanvas.width = Math.round(heroW * dpr);
+    splatterCanvas.height = Math.round(heroH * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, heroW, heroH);
+    var rand = rng(20261203);
+    var sienna = [168, 74, 44], indigo = [40, 54, 89], terra = [140, 58, 34];
+    var groups = [
+      // x, y (fractions of the hero), spread in px, count, colours
+      [0.955, 0.13, 26, 4, [indigo]], [0.93, 0.27, 40, 6, [sienna, terra]], [0.965, 0.42, 30, 4, [sienna]],
+      [0.9, 0.52, 22, 3, [sienna]], [0.04, 0.38, 26, 4, [indigo, sienna]], [0.17, 0.12, 22, 3, [sienna]]
+    ];
+    var narrow = heroW < 768;
+    groups.forEach(function (g) {
+      var n = narrow ? Math.ceil(g[3] / 2) : g[3];
+      for (var i = 0; i < n; i++) {
+        var c = g[4][Math.floor(rand() * g[4].length)];
+        var x = g[0] * heroW + (rand() - 0.5) * g[2] * 2, y = g[1] * heroH + (rand() - 0.5) * g[2] * 2;
+        var r0 = 1.2 + Math.pow(rand(), 2.2) * (narrow ? 3.5 : 5.5);
+        blot(ctx, x, y, r0, c, 0.55 + rand() * 0.35, rand);
+        if (rand() < 0.4) {
+          var ang = rand() * Math.PI * 2;
+          blot(ctx, x + Math.cos(ang) * r0 * 3, y + Math.sin(ang) * r0 * 3, Math.max(0.6, r0 * 0.35), c, 0.6, rand);
+        }
+      }
+    });
+  }
+
+  function blot(ctx, x, y, r, c, a, rand) {
+    var pts = 14;
+    ctx.beginPath();
+    for (var i = 0; i <= pts; i++) {
+      var th = (i / pts) * Math.PI * 2, rr = r * (0.9 + rand() * 0.2);
+      var px = x + Math.cos(th) * rr, py = y + Math.sin(th) * rr * 0.92;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    var g = ctx.createRadialGradient(x, y, 0, x, y, r), rgb = c.join(',');
+    g.addColorStop(0, 'rgba(' + rgb + ',' + (a * 0.65).toFixed(3) + ')');
+    g.addColorStop(0.8, 'rgba(' + rgb + ',' + (a * 0.85).toFixed(3) + ')');
+    g.addColorStop(1, 'rgba(' + rgb + ',' + a.toFixed(3) + ')');
+    ctx.fillStyle = g; ctx.fill();
+  }
+
+  // Static picture when WebGL isn't available
+  function drawFallback() {
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    var w = canvas.width, h = canvas.height;
+    ctx.fillStyle = '#F5EFE6'; ctx.fillRect(0, 0, w, h);
+    ctx.globalCompositeOperation = 'multiply';
+    [[0.0, 0.05, 0.2, '182,90,56', 0.5], [0.0, 0.3, 0.1, '40,54,89', 0.45],
+     [1.0, 0.1, 0.24, '220,155,106', 0.5], [1.0, 0.0, 0.14, '182,90,56', 0.55], [1.0, 0.22, 0.08, '40,54,89', 0.5]].forEach(function (b) {
+      var g = ctx.createRadialGradient(b[0] * w, b[1] * h, 0, b[0] * w, b[1] * h, b[2] * w);
+      g.addColorStop(0, 'rgba(' + b[3] + ',' + b[4] + ')'); g.addColorStop(1, 'rgba(' + b[3] + ',0)');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    });
+    ctx.globalCompositeOperation = 'source-over';
+  }
+
+  // ---------------------------------------------------------------------------
+  // Brush
+  // ---------------------------------------------------------------------------
+  var PIGMENTS = { sienna: [1, 0, 0], indigo: [0, 1, 0], ochre: [0, 0, 1], water: [0, 0, 0] };
+  var brushName = 'sienna';
+  var stroke = null;
+  var BRUSH_PX = 20;
+
+  function toUV(e) {
+    var r = hero.getBoundingClientRect();
+    return [(e.clientX - r.left) / r.width, 1 - (e.clientY - r.top) / r.height];
+  }
+  function blocked(t) { return !!t.closest('a, button, input, textarea, select, label, nav, h1, p, [data-wc-ui]'); }
+
+  // rH: optional radius as a share of the hero height (the opening uses bigger drops)
+  function dropAt(uv, name, rH) {
+    if (!simOK) return;
+    var water = name === 'water';
+    stamp(uv, uv, {
+      r: rH || (water ? 46 : 38 + Math.random() * 16) / heroH,
+      pig: PIGMENTS[name], load: 1, water: water ? 1.0 : 0.95,
+      deposit: water ? 0 : 0.5, smudge: 0, drop: true
+    });
+    wake(9);
+  }
+
+  function paintSegment(a, b, dist) {
+    if (!simOK) return;
+    var water = brushName === 'water';
+    var load = Math.max(0.12, Math.exp(-stroke.len * 1.3));   // the brush runs dry along the stroke
+    stroke.len += dist;
+    var moving = dist > 0.0005;
+    stamp(a, b, {
+      // taper in at the start of a stroke, slimmer when the brush moves fast
+      r: BRUSH_PX / heroH * (0.75 + 0.25 * load) * (0.45 + 0.55 * Math.min(1, stroke.len / 0.05)) * (1 - Math.min(dist * 6, 0.35)),
+      pig: PIGMENTS[brushName], load: load,
+      water: water ? 0.75 : 0.2 + 0.55 * load,
+      deposit: water ? 0 : (moving ? 0.1 : 0.015) * (0.4 + 0.6 * load),
+      smudge: water ? 0.6 : 0.4, drop: false
+    });
+    wake(9);
+  }
+
+  hero.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0 || blocked(e.target)) return;
+    var uv = toUV(e);
+    if (e.pointerType === 'touch') { stroke = { touch: true, start: uv, t: performance.now(), x: e.clientX, y: e.clientY }; return; }
+    e.preventDefault();                                   // no text selection while painting
+    try { hero.setPointerCapture(e.pointerId); } catch (err) {}
+    stroke = { last: uv, len: 0, moved: 0, startPx: [e.clientX, e.clientY], queue: [] };
+  });
+
+  hero.addEventListener('pointermove', function (e) {
+    if (!stroke || stroke.touch) return;
+    stroke.moved = Math.max(stroke.moved, Math.hypot(e.clientX - stroke.startPx[0], e.clientY - stroke.startPx[1]));
+    if (stroke.moved < 4) return;
+    stroke.queue.push(toUV(e));
+    wake(9);
+  });
+
+  function endStroke(e) {
+    if (!stroke) return;
+    if (stroke.touch) {
+      var quick = performance.now() - stroke.t < 400 && Math.hypot(e.clientX - stroke.x, e.clientY - stroke.y) < 10;
+      if (quick && e.type === 'pointerup') dropAt(stroke.start, brushName);
+    } else if (stroke.moved < 4 && e.type === 'pointerup') {
+      dropAt(stroke.last, brushName);                     // a click without dragging: a pigment drop
+    } else {
+      flushStroke();
+    }
+    stroke = null;
+  }
+  hero.addEventListener('pointerup', endStroke);
+  hero.addEventListener('pointercancel', endStroke);
+
+  function flushStroke() {
+    if (!stroke || stroke.touch || !stroke.queue.length) return;
+    var asp = heroW / heroH;
+    var q = stroke.queue; stroke.queue = [];
+    var every = Math.max(1, Math.ceil(q.length / 6));     // at most ~6 dabs per frame
+    for (var i = every - 1; ; i += every) {
+      var b = q[Math.min(i, q.length - 1)], a = stroke.last;
+      paintSegment(a, b, Math.hypot((b[0] - a[0]) * asp, b[1] - a[1]));
+      stroke.last = b;
+      if (i >= q.length - 1) break;
+    }
+  }
+
+  // Controls
+  var swatches = Array.prototype.slice.call(hero.querySelectorAll('[data-wc-brush]'));
+  function selectBrush(name) {
+    brushName = name;
+    swatches.forEach(function (s) {
+      var on = s.getAttribute('data-wc-brush') === name;
+      s.setAttribute('aria-checked', on ? 'true' : 'false');
+      s.tabIndex = on ? 0 : -1;
+    });
+  }
+  swatches.forEach(function (s, i) {
+    s.addEventListener('click', function () { selectBrush(s.getAttribute('data-wc-brush')); });
+    s.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      var n = swatches[(i + d + swatches.length) % swatches.length];
+      n.focus(); selectBrush(n.getAttribute('data-wc-brush'));
+    });
+  });
+  selectBrush('sienna');
+
+  var btnDrop = document.getElementById('wc-drop');
+  if (btnDrop) btnDrop.addEventListener('click', function () {
+    var left = Math.random() < 0.5, names = ['sienna', 'indigo', 'ochre'];
+    dropAt([left ? 0.03 + Math.random() * 0.12 : 0.85 + Math.random() * 0.12, 0.15 + Math.random() * 0.7],
+      names[Math.floor(Math.random() * 3)]);
+  });
+
+  var resetFrames = 0;
+  var btnReset = document.getElementById('wc-reset');
+  // Reset: the paint fades off the paper, then a new random painting is dropped in
+  if (btnReset) btnReset.addEventListener('click', function () {
+    if (opening.state === 'running') return;
+    resetFrames = 40; wake(2);
+  });
+
+  // ---------------------------------------------------------------------------
+  // Loop: runs only while paint is wet (or resetting), on screen, with the tab visible
+  // ---------------------------------------------------------------------------
+  var activeUntil = 0, running = false, inView = true, last = 0, acc = 0;
+
+  function now() { return performance.now() / 1000; }
+  function wake(seconds) {
+    activeUntil = Math.max(activeUntil, now() + seconds);
+    start();
+  }
+  function start() {
+    if (running || !simOK || !inView || document.hidden) return;
+    running = true; last = performance.now(); acc = 0;
+    requestAnimationFrame(frame);
+  }
+
+  function frame(ms) {
+    if (!running) return;
+    if (!inView || document.hidden || !simOK) { running = false; return; }
+    var dt = Math.min((ms - last) / 1000, 0.05);
+    last = ms;
+
+    if (opening.state === 'running') {
+      opening.elapsed += dt;
+      while (opening.next < opening.drops.length && opening.elapsed >= opening.drops[opening.next].t) {
+        landDrop(opening.drops[opening.next]);
+        opening.next++;
+      }
+      if (opening.next >= opening.drops.length) opening.state = 'done';
+    }
+    if (stroke && !stroke.touch) flushStroke();
+    if (resetFrames > 0) {
+      mixToBlank(resetFrames === 1 ? 1 : 0.1);
+      resetFrames--;
+      if (resetFrames === 0) { opening.state = 'waiting'; startOpening(); }
+    }
+    acc += dt * STEPS_PER_SEC;
+    var n = Math.min(Math.floor(acc), 8);
+    acc -= n;
+    if (n > 0) step(n);
+    display();
+
+    if (now() > activeUntil && !stroke && resetFrames === 0 && opening.state !== 'running') {
+      running = false;
+      return;
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // ---------------------------------------------------------------------------
+  // Boot
+  // ---------------------------------------------------------------------------
+  initGL();
+  canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); simOK = false; running = false; }, false);
+  canvas.addEventListener('webglcontextrestored', function () { initGL(); builtW = 0; resize(); }, false);
+
+  var resizeQueued = false;
+  function queueResize() {
+    if (resizeQueued) return;
+    resizeQueued = true;
+    requestAnimationFrame(function () { resizeQueued = false; resize(); });
+  }
+  window.addEventListener('resize', queueResize);
+  if ('ResizeObserver' in window) new ResizeObserver(queueResize).observe(hero);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { updateClearRect(); if (simOK) display(); });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      inView = entries[0].isIntersecting;
+      if (inView) resume();
+    }).observe(hero);
+  }
+  // Coming back to the tab or scrolling back to the hero: carry on where the paint left off
+  function resume() {
+    if (opening.state === 'running') wake(9);
+    else if (now() < activeUntil) start();
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) resume(); });
+
+  resize();
+
+  // Start the opening once the hero is fully visible: when the preloader has landed its logo
+  // and gone (or was skipped, or isn't shown on a repeat visit).
+  function introOver() { return !document.body.classList.contains('loading'); }
+  function checkIntro() {
+    if (opening.state !== 'waiting' || !introOver()) return;
+    if (introObserver) introObserver.disconnect();
+    setTimeout(startOpening, 120);
+  }
+  var introObserver = 'MutationObserver' in window ? new MutationObserver(checkIntro) : null;
+  if (introObserver) introObserver.observe(document.body, { attributes: true, subtree: true, attributeFilter: ['class'] });
+  else setTimeout(startOpening, 6000);
+  checkIntro();
+})();
+
+</script>
+  <script>
+/* ink-landscape.js */
+/*
+ * Ink landscape — homepage hero, right-middle.
+ *
+ * A small sumi-e style painting (ink tree, misty mountain washes, a rock with water lines,
+ * sometimes a red sun and birds) generated fresh on every visit and on every Reset, and painted
+ * in stages: washes first, then the ground, then the tree growing branch by branch, then its
+ * leaves or blossoms, then birds. It sits on its own canvas above the watercolour drops and
+ * multiplies into the paper like real ink, so the drop animation is untouched.
+ *
+ * Each composition comes from one random seed, so a resize redraws the same painting at the new
+ * size (instantly, without replaying). Not drawn on narrow screens, where the headline needs the
+ * width. Experimental: the design before this was added is kept on the branch
+ * design/before-ink-landscape.
+ */
+(function () {
+  'use strict';
+
+  var hero = document.getElementById('hero');
+  var canvas = document.getElementById('wc-ink');
+  if (!hero || !canvas || !canvas.getContext) return;
+  var ctx = canvas.getContext('2d');
+  var clearEl = hero.querySelector('[data-wc-clear]');
+
+  var W = 0, H = 0, dpr = 1;
+  var region = null;       // where the painting goes, CSS px
+  var layers = null;       // offscreen canvases per element
+  var ops = [];            // timed drawing operations
+  var seed = 0, elapsed = 0, duration = 0, running = false, last = 0, painted = false;
+
+  function rng(s) {
+    return function () {
+      s |= 0; s = s + 0x6D2B79F5 | 0;
+      var t = Math.imul(s ^ s >>> 15, 1 | s);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  // Smooth 1D noise from a few seeded sine waves
+  function wobble(rand, amp) {
+    var w = [], i;
+    for (i = 1; i <= 4; i++) w.push([rand() * 6.28, (0.4 + rand()) * i, amp / i]);
+    return function (t) {
+      var v = 0;
+      for (var k = 0; k < w.length; k++) v += Math.sin(t * w[k][1] + w[k][0]) * w[k][2];
+      return v;
+    };
+  }
+
+  function layer() {
+    var c = document.createElement('canvas');
+    c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+    var x = c.getContext('2d');
+    x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { c: c, x: x };
+  }
+
+  // ---------------------------------------------------------------------------
+  // Regions and sizing
+  // ---------------------------------------------------------------------------
+  function measure() {
+    var r = hero.getBoundingClientRect();
+    W = r.width; H = r.height;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    if (W < 900) { region = null; return; }
+    var left = W * 0.5;
+    if (clearEl) {
+      var t = clearEl.getBoundingClientRect();
+      left = Math.max(left, t.right - r.left + 48);
+    }
+    if (W - left < 300) { region = null; return; }
+    // The sketch runs off the right edge of the hero (no border), so the painting area is a
+    // little wider than the page; the composition is laid out on its visible part.
+    region = { x0: left, x1: W * 0.94, y0: H * 0.16, y1: H * 0.8, edge: W + 40 };
+  }
+
+  // ---------------------------------------------------------------------------
+  // Brushes
+  // ---------------------------------------------------------------------------
+  // A tapered ink stroke along a polyline, stamped as soft discs, with dry-brush breaks
+  function strokeStamps(pts, w0, w1, rand, dry) {
+    var stamps = [], i, j;
+    var total = 0, segs = [];
+    for (i = 1; i < pts.length; i++) {
+      var d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+      segs.push(d); total += d;
+    }
+    var along = 0;
+    for (i = 1; i < pts.length; i++) {
+      var a = pts[i - 1], b = pts[i], d2 = segs[i - 1];
+      var n = Math.max(1, Math.ceil(d2 / 0.9));
+      for (j = 0; j < n; j++) {
+        var f = j / n, s = (along + d2 * f) / Math.max(total, 1);
+        var w = w0 + (w1 - w0) * s;
+        var gap = dry && rand() < dry * s;              // dry brush: breaks towards the end
+        stamps.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, w * (0.85 + rand() * 0.3), gap ? 0.15 : 1]);
+      }
+      along += d2;
+    }
+    return stamps;
+  }
+
+  function curve(x0, y0, x1, y1, bend, rand, n) {
+    var pts = [], i, nx = -(y1 - y0), ny = x1 - x0, l = Math.hypot(nx, ny) || 1;
+    nx /= l; ny /= l;
+    var off = (rand() - 0.5) * bend, off2 = (rand() - 0.5) * bend * 0.5;
+    for (i = 0; i <= n; i++) {
+      var t = i / n, k = Math.sin(t * Math.PI) * off + Math.sin(t * Math.PI * 2) * off2;
+      pts.push([x0 + (x1 - x0) * t + nx * k, y0 + (y1 - y0) * t + ny * k]);
+    }
+    return pts;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Composition
+  // ---------------------------------------------------------------------------
+  function compose(s) {
+    var rand = rng(s);
+    var R = region, rw = R.x1 - R.x0, rh = R.y1 - R.y0;
+    ops = [];
+    layers = { wash: layer(), ground: layer(), tree: layer(), leaves: layer(), birds: layer() };
+
+    var style = ['lean', 'willow', 'plum'][Math.floor(rand() * 3)];
+    var leaf = ['sienna', 'red', 'pale'][Math.floor(rand() * 3)];
+    var leafColour = { sienna: [146, 92, 54], red: [208, 62, 44], pale: [214, 160, 168] }[leaf];
+    var groundY = R.y0 + rh * (0.74 + rand() * 0.08);
+    var treeOnLeft = rand() < 0.5;
+    var rootX = R.x0 + rw * (treeOnLeft ? 0.26 + rand() * 0.12 : 0.62 + rand() * 0.12);
+
+    // --- washes: sun (sometimes) and two misty mountain ridges ------------------------------
+    var wash = layers.wash.x;
+    if (rand() < 0.4) {
+      var sx = R.x0 + rw * (treeOnLeft ? 0.62 : 0.32), sy = R.y0 + rh * 0.28, sr = Math.min(rw, rh) * (0.13 + rand() * 0.05);
+      wash.save(); wash.filter = 'blur(1.5px)';
+      for (var k = 0; k < 3; k++) {
+        wash.beginPath();
+        for (var a = 0; a <= 64; a++) {
+          var ang = a / 64 * 6.283, rr = sr * (0.96 + rand() * 0.08);
+          wash[a ? 'lineTo' : 'moveTo'](sx + Math.cos(ang) * rr, sy + Math.sin(ang) * rr);
+        }
+        wash.fillStyle = 'rgba(206,64,52,' + (0.16 + k * 0.08) + ')';
+        wash.fill();
+      }
+      wash.restore();
+    }
+    for (var m = 0; m < 2; m++) {
+      var mw = wobble(rand, 1);
+      var base = groundY - rh * (0.06 + m * 0.03), peak = rh * (0.42 - m * 0.12) * (0.8 + rand() * 0.4);
+      var px = m === 0 ? R.x0 + rw * (0.75 + rand() * 0.35) : R.x0 + rw * (0.25 + rand() * 0.5);   // the far ridge continues off the page
+      var grd = wash.createLinearGradient(0, base - peak, 0, base);
+      var g = m ? 'rgba(96,100,108,' : 'rgba(130,134,140,';
+      grd.addColorStop(0, g + (m ? 0.34 : 0.22) + ')');
+      grd.addColorStop(0.65, g + (m ? 0.14 : 0.08) + ')');
+      grd.addColorStop(1, g + '0)');
+      wash.save(); wash.filter = 'blur(2.5px)';
+      wash.beginPath(); wash.moveTo(R.x0, base);
+      for (var x = R.x0; x <= R.edge; x += 4) {
+        var t = (x - px) / (rw * (0.26 + m * 0.08));
+        var hgt = peak * Math.exp(-t * t * 1.4) * (1 + 0.14 * mw(x * 0.006)) + peak * 0.08 * (1 + mw(x * 0.013 + 3));
+        wash.lineTo(x, base - Math.max(0, hgt));
+      }
+      wash.lineTo(R.edge, base); wash.closePath();
+      wash.fillStyle = grd; wash.fill(); wash.restore();
+    }
+    ops.push({ kind: 'fade', layer: 'wash', t0: 0, dur: 1.6 });
+
+    // --- ground: an ink-and-earth rock, water lines and a faint reflection -------------------
+    var gr = layers.ground.x, gw = wobble(rand, 1);
+    var gx0 = rootX - rw * (0.22 + rand() * 0.08), gx1 = rootX + rw * (0.22 + rand() * 0.1);
+    var gh = rh * (0.08 + rand() * 0.05);
+    gr.save(); gr.filter = 'blur(1.2px)';
+    for (var layerN = 0; layerN < 3; layerN++) {
+      gr.beginPath(); gr.moveTo(gx0, groundY);
+      for (x = gx0; x <= gx1; x += 3) {
+        var u = (x - gx0) / (gx1 - gx0);
+        gr.lineTo(x, groundY - gh * Math.sin(u * Math.PI) * (0.8 + 0.3 * gw(x * 0.03 + layerN)) * (1 - layerN * 0.22));
+      }
+      gr.lineTo(gx1, groundY + 2); gr.closePath();
+      gr.fillStyle = layerN === 0 ? 'rgba(120,88,60,0.34)' : layerN === 1 ? 'rgba(70,70,76,0.3)' : 'rgba(40,40,46,0.35)';
+      gr.fill();
+    }
+    gr.restore();
+    // a dry ink contour along the top of the rock
+    var contour = [];
+    for (x = gx0 + (gx1 - gx0) * 0.05; x <= gx1 - (gx1 - gx0) * 0.08; x += 6) {
+      var u2 = (x - gx0) / (gx1 - gx0);
+      contour.push([x, groundY - gh * Math.sin(u2 * Math.PI) * (0.8 + 0.3 * gw(x * 0.03)) + 1]);
+    }
+    strokeStamps(contour, 3.2, 1.2, rand, 0.45).forEach(function (st) {
+      gr.globalAlpha = 0.3 * st[3]; gr.fillStyle = 'rgb(30,30,34)';
+      gr.beginPath(); gr.arc(st[0], st[1], st[2] / 2, 0, 6.283); gr.fill();
+    });
+    gr.globalAlpha = 1;
+    // dry-brush water lines
+    for (var wl = 0; wl < 7; wl++) {
+      var wy = groundY + 6 + wl * (4 + rand() * 5), wx = R.x0 + rw * (0.05 + rand() * 0.4);
+      var wlen = rand() < 0.5 ? R.edge - wx : rw * (0.15 + rand() * 0.45);   // some lines run off the edge
+      gr.fillStyle = 'rgba(70,72,78,' + (0.12 + rand() * 0.18) + ')';
+      for (x = 0; x < wlen; x += 2) if (rand() > 0.12) gr.fillRect(wx + x, wy + Math.sin(x * 0.05) * 0.6, 2.2, 0.8 + rand() * 0.9);
+    }
+    ops.push({ kind: 'fade', layer: 'ground', t0: 1.1, dur: 1.0 });
+
+    // --- tree: recursive ink branches, grown depth by depth ------------------------------------
+    var maxDepth = style === 'plum' ? 7 : 8;
+    var trunkLen = rh * (style === 'willow' ? 0.17 : 0.15) * (0.85 + rand() * 0.25);
+    var lean = (treeOnLeft ? 1 : -1) * (0.12 + rand() * 0.3);
+    var tStart = 2.0, perDepth = 0.42;
+    var leafSpots = [];
+    (function branch(x0, y0, ang, len, w, depth, tBegin) {
+      var x1 = x0 + Math.cos(ang) * len, y1 = y0 + Math.sin(ang) * len;
+      var pts = curve(x0, y0, x1, y1, len * (style === 'plum' ? 0.14 : 0.24), rand, 8);
+      var dur = perDepth * (0.8 + rand() * 0.4);
+      var w1 = Math.max(0.6, w * 0.66);
+      if (depth < 3) {   // a pale, wider bleed under the heavy strokes: wet ink spreading into paper
+        ops.push({ kind: 'stroke', layer: 'tree', t0: tBegin, dur: dur, stamps: strokeStamps(pts, w * 1.9, w1 * 1.9, rand, 0),
+          colour: [70, 70, 78], alpha: 0.12 });
+      }
+      ops.push({ kind: 'stroke', layer: 'tree', t0: tBegin, dur: dur,
+        stamps: strokeStamps(pts, w, w1, rand, depth > 3 ? 0.3 : depth < 2 ? 0.12 : 0.06),
+        colour: depth < 2 ? [22, 22, 26] : [34, 34, 40], alpha: depth < 2 ? 0.95 : 0.88 });
+      if (depth >= maxDepth - 2) leafSpots.push([x1, y1, tBegin + dur, ang, depth]);
+      if (depth >= maxDepth || len < 6) return;
+      var kids = depth < 1 ? 2 : (rand() < 0.45 ? 3 : 2);
+      for (var c = 0; c < kids; c++) {
+        var spread = style === 'plum' ? 0.6 + rand() * 0.5 : 0.4 + rand() * 0.45;
+        var na = ang + (c - (kids - 1) / 2) * spread + (rand() - 0.5) * 0.35;
+        // branches reach outward like a real crown; willow tips droop
+        na += (Math.cos(na) > 0 ? 0.08 : -0.08) * depth;
+        if (style === 'willow' && depth >= 3) na += (Math.PI / 2 - na) * 0.3 * (depth / maxDepth);
+        branch(x1, y1, na, len * (0.7 + rand() * 0.16), w * 0.66, depth + 1, tBegin + dur * 0.7);
+      }
+    })(rootX, groundY - gh * 0.4, -Math.PI / 2 + lean, trunkLen, Math.max(7, rw * 0.022), 0, tStart);
+
+    // --- leaves or blossoms at the tips -------------------------------------------------------
+    leafSpots.forEach(function (tp) {
+      if (rand() < 0.62) return;                        // sparse, so the branches show through
+      var n = leaf === 'sienna' ? 1 + Math.floor(rand() * 2) : 1 + Math.floor(rand() * 3);
+      for (var i = 0; i < n; i++) {
+        var lx = tp[0] + (rand() - 0.5) * 14, ly = tp[1] + (rand() - 0.5) * 12 + (leaf === 'sienna' ? rand() * 6 : 0);
+        ops.push({ kind: 'leaf', layer: 'leaves', t0: tp[2] + 0.1 + rand() * 0.8, dur: 0.25, x: lx, y: ly,
+          ang: leaf === 'sienna' ? Math.PI / 2 + (rand() - 0.5) * 1.4 : rand() * 6.28,
+          size: leaf === 'sienna' ? 2.4 + rand() * 1.8 : 1.6 + rand() * 1.8,
+          shape: leaf === 'sienna' ? 'leaf' : 'petal', colour: leafColour, alpha: 0.45 + rand() * 0.35 });
+      }
+    });
+
+    // --- birds (sometimes) --------------------------------------------------------------------
+    if (rand() < 0.65) {
+      var nb = 2 + Math.floor(rand() * 3), bx = R.x0 + rw * (treeOnLeft ? 0.6 : 0.2), by = R.y0 + rh * 0.18;
+      for (var b = 0; b < nb; b++) {
+        ops.push({ kind: 'bird', layer: 'birds', t0: 5.0 + b * 0.25, dur: 0.4,
+          x: bx + rand() * rw * 0.25, y: by + rand() * rh * 0.15, size: 4 + rand() * 4 });
+      }
+    }
+
+    duration = 0;
+    ops.forEach(function (o) { o.done = 0; duration = Math.max(duration, o.t0 + o.dur); });
+  }
+
+  // ---------------------------------------------------------------------------
+  // Drawing over time
+  // ---------------------------------------------------------------------------
+  function advance(t) {
+    ops.forEach(function (o) {
+      var p = Math.max(0, Math.min(1, (t - o.t0) / o.dur));
+      if (o.kind === 'stroke') {
+        var upto = Math.floor(o.stamps.length * p), x = layers[o.layer].x;
+        for (var i = o.done; i < upto; i++) {
+          var st = o.stamps[i];
+          x.globalAlpha = o.alpha * 0.32 * st[3];
+          x.fillStyle = 'rgb(' + o.colour.join(',') + ')';
+          x.beginPath(); x.arc(st[0], st[1], st[2] / 2, 0, 6.283); x.fill();
+        }
+        o.done = Math.max(o.done, upto);
+        x.globalAlpha = 1;
+      } else if ((o.kind === 'leaf' || o.kind === 'bird') && p >= 1 && !o.done) {
+        var lx = layers[o.layer].x;
+        lx.save();
+        if (o.kind === 'leaf') {
+          lx.translate(o.x, o.y); lx.rotate(o.ang);
+          lx.fillStyle = 'rgba(' + o.colour.join(',') + ',' + o.alpha + ')';
+          lx.beginPath();
+          if (o.shape === 'leaf') lx.ellipse(0, 0, o.size * 1.6, o.size * 0.55, 0, 0, 6.283);
+          else lx.arc(0, 0, o.size, 0, 6.283);
+          lx.fill();
+        } else {
+          lx.strokeStyle = 'rgba(30,30,34,0.85)'; lx.lineWidth = 1.2; lx.lineCap = 'round';
+          lx.beginPath();
+          lx.moveTo(o.x - o.size, o.y - o.size * 0.35);
+          lx.quadraticCurveTo(o.x - o.size * 0.4, o.y - o.size * 0.5, o.x, o.y);
+          lx.quadraticCurveTo(o.x + o.size * 0.4, o.y - o.size * 0.5, o.x + o.size, o.y - o.size * 0.35);
+          lx.stroke();
+        }
+        lx.restore();
+        o.done = 1;
+      }
+    });
+  }
+
+  function composite(t) {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ['wash', 'ground', 'tree', 'leaves', 'birds'].forEach(function (name) {
+      var a = 1;
+      ops.some(function (o) {
+        if (o.kind === 'fade' && o.layer === name) { a = Math.max(0, Math.min(1, (t - o.t0) / o.dur)); a = a * a * (3 - 2 * a); return true; }
+        return false;
+      });
+      if (a > 0) { ctx.globalAlpha = a; ctx.drawImage(layers[name].c, 0, 0); }
+    });
+    ctx.globalAlpha = 1;
+  }
+
+  function frame(ms) {
+    if (!running) return;
+    var dt = Math.min((ms - last) / 1000, 0.25);   // keeps time on slow devices; pauses with the tab
+    last = ms;
+    if (!document.hidden) elapsed += dt;
+    advance(elapsed);
+    composite(elapsed);
+    if (elapsed >= duration) { running = false; return; }
+    requestAnimationFrame(frame);
+  }
+
+  // Paint a new composition (animated), or redraw the current one at once (after a resize)
+  function paint(newSeed, instant) {
+    measure();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (!region) { running = false; return; }
+    seed = newSeed;
+    compose(seed);
+    painted = true;
+    if (instant) { elapsed = duration; advance(duration); composite(duration); running = false; return; }
+    elapsed = 0; last = performance.now();
+    if (!running) { running = true; requestAnimationFrame(frame); }
+  }
+
+  var instantTest = /[?&]ink=instant/.test(location.search);   // for checking compositions quickly
+  function newPainting() { paint((Math.random() * 1e9) | 0, instantTest); }
+
+  // Reset (the watercolour control) also paints a new landscape, once the old paint has faded
+  var resetBtn = document.getElementById('wc-reset');
+  if (resetBtn) resetBtn.addEventListener('click', function () {
+    canvas.style.transition = 'opacity .6s ease'; canvas.style.opacity = '0';
+    setTimeout(function () { canvas.style.opacity = '1'; newPainting(); }, 650);
+  });
+
+  var lastW = 0, lastH = 0, queued = false;
+  window.addEventListener('resize', function () {
+    if (queued) return; queued = true;
+    requestAnimationFrame(function () {
+      queued = false;
+      var r = hero.getBoundingClientRect();
+      if (Math.abs(r.width - lastW) < 2 && Math.abs(r.height - lastH) / Math.max(lastH, 1) < 0.2) return;
+      lastW = r.width; lastH = r.height;
+      if (painted || running) paint(seed, true);
+    });
+  });
+
+  // Start with the watercolour drops: once the preloader has gone
+  function start() {
+    var r = hero.getBoundingClientRect(); lastW = r.width; lastH = r.height;
+    setTimeout(newPainting, 500);
+  }
+  if (!document.body.classList.contains('loading')) start();
+  else if ('MutationObserver' in window) {
+    var mo = new MutationObserver(function () {
+      if (!document.body.classList.contains('loading')) { mo.disconnect(); start(); }
+    });
+    mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  } else setTimeout(start, 7000);
+})();
+
+</script>
+</body>
+</html>
