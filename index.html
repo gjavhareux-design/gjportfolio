@@ -300,6 +300,7 @@
     #work { position: sticky; top: 0; }
     #work::after { content: ""; position: absolute; inset: 0; background: #1d1e21; opacity: var(--cover, 0); pointer-events: none; z-index: 40; }
     #contact { border-radius: 2rem 2rem 0 0; box-shadow: 0 -24px 48px -12px rgba(20,18,16,0.35); margin-top: -2rem; }
+    [hidden] { display: none !important; }   /* the hidden attribute always wins over layout classes */
     body.loading { overflow: hidden !important; }
     body.loading #brand-icon { opacity: 0; }              /* header logo appears when the flying logo lands */
     #preloader {
