@@ -148,8 +148,9 @@
   function update() {
     ticking = false;
     var r = work.getBoundingClientRect(), vh = window.innerHeight;
-    // 0 as the section's top enters at the bottom of the screen, 1 when it is near the top
-    var p = Math.max(0, Math.min(1, (vh * 0.98 - r.top) / (vh * 0.88)));
+    // 0 while the section's top is in the lower third of the screen, 1 as it reaches the top,
+    // so the wash lifts while you are looking at it
+    var p = Math.max(0, Math.min(1, (vh * 0.72 - r.top) / (vh * 0.66)));
     p = p * p * (3 - 2 * p);
     veil.style.transform = 'translateY(' + Math.max(0, -r.top) + 'px)';
     veil.style.visibility = p >= 1 ? 'hidden' : 'visible';
