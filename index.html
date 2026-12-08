@@ -302,17 +302,15 @@
   
     /* ========== PRELOADER (from the CD_2 Preloader page) ========== */
     #work { position: relative; }
-    /* Contact reveal: when the Work section ends, a 7 x 5 grid of black tiles rises over the
-       whole screen in random order, then you land on Contact and its content fades up. */
-    .tile-veil { position: fixed; inset: 0; z-index: 70; display: grid; grid-template-columns: repeat(7, 1fr);
-      grid-template-rows: repeat(5, 1fr); pointer-events: none; }
-    .tile-veil span { background: #000; transform: scaleY(0); transform-origin: 50% 100%; margin: 0 -1px -1px 0;
-      transition: transform .42s cubic-bezier(0.65, 0, 0.35, 1); transition-delay: var(--d, 0s); }
-    .tile-veil.fill span { transform: scaleY(1); }
-    .tile-veil.fade { opacity: 0; transition: opacity .25s ease; }
-    #contact > .contact-inner { position: relative; z-index: 1; transition: opacity .6s ease, transform .7s cubic-bezier(0.22, 1, 0.36, 1); }
-    #contact.reveal-ready:not(.revealed) { background: #F5EFE6; }
-    #contact.reveal-ready:not(.revealed) > .contact-inner { opacity: 0; transform: translateY(28px); transition-duration: .01s; }
+    /* Contact reveal: black liquid rises up the screen as you scroll from the projects into
+       Contact, with a moving wavy surface, and drains back down when you scroll up. It sits
+       above the projects and below Contact's own content. */
+    .liquid-veil { position: fixed; inset: 0; z-index: 15; pointer-events: none; visibility: hidden; }
+    .liquid-veil svg { width: 100%; height: 100%; display: block; }
+    #contact { background: transparent !important; }
+    #contact::before { content: ""; position: absolute; inset: 0; background: #000; z-index: 0; }
+    #contact > .contact-inner { position: relative; z-index: 1; opacity: var(--reveal, 1);
+      transform: translateY(calc((1 - var(--reveal, 1)) * 32px)); }
     #contact .contact-card { background-color: #121214; }
     [hidden] { display: none !important; }   /* the hidden attribute always wins over layout classes */
     body.loading { overflow: hidden !important; }
@@ -774,7 +772,8 @@
   </section>
 
   <!-- Contact Section -->
-  <section id="contact" class="py-16 bg-black relative z-20 min-h-[100svh] flex items-center">
+  <div class="liquid-veil" aria-hidden="true"><svg preserveAspectRatio="none"><path fill="#000"/></svg></div>
+  <section id="contact" class="py-16 relative z-20 min-h-[100svh] flex items-center">
     <div class="contact-inner w-full max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
       
       <!-- Left Contact Info -->
@@ -1062,49 +1061,50 @@
   </script>
   <script src="assets/home/watercolor-hero.js" defer></script>
   <script>
-    // Contact reveal: scrolling down past the end of the Work section fills the screen with a
-    // 7 x 5 grid of black tiles in random order, then jumps to Contact and fades its content up.
-    // Scrolling back up until Contact is off screen resets it, so it plays again next time.
+    // Contact reveal: the black liquid level follows scroll position, rising from the bottom of
+    // the screen as Contact comes up and filling the screen by the time Contact's top is 40% of
+    // the way up (a quarter of the way up); scrolling back drains it. The surface keeps moving gently while it is partway.
     (function () {
-      var contact = document.getElementById('contact');
-      if (!contact) return;
-      contact.classList.add('reveal-ready');
-      var revealed = false, playing = false, lastY = window.scrollY, COLS = 7, ROWS = 5;
+      var contact = document.getElementById('contact'), veil = document.querySelector('.liquid-veil');
+      if (!contact || !veil) return;
+      var svg = veil.querySelector('svg'), path = veil.querySelector('path');
+      var p = 0, running = false, t0 = performance.now();
 
-      function play() {
-        playing = true;
-        var veil = document.createElement('div'); veil.className = 'tile-veil'; veil.setAttribute('aria-hidden', 'true');
-        var order = [], i, maxD = 0;
-        for (i = 0; i < COLS * ROWS; i++) order.push(i);
-        for (i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = order[i]; order[i] = order[j]; order[j] = t; }
-        for (i = 0; i < COLS * ROWS; i++) {
-          var sp = document.createElement('span'), d = order[i] / (COLS * ROWS) * 0.6 + Math.random() * 0.05;
-          sp.style.setProperty('--d', d.toFixed(3) + 's'); maxD = Math.max(maxD, d);
-          veil.appendChild(sp);
+      function progress() {
+        var vh = window.innerHeight, top = contact.getBoundingClientRect().top;
+        return Math.max(0, Math.min(1, (vh - top) / (vh * 0.75)));
+      }
+      function ease(x) { return 1 - Math.pow(1 - x, 2.4); }   // leads Contact's own top edge from the start
+
+      function render(now) {
+        var W = window.innerWidth, H = window.innerHeight, e = ease(p);
+        var level = H * (1 - e);                                  // liquid surface height
+        var amp = Math.min(46, H * 0.06) * Math.sin(Math.PI * Math.min(1, e * 1.05));   // calm at both ends
+        var t = (now - t0) / 1000, n = 48, d = 'M0 ' + (H + 2);
+        for (var i = 0; i <= n; i++) {
+          var x = i / n * W, u = i / n;
+          var y = level + amp * (Math.sin(u * 7.2 + t * 1.6) * 0.55 + Math.sin(u * 13.1 - t * 2.3 + 1.7) * 0.3 + Math.sin(u * 3.1 + t * 0.9 + 0.6) * 0.35);
+          d += ' L' + x.toFixed(1) + ' ' + y.toFixed(1);
         }
-        document.body.appendChild(veil);
-        veil.getBoundingClientRect();                   // start from empty tiles
-        veil.classList.add('fill');
-        setTimeout(function () {                        // screen is black: land on Contact underneath
-          window.scrollTo({ top: contact.getBoundingClientRect().top + window.scrollY, behavior: 'instant' });
-          contact.classList.add('revealed'); revealed = true; lastY = window.scrollY;
-          veil.classList.add('fade');
-          setTimeout(function () { veil.remove(); playing = false; }, 300);
-        }, (maxD + 0.45) * 1000);
+        d += ' L' + W + ' ' + (H + 2) + ' Z';
+        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+        path.setAttribute('d', d);
+        veil.style.visibility = p > 0 ? 'visible' : 'hidden';
+        contact.style.setProperty('--reveal', Math.max(0, Math.min(1, (p - 0.55) / 0.45)).toFixed(3));
       }
 
-      function check() {
-        pending = false;
-        var y = window.scrollY, top = contact.getBoundingClientRect().top, vh = window.innerHeight, down = y > lastY;
-        lastY = y;
-        if (playing) return;
-        if (!revealed && down && top < vh * 0.85) play();
-        else if (revealed && top > vh) { revealed = false; contact.classList.remove('revealed'); }
+      function loop(now) {
+        render(now);
+        if (p > 0 && p < 1) requestAnimationFrame(loop); else running = false;
       }
-      var pending = false;
-      window.addEventListener('scroll', function () { if (!pending) { pending = true; requestAnimationFrame(check); } }, { passive: true });
-      // Opened straight at Contact (a link or a reload): show it without the animation
-      if (contact.getBoundingClientRect().top < window.innerHeight * 0.85) { revealed = true; contact.classList.add('revealed'); }
+      function update() {
+        p = progress();
+        if (p > 0 && p < 1) { if (!running) { running = true; requestAnimationFrame(loop); } }
+        else render(performance.now());
+      }
+      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
     })();
   </script>
 </body>
