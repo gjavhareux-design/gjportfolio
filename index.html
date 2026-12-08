@@ -302,12 +302,22 @@
   
     /* ========== PRELOADER (from the CD_2 Preloader page) ========== */
     #work { position: relative; }
-    /* Contact is a plain, static section. As you scroll into it, it deepens to black. */
-    #contact, .site-footer { transition: background-color .9s ease; }
-    #contact .contact-card { transition: background-color .9s ease, border-color .2s, box-shadow .2s; }
-    #contact.is-black { background-color: #000; }
-    #contact.is-black .contact-card { background-color: #111113; }
-    .site-footer.is-black { background-color: #000; }
+    /* Contact reveal: three black columns rise from the bottom one after another, then the
+       content fades up. Plays as Contact comes into view; resets once it is fully out of view. */
+    #contact .contact-cols { position: absolute; inset: 0; display: flex; z-index: 0; pointer-events: none; }
+    #contact .contact-cols span { flex: 1; margin-right: -1px; background: #000; transform-origin: 50% 100%;
+      transition: transform .8s cubic-bezier(0.77, 0, 0.18, 1); }
+    #contact .contact-cols span:nth-child(2) { transition-delay: .14s; }
+    #contact .contact-cols span:nth-child(3) { transition-delay: .28s; }
+    #contact > .contact-inner { position: relative; z-index: 1; transition: opacity .6s ease .7s, transform .7s cubic-bezier(0.22, 1, 0.36, 1) .7s; }
+    #contact.reveal-ready { background: #F5EFE6; }
+    #contact.reveal-ready .contact-cols span { transform: scaleY(0); }
+    #contact.reveal-ready > .contact-inner { opacity: 0; transform: translateY(28px); }
+    #contact.reveal-ready.revealed .contact-cols span { transform: scaleY(1); }
+    #contact.reveal-ready.revealed > .contact-inner { opacity: 1; transform: none; }
+    #contact.reveal-ready:not(.revealed) .contact-cols span,
+    #contact.reveal-ready:not(.revealed) > .contact-inner { transition-delay: 0s; transition-duration: .01s; }   /* reset instantly */
+    #contact .contact-card { background-color: #121214; }
     [hidden] { display: none !important; }   /* the hidden attribute always wins over layout classes */
     body.loading { overflow: hidden !important; }
     body.loading #brand-icon { opacity: 0; }              /* header logo appears when the flying logo lands */
@@ -768,8 +778,9 @@
   </section>
 
   <!-- Contact Section -->
-  <section id="contact" class="py-16 bg-[#2B2C30] relative z-20 min-h-[100svh] flex items-center">
-    <div class="w-full max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
+  <section id="contact" class="py-16 bg-black relative z-20 min-h-[100svh] flex items-center">
+    <div class="contact-cols" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="contact-inner w-full max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
       
       <!-- Left Contact Info -->
       <div class="space-y-4">
@@ -839,7 +850,7 @@
   </section>
 
   <!-- Footer: one strip. The small links double as the HTML sitemap for search engines. -->
-  <footer class="site-footer relative z-20 bg-[#1d1e21] border-t border-white/5">
+  <footer class="site-footer relative z-20 bg-black border-t border-white/10">
     <div class="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-3 text-sm">
         <span class="font-bold text-[#F4F1EC]">Ganesh Javhare<span class="text-[#ff5f00]">.</span></span>
@@ -1056,20 +1067,18 @@
   </script>
   <script src="assets/home/watercolor-hero.js" defer></script>
   <script>
-    // Contact (and the footer) fade to black once you have scrolled well into it, and back on the way up
+    // Contact reveal: play when a third of the section is on screen; reset once it has left the
+    // screen entirely, so it plays again next time you scroll down to it
     (function () {
-      var contact = document.getElementById('contact'), foot = document.querySelector('.site-footer');
-      if (!contact) return;
-      var pending = false;
-      function check() {
-        pending = false;
-        var black = contact.getBoundingClientRect().top < window.innerHeight * 0.45;
-        contact.classList.toggle('is-black', black);
-        if (foot) foot.classList.toggle('is-black', black);
-      }
-      window.addEventListener('scroll', function () { if (!pending) { pending = true; requestAnimationFrame(check); } }, { passive: true });
-      window.addEventListener('resize', check);
-      check();
+      var contact = document.getElementById('contact');
+      if (!contact || !('IntersectionObserver' in window)) return;
+      contact.classList.add('reveal-ready');
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.intersectionRatio >= 0.3) contact.classList.add('revealed');
+          else if (!e.isIntersecting) contact.classList.remove('revealed');
+        });
+      }, { threshold: [0, 0.3] }).observe(contact);
     })();
   </script>
 </body>
