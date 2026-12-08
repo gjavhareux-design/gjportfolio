@@ -677,15 +677,15 @@
         </a>
       </div>
 
-      <!-- Academic Projects: hidden for now (only MahaRERA shows). Remove the `hidden` attribute
-           on this divider and on the grid below to bring them back. -->
-      <div hidden class="mt-20 mb-10 flex items-center gap-6">
+      <!-- Academic Projects (ZenSphere, in progress, and XP Sarthi, no case study yet, are hidden:
+           remove `hidden` on a card to show it) -->
+      <div class="mt-20 mb-10 flex items-center gap-6">
         <h3 class="text-2xl font-bold text-ink font-['Inter']">Academic Projects</h3>
         <div class="h-px bg-zinc-200 flex-1"></div>
       </div>
       
       <!-- Academic Projects Grid (2 Columns) -->
-      <div hidden class="grid md:grid-cols-2 gap-8">
+      <div class="grid md:grid-cols-2 gap-8">
         
         <!-- Project 2: IYR -->
         <a href="projects/imagine-as-you-read/imagine-as-you-read-case-study.html" aria-label="Read the Imagine As You Read case study" class="glow-card card-paper relative block bg-zinc-50 rounded-3xl overflow-hidden border border-zinc-100 hover:border-[#ff5f00]/30 hover:shadow-xl transition-all duration-300 group flex flex-col h-full">
@@ -704,7 +704,7 @@
         </a>
 
         <!-- Project 3: XP Sarthi -->
-        <a href="#" class="glow-card card-paper relative block bg-zinc-50 rounded-3xl overflow-hidden border border-zinc-100 hover:border-[#ff5f00]/30 hover:shadow-xl transition-all duration-300 group flex flex-col h-full">
+        <a hidden href="#" class="glow-card card-paper relative block bg-zinc-50 rounded-3xl overflow-hidden border border-zinc-100 hover:border-[#ff5f00]/30 hover:shadow-xl transition-all duration-300 group flex flex-col h-full">
           <div class="relative overflow-hidden aspect-video">
             <img src="assets/home/thumb-xp-sarthi.webp" alt="Traveller pointing a phone at an ancient temple while XP Sarthi overlays its history in AR" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
           </div>
@@ -720,7 +720,7 @@
         </a>
 
         <!-- Project 4: ZenSphere -->
-        <div class="glow-card card-paper relative bg-zinc-50 rounded-3xl overflow-hidden border border-zinc-100 hover:border-[#ff5f00]/30 hover:shadow-xl transition-all duration-300 group flex flex-col h-full cursor-not-allowed">
+        <div hidden class="glow-card card-paper relative bg-zinc-50 rounded-3xl overflow-hidden border border-zinc-100 hover:border-[#ff5f00]/30 hover:shadow-xl transition-all duration-300 group flex flex-col h-full cursor-not-allowed">
           <div class="relative overflow-hidden aspect-video grayscale group-hover:grayscale-0 transition duration-500">
             <img src="https://picsum.photos/id/401/600/400" alt="ZenSphere" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
             <div class="absolute inset-0 bg-zinc-900/40 flex items-center justify-center">
@@ -766,8 +766,8 @@
   </section>
 
   <!-- Contact Section -->
-  <section id="contact" class="py-16 bg-[#2B2C30] relative z-20">
-    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
+  <section id="contact" class="py-16 bg-[#2B2C30] relative z-20 min-h-[100svh] flex items-center">
+    <div class="w-full max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
       
       <!-- Left Contact Info -->
       <div class="space-y-4">
