@@ -302,12 +302,39 @@
   
     /* ========== PRELOADER (from the CD_2 Preloader page) ========== */
     #work { position: relative; }
-    /* Contact is a plain, static section. The moment its top edge reaches the top of the screen
-       it fades from charcoal to black (with the footer), and back when you scroll up. */
-    #contact, .site-footer { transition: background-color 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
-    #contact .contact-card { transition: background-color 1.2s cubic-bezier(0.22, 1, 0.36, 1), border-color .2s, box-shadow .2s; }
-    #contact.is-black, .site-footer.is-black { background-color: #000; }
-    #contact.is-black .contact-card { background-color: #121214; }
+    /* Contact is a plain, static section. It starts in the Work section's paper colour with dark
+       text; the moment its top edge reaches the top of the screen it fades to black with light
+       text (the footer follows), and back when you scroll up. */
+    #contact {
+      --c-bg: #F5EFE6; --c-title: #262422; --c-text: #484440; --c-muted: #7A746D;
+      --c-card: #FFFFFF; --c-card-border: rgba(38,36,34,0.10); --c-icon: rgba(38,36,34,0.06);
+      --c-input: #F9F7F5; --c-input-border: rgba(38,36,34,0.12); --c-input-text: #262422; --c-placeholder: #A39C94;
+      --c-shadow: 0 24px 48px -24px rgba(38,36,34,0.25);
+      background-color: var(--c-bg) !important;
+    }
+    #contact.is-black {
+      --c-bg: #000000; --c-title: #F4F1EC; --c-text: #C9C5BF; --c-muted: #7D7F86;
+      --c-card: #121214; --c-card-border: rgba(255,255,255,0.10); --c-icon: rgba(255,255,255,0.06);
+      --c-input: #0B0B0C; --c-input-border: rgba(255,255,255,0.10); --c-input-text: #F4F1EC; --c-placeholder: #6B6E76;
+      --c-shadow: 0 24px 48px -24px rgba(0,0,0,0.8);
+    }
+    #contact, #contact .c-title, #contact .c-text, #contact .c-muted, #contact .contact-card, #contact .c-icon,
+    #contact .contact-form input, #contact .contact-form textarea, .site-footer {
+      transition: background-color 1.2s cubic-bezier(0.22, 1, 0.36, 1), color 1.2s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 1.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #contact .c-title { color: var(--c-title); }
+    #contact .c-text { color: var(--c-text); }
+    #contact .c-muted { color: var(--c-muted); }
+    #contact .contact-card { background-color: var(--c-card); border-color: var(--c-card-border); box-shadow: var(--c-shadow); }
+    #contact a.contact-card:hover { border-color: rgba(255,95,0,0.6); }
+    #contact .c-icon { background-color: var(--c-icon); color: var(--c-muted); }
+    #contact a.contact-card:hover .c-icon { background-color: #ff5f00; color: #fff; }
+    #contact a.contact-card:hover .c-arrow { color: #ff5f00; }
+    #contact .contact-form input, #contact .contact-form textarea { background-color: var(--c-input); border-color: var(--c-input-border); color: var(--c-input-text); }
+    #contact .contact-form input::placeholder, #contact .contact-form textarea::placeholder { color: var(--c-placeholder); }
+    #contact .contact-form input:focus, #contact .contact-form textarea:focus { border-color: #ff5f00; }
+    .site-footer.is-black { background-color: #000; }
     /* Smooth scrolling (Lenis) */
     html.lenis, html.lenis body { height: auto; }
     .lenis.lenis-smooth { scroll-behavior: auto !important; }
@@ -772,66 +799,66 @@
   </section>
 
   <!-- Contact Section -->
-  <section id="contact" class="py-16 bg-[#2B2C30] relative z-20 min-h-[100svh] flex items-center">
-    <div class="contact-inner w-full max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
+  <section id="contact" class="pt-[6.875rem] pb-[4.25rem] relative z-20 min-h-[100svh] flex items-center">
+    <div class="contact-inner w-full max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-[2.625rem] lg:gap-[4.25rem] items-center">
       
       <!-- Left Contact Info -->
-      <div class="space-y-4">
+      <div>
         <div class="text-sm font-bold text-[#ff5f00] tracking-widest uppercase">Get In Touch</div>
-        <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-[#F4F1EC] font-['Inter']">Let's build something great together.</h2>
-        <p class="text-base text-zinc-300 font-medium">Open to freelance projects, full-time roles, and interesting collaborations.</p>
+        <h2 class="c-title mt-4 text-4xl md:text-5xl font-bold tracking-tight leading-[1.1] font-['Inter'] max-w-md">Let's build something great together.</h2>
+        <p class="c-text mt-4 text-base md:text-lg font-medium leading-relaxed max-w-md">Open to freelance projects, full-time roles, and interesting collaborations.</p>
         
-        <div class="pt-2 flex flex-col gap-3">
-          <a href="mailto:gjavhare.ux@gmail.com" class="glow-card contact-card relative flex items-center gap-4 px-4 py-3 bg-[#202125] border border-white/10 rounded-2xl hover:border-[#ff5f00]/60 hover:shadow-md hover:shadow-black/30 transition-all group">
-            <div class="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center text-lg font-bold text-zinc-400 group-hover:bg-[#ff5f00] group-hover:text-white transition-colors">@</div>
+        <div class="mt-[2.625rem] flex flex-col gap-4 max-w-md">
+          <a href="mailto:gjavhare.ux@gmail.com" class="glow-card contact-card relative flex items-center gap-4 px-4 py-3.5 border rounded-2xl group">
+            <div class="c-icon w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold">@</div>
             <div class="flex-1">
-              <div class="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-0.5">Email</div>
-              <div class="font-semibold text-[#F4F1EC]">gjavhare.ux@gmail.com</div>
+              <div class="c-muted text-xs font-bold uppercase tracking-wider mb-0.5">Email</div>
+              <div class="c-title font-semibold">gjavhare.ux@gmail.com</div>
             </div>
-            <i class="fa-solid fa-arrow-right text-zinc-500 group-hover:text-[#ff5f00] group-hover:-rotate-45 transition-all"></i>
+            <i class="c-muted c-arrow fa-solid fa-arrow-right group-hover:-rotate-45 transition-transform"></i>
           </a>
 
-          <a href="https://www.linkedin.com/in/gjuxdesigner" target="_blank" class="glow-card contact-card relative flex items-center gap-4 px-4 py-3 bg-[#202125] border border-white/10 rounded-2xl hover:border-[#ff5f00]/60 hover:shadow-md hover:shadow-black/30 transition-all group">
-            <div class="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center text-lg font-bold text-zinc-400 group-hover:bg-[#ff5f00] group-hover:text-white transition-colors">in</div>
+          <a href="https://www.linkedin.com/in/gjuxdesigner" target="_blank" class="glow-card contact-card relative flex items-center gap-4 px-4 py-3.5 border rounded-2xl group">
+            <div class="c-icon w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold">in</div>
             <div class="flex-1">
-              <div class="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-0.5">LinkedIn</div>
-              <div class="font-semibold text-[#F4F1EC]">/in/gjuxdesigner</div>
+              <div class="c-muted text-xs font-bold uppercase tracking-wider mb-0.5">LinkedIn</div>
+              <div class="c-title font-semibold">/in/gjuxdesigner</div>
             </div>
-            <i class="fa-solid fa-arrow-right text-zinc-500 group-hover:text-[#ff5f00] group-hover:-rotate-45 transition-all"></i>
+            <i class="c-muted c-arrow fa-solid fa-arrow-right group-hover:-rotate-45 transition-transform"></i>
           </a>
         </div>
       </div>
 
       <!-- Right Form -->
-      <form action="https://formspree.io/f/xojbgavr" method="POST" id="portfolio-form" class="contact-form contact-card relative bg-[#202125] p-6 md:p-7 rounded-[1.75rem] border border-white/10 shadow-2xl shadow-black/40">
+      <form action="https://formspree.io/f/xojbgavr" method="POST" id="portfolio-form" class="contact-form contact-card relative p-6 md:p-[2.625rem] rounded-[1.75rem] border">
         <p class="sr-only" id="required-note">Fields marked with an asterisk are required.</p>
         
         <div class="grid grid-cols-2 gap-3 mb-4">
           <div>
-            <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5" for="field-first-name">First Name <span class="text-[#ff5f00]">*</span></label>
-            <input type="text" id="field-first-name" name="firstName" required class="w-full px-4 py-2.5 rounded-xl border border-zinc-200 focus:border-[#ff5f00] outline-none transition font-medium text-ink" placeholder="John">
+            <label class="c-muted block text-xs font-bold uppercase tracking-wider mb-1.5" for="field-first-name">First Name <span class="text-[#ff5f00]">*</span></label>
+            <input type="text" id="field-first-name" name="firstName" required class="w-full px-4 py-2.5 rounded-xl border outline-none font-medium" placeholder="John">
           </div>
           <div>
-            <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5" for="field-last-name">Last Name <span class="text-[#ff5f00]">*</span></label>
-            <input type="text" id="field-last-name" name="lastName" required class="w-full px-4 py-2.5 rounded-xl border border-zinc-200 focus:border-[#ff5f00] outline-none transition font-medium text-ink" placeholder="Doe">
+            <label class="c-muted block text-xs font-bold uppercase tracking-wider mb-1.5" for="field-last-name">Last Name <span class="text-[#ff5f00]">*</span></label>
+            <input type="text" id="field-last-name" name="lastName" required class="w-full px-4 py-2.5 rounded-xl border outline-none font-medium" placeholder="Doe">
           </div>
         </div>
         
         <div class="grid sm:grid-cols-2 gap-3 mb-4">
           <div>
-            <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5" for="field-email">Email <span class="text-[#ff5f00]">*</span></label>
-            <input type="email" id="field-email" name="email" required class="w-full px-4 py-2.5 rounded-xl border border-zinc-200 focus:border-[#ff5f00] outline-none transition font-medium text-ink" placeholder="john@company.com">
+            <label class="c-muted block text-xs font-bold uppercase tracking-wider mb-1.5" for="field-email">Email <span class="text-[#ff5f00]">*</span></label>
+            <input type="email" id="field-email" name="email" required class="w-full px-4 py-2.5 rounded-xl border outline-none font-medium" placeholder="john@company.com">
           </div>
         
           <div>
-            <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5" for="field-project-type">Project Type</label>
-            <input type="text" id="field-project-type" name="projectType" class="w-full px-4 py-2.5 rounded-xl border border-zinc-200 focus:border-[#ff5f00] outline-none transition font-medium text-ink" placeholder="Product Design / UX Audit...">
+            <label class="c-muted block text-xs font-bold uppercase tracking-wider mb-1.5" for="field-project-type">Project Type</label>
+            <input type="text" id="field-project-type" name="projectType" class="w-full px-4 py-2.5 rounded-xl border outline-none font-medium" placeholder="Product Design / UX Audit...">
           </div>
         </div>
 
         <div class="mb-5">
-          <label class="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-1.5" for="field-message">Message <span class="text-[#ff5f00]">*</span></label>
-          <textarea id="field-message" name="message" required rows="3" class="w-full px-4 py-2.5 rounded-xl border border-zinc-200 focus:border-[#ff5f00] outline-none transition font-medium text-ink resize-none" placeholder="Tell me about your project..."></textarea>
+          <label class="c-muted block text-xs font-bold uppercase tracking-wider mb-1.5" for="field-message">Message <span class="text-[#ff5f00]">*</span></label>
+          <textarea id="field-message" name="message" required rows="3" class="w-full px-4 py-2.5 rounded-xl border outline-none font-medium resize-none" placeholder="Tell me about your project..."></textarea>
         </div>
         
         <button type="submit" id="form-submit-btn" class="w-full bg-[#ff5f00] text-white font-bold py-3 rounded-xl hover:bg-[#e65500] hover:-translate-y-1 transition-all duration-300 shadow-lg shadow-[#ff5f00]/20 flex items-center justify-center gap-2">
