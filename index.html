@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -302,16 +302,16 @@
   
     /* ========== PRELOADER (from the CD_2 Preloader page) ========== */
     #work { position: relative; }
-    /* Contact reveal: five black columns rise up the screen one after another as you scroll
-       from the projects into Contact, and sink back down when you scroll up. They sit above the
-       projects and below Contact's own content. */
-    .column-veil { position: fixed; inset: 0; z-index: 15; pointer-events: none; display: flex; visibility: hidden; }
-    .column-veil span { flex: 1; margin-right: -1px; background: #000; transform: scaleY(0); transform-origin: 50% 100%; will-change: transform; }
-    #contact { background: transparent !important; }
-    /* Contact has no background of its own: the columns are what turn the screen black */
-    #contact > .contact-inner { position: relative; z-index: 1; opacity: var(--reveal, 1);
-      transform: translateY(calc((1 - var(--reveal, 1)) * 32px)); }
-    #contact .contact-card { background-color: #121214; }
+    /* Contact is a plain, static section. The moment its top edge reaches the top of the screen
+       it fades from charcoal to black (with the footer), and back when you scroll up. */
+    #contact, .site-footer { transition: background-color 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+    #contact .contact-card { transition: background-color 1.2s cubic-bezier(0.22, 1, 0.36, 1), border-color .2s, box-shadow .2s; }
+    #contact.is-black, .site-footer.is-black { background-color: #000; }
+    #contact.is-black .contact-card { background-color: #121214; }
+    /* Smooth scrolling (Lenis) */
+    html.lenis, html.lenis body { height: auto; }
+    .lenis.lenis-smooth { scroll-behavior: auto !important; }
+    .lenis.lenis-stopped { overflow: hidden; }
     [hidden] { display: none !important; }   /* the hidden attribute always wins over layout classes */
     body.loading { overflow: hidden !important; }
     body.loading #brand-icon { opacity: 0; }              /* header logo appears when the flying logo lands */
@@ -772,8 +772,7 @@
   </section>
 
   <!-- Contact Section -->
-  <div class="column-veil" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
-  <section id="contact" class="py-16 relative z-20 min-h-[100svh] flex items-center">
+  <section id="contact" class="py-16 bg-[#2B2C30] relative z-20 min-h-[100svh] flex items-center">
     <div class="contact-inner w-full max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
       
       <!-- Left Contact Info -->
@@ -844,7 +843,7 @@
   </section>
 
   <!-- Footer: one strip. The small links double as the HTML sitemap for search engines. -->
-  <footer class="site-footer relative z-20 bg-black border-t border-white/10">
+  <footer class="site-footer relative z-20 bg-[#1d1e21] border-t border-white/5">
     <div class="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-3 text-sm">
         <span class="font-bold text-[#F4F1EC]">Ganesh Javhare<span class="text-[#ff5f00]">.</span></span>
@@ -1060,30 +1059,40 @@
   });
   </script>
   <script src="assets/home/watercolor-hero.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
   <script>
-    // Contact reveal: each column's height follows scroll position, with the columns staggered
-    // left to right, so they rise one after another as Contact comes up and the screen is black
-    // by the time Contact's top is a quarter of the way up. Scrolling back sinks them in reverse.
+    // Smooth, eased scrolling for wheel and trackpad (touch keeps the phone's own scrolling).
+    // In-page links (#work, #contact) glide to their section.
     (function () {
-      var contact = document.getElementById('contact'), veil = document.querySelector('.column-veil');
-      if (!contact || !veil) return;
-      var cols = veil.querySelectorAll('span'), N = cols.length, STAGGER = 0.5, pending = false;
-      function ease(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
-      function update() {
-        pending = false;
-        var vh = window.innerHeight, top = contact.getBoundingClientRect().top;
-        var p = Math.max(0, Math.min(1, (vh - top) / (vh * 0.75)));
-        for (var i = 0; i < N; i++) {
-          var start = i / (N - 1) * STAGGER;                    // column i starts later...
-          var local = Math.max(0, Math.min(1, (p - start) / (1 - STAGGER)));   // ...and fills in the same span
-          cols[i].style.transform = 'scaleY(' + ease(local).toFixed(4) + ')';
-        }
-        veil.style.visibility = p > 0 ? 'visible' : 'hidden';
-        contact.style.setProperty('--reveal', Math.max(0, Math.min(1, (p - 0.7) / 0.3)).toFixed(3));
+      if (typeof Lenis === 'undefined') { document.documentElement.style.scrollBehavior = 'smooth'; return; }
+      var lenis = new Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); },
+        smoothWheel: true, anchors: true });
+      window.lenis = lenis;
+      function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+      requestAnimationFrame(raf);
+      // keep the page still while the intro plays
+      if (document.body.classList.contains('loading')) {
+        lenis.stop();
+        new MutationObserver(function (m, mo) {
+          if (!document.body.classList.contains('loading')) { lenis.start(); mo.disconnect(); }
+        }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
       }
-      window.addEventListener('scroll', function () { if (!pending) { pending = true; requestAnimationFrame(update); } }, { passive: true });
-      window.addEventListener('resize', update);
-      update();
+    })();
+
+    // Contact turns black the moment its top edge reaches the top of the screen
+    (function () {
+      var contact = document.getElementById('contact'), foot = document.querySelector('.site-footer');
+      if (!contact) return;
+      var pending = false;
+      function check() {
+        pending = false;
+        var black = contact.getBoundingClientRect().top <= 1;
+        contact.classList.toggle('is-black', black);
+        if (foot) foot.classList.toggle('is-black', black);
+      }
+      window.addEventListener('scroll', function () { if (!pending) { pending = true; requestAnimationFrame(check); } }, { passive: true });
+      window.addEventListener('resize', check);
+      check();
     })();
   </script>
 </body>
