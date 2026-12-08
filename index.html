@@ -22,13 +22,14 @@
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = { theme: { extend: { colors: { ink: 'var(--ink)' } } } };
+    tailwind.config = { theme: { extend: { colors: { ink: 'var(--ink)' }, fontFamily: { sans: ['"Google Sans"', 'system-ui', 'sans-serif'] } } } };
   </script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+  <link rel="preload" href="assets/fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/google-sans.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
   
   <style>
-    body { font-family: 'Inter', system-ui, sans-serif; }
+    body { font-family: 'Google Sans', system-ui, sans-serif; }
     
     :root {
       --nav-height: 64px;
@@ -108,7 +109,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        font-family: 'Inter', system-ui, sans-serif; 
+        font-family: 'Google Sans', system-ui, sans-serif; 
         font-size: 1.1rem; 
         font-weight: 600;
         color: #ff5f00; /* Accent Color */
@@ -124,7 +125,7 @@
     }
 
     #section-title-display {
-        font-family: 'Inter', system-ui, sans-serif;
+        font-family: 'Google Sans', system-ui, sans-serif;
         font-size: 1.1rem;
         color: #71717a;
     }
@@ -379,8 +380,8 @@
     .preloader-name-wrap { margin-top: 28px; }
     .preloader-subtitle-wrap { margin-top: 8px; }
     .preloader-name, .preloader-subtitle { display: block; text-align: center; }
-    .preloader-name { font-family: 'Inter', system-ui, sans-serif; font-weight: 800; font-size: 2.4rem; letter-spacing: -0.01em; color: var(--pl-text); }
-    .preloader-subtitle { font-family: 'Inter', system-ui, sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--pl-muted); letter-spacing: 0.4em; text-transform: uppercase; }
+    .preloader-name { font-family: 'Google Sans', system-ui, sans-serif; font-weight: 800; font-size: 2.4rem; letter-spacing: -0.01em; color: var(--pl-text); }
+    .preloader-subtitle { font-family: 'Google Sans', system-ui, sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--pl-muted); letter-spacing: 0.4em; text-transform: uppercase; }
     @media (max-width: 600px) { .preloader-name { font-size: 1.9rem; } .preloader-subtitle { font-size: 1.1rem; } }
     .preloader-name .char, .preloader-subtitle .char { display: inline-block; opacity: 0; transform: translateY(0.5em); white-space: pre; }
     @keyframes charIn { to { opacity: 1; transform: translateY(0); } }
@@ -412,7 +413,7 @@
     .skip-btn {
       position: absolute; bottom: 40px; right: 40px; padding: 10px 20px; display: inline-flex; align-items: center; gap: 8px;
       background: rgba(255,255,255,0.6); color: var(--pl-text); border: 1px solid var(--pl-border); border-radius: 30px;
-      font-size: 0.9rem; font-family: 'Inter', system-ui, sans-serif; font-weight: 600; letter-spacing: 0.5px; cursor: pointer;
+      font-size: 0.9rem; font-family: 'Google Sans', system-ui, sans-serif; font-weight: 600; letter-spacing: 0.5px; cursor: pointer;
       backdrop-filter: blur(10px); transition: all 0.3s ease; z-index: 100;
     }
     .skip-btn:hover { background: #fff; transform: translateY(-2px); }
@@ -537,7 +538,7 @@
           </svg>
         </div>
         <div class="flex flex-col justify-center border-l-2 border-zinc-200 pl-3">
-          <span class="text-[16px] font-bold tracking-tight leading-none text-ink group-hover:text-[#ff5f00] transition-colors font-['Inter']">Ganesh Javhare</span>
+          <span class="text-[16px] font-bold tracking-tight leading-none text-ink group-hover:text-[#ff5f00] transition-colors font-['Google_Sans']">Ganesh Javhare</span>
           <span class="text-[10px] font-bold tracking-widest uppercase text-zinc-500 mt-1">UX Designer</span>
         </div>
       </a>
@@ -622,7 +623,7 @@
         </ul>
 
         <!-- Emphasized Name with 70% White Transparency -->
-        <h1 class="mt-[1.618rem] text-6xl lg:text-[clamp(3.5rem,8.2vh,4.5rem)] font-extrabold leading-[1.05] tracking-tight font-['Inter'] text-[#262422]">
+        <h1 class="mt-[1.618rem] text-6xl lg:text-[clamp(3.5rem,8.2vh,4.5rem)] font-extrabold leading-[1.05] tracking-tight font-['Google_Sans'] text-[#262422]">
           Hello,<br>I'm Ganesh<span class="text-[#ff5f00]">.</span>
         </h1>
         
@@ -692,7 +693,7 @@
       <!-- Section Header -->
       <div class="mb-16">
         <span class="text-sm font-bold text-[#ff5f00] tracking-widest uppercase">Selected Work</span>
-        <h2 class="text-4xl md:text-5xl font-bold tracking-tight mt-2 font-['Inter']">Case Studies</h2>
+        <h2 class="text-4xl md:text-5xl font-bold tracking-tight mt-2 font-['Google_Sans']">Case Studies</h2>
       </div>
 
       <!-- Launched Project Indicator & Full Width Card -->
@@ -703,7 +704,7 @@
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff5f00] opacity-75"></span>
             <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#ff5f00]"></span>
           </span>
-          <h3 class="text-xl font-bold text-ink font-['Inter'] tracking-wide uppercase">Launched Project</h3>
+          <h3 class="text-xl font-bold text-ink font-['Google_Sans'] tracking-wide uppercase">Launched Project</h3>
         </div>
 
         <!-- Project 1 (Full Width) -->
@@ -716,7 +717,7 @@
               <span class="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-xs font-bold rounded-full uppercase tracking-wide">Gov. Tech</span>
               <span class="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-xs font-bold rounded-full uppercase tracking-wide">Web Design</span>
             </div>
-            <h3 class="text-3xl md:text-4xl font-bold mb-4 font-['Inter'] text-ink group-hover:text-[#ff5f00] transition-colors">MahaRERA Portal</h3>
+            <h3 class="text-3xl md:text-4xl font-bold mb-4 font-['Google_Sans'] text-ink group-hover:text-[#ff5f00] transition-colors">MahaRERA Portal</h3>
             <p class="text-zinc-600 font-medium text-base leading-relaxed mb-8">Redesign of a complex, fragmented government template into a unified, accessible, and citizen-first transparency platform used by millions across the state.</p>
             <div class="inline-flex items-center gap-2 text-[#ff5f00] font-bold text-lg">
               Read Case Study <span class="group-hover:translate-x-1 transition-transform">→</span>
@@ -728,7 +729,7 @@
       <!-- Academic Projects (ZenSphere, in progress, and XP Sarthi, no case study yet, are hidden:
            remove `hidden` on a card to show it) -->
       <div class="mt-20 mb-10 flex items-center gap-6">
-        <h3 class="text-2xl font-bold text-ink font-['Inter']">Academic Projects</h3>
+        <h3 class="text-2xl font-bold text-ink font-['Google_Sans']">Academic Projects</h3>
         <div class="h-px bg-zinc-200 flex-1"></div>
       </div>
       
@@ -745,7 +746,7 @@
               <span class="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">UX Research</span>
               <span class="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">Mobile App</span>
             </div>
-            <h3 class="text-xl font-bold mb-3 font-['Inter'] group-hover:text-[#ff5f00] transition-colors">Imagine As You Read</h3>
+            <h3 class="text-xl font-bold mb-3 font-['Google_Sans'] group-hover:text-[#ff5f00] transition-colors">Imagine As You Read</h3>
             <p class="text-zinc-600 font-medium text-sm leading-relaxed mb-6 flex-1">A research-led exploration of reading habits and experiences in the modern era, integrating AI for immersive storytelling.</p>
             <div class="inline-flex items-center gap-2 text-[#ff5f00] font-bold text-sm">Read Case Study <span class="group-hover:translate-x-1 transition-transform">→</span></div>
           </div>
@@ -761,7 +762,7 @@
               <span class="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">AI</span>
               <span class="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">AR / Travel</span>
             </div>
-            <h3 class="text-xl font-bold mb-3 font-['Inter'] group-hover:text-[#ff5f00] transition-colors">XP Sarthi</h3>
+            <h3 class="text-xl font-bold mb-3 font-['Google_Sans'] group-hover:text-[#ff5f00] transition-colors">XP Sarthi</h3>
             <p class="text-zinc-600 font-medium text-sm leading-relaxed mb-6 flex-1">An AI-powered AR travel companion that brings destinations to life with personalised recommendations, real-time storytelling, and historical insights.</p>
             <div class="inline-flex items-center gap-2 text-[#ff5f00] font-bold text-sm">Read Case Study <span class="group-hover:translate-x-1 transition-transform">→</span></div>
           </div>
@@ -780,7 +781,7 @@
               <span class="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">Mobile App</span>
               <span class="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">Wellness</span>
             </div>
-            <h3 class="text-xl font-bold mb-3 font-['Inter']">ZenSphere</h3>
+            <h3 class="text-xl font-bold mb-3 font-['Google_Sans']">ZenSphere</h3>
             <p class="text-zinc-600 font-medium text-sm leading-relaxed mb-6 flex-1">A mindful wellbeing platform designed to create personalised meditation and focus experiences through distraction-free interactions.</p>
             <span class="inline-flex items-center gap-2 text-zinc-400 font-bold text-sm">Coming Soon</span>
           </div>
@@ -798,7 +799,7 @@
               <span class="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">AR/VR</span>
               <span class="px-3 py-1 bg-[#ff5f00]/10 border border-[#ff5f00]/30 text-[#ff5f00] text-[10px] font-bold rounded-full uppercase tracking-wide">Concept</span>
             </div>
-            <h3 class="text-xl font-bold mb-3 font-['Inter'] group-hover:text-[#ff5f00] transition-colors">FocusXR</h3>
+            <h3 class="text-xl font-bold mb-3 font-['Google_Sans'] group-hover:text-[#ff5f00] transition-colors">FocusXR</h3>
             <p class="text-zinc-600 font-medium text-sm leading-relaxed mb-6 flex-1">A conceptual XR classroom that gives remote students social superpowers, like rewinding a live lecture, and shows lecturers how the room is following.</p>
             <div class="inline-flex items-center gap-2 text-[#ff5f00] font-bold text-sm">Read Case Study <span class="group-hover:translate-x-1 transition-transform">→</span></div>
           </div>
@@ -820,7 +821,7 @@
       <!-- Left Contact Info -->
       <div>
         <div class="text-sm font-bold text-[#ff5f00] tracking-widest uppercase">Get In Touch</div>
-        <h2 class="c-title mt-4 text-4xl md:text-5xl font-bold tracking-tight leading-[1.1] font-['Inter'] max-w-md">Let's build something great together.</h2>
+        <h2 class="c-title mt-4 text-4xl md:text-5xl font-bold tracking-tight leading-[1.1] font-['Google_Sans'] max-w-md">Let's build something great together.</h2>
         <p class="c-text mt-4 text-base md:text-lg font-medium leading-relaxed max-w-md">Open to freelance projects, full-time roles, and interesting collaborations.</p>
         
         <div class="mt-[2.625rem] flex flex-col gap-4 max-w-md">

@@ -70,7 +70,7 @@ This repository is the source of my portfolio. I design and build it myself, and
 - Hand-written HTML, CSS and JavaScript
 - [Tailwind CSS](https://tailwindcss.com) (homepage)
 - [D3.js](https://d3js.org) and IntersectionObserver (case-study data visuals and section navigation)
-- Google Fonts: Inter (homepage); Syne, DM Sans, Inter (other pages)
+- Fonts: Google Sans, self-hosted in `assets/fonts/` (homepage; SIL OFL). Other pages still use Google Fonts: Syne, DM Sans, Inter
 - Hosted on GitHub Pages with a custom domain
 
 ---
