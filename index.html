@@ -893,22 +893,6 @@
       window.addEventListener('scroll', updateHeaderTitle);
       updateHeaderTitle(); // Call once on load
 
-      // Contact turns black once you have scrolled well into it (and back when you scroll up)
-      (function () {
-        const contact = document.getElementById('contact'), footer = document.querySelector('.site-footer');
-        if (!contact) return;
-        let ticking = false;
-        function check() {
-          ticking = false;
-          const black = contact.getBoundingClientRect().top < window.innerHeight * 0.45;
-          contact.classList.toggle('is-black', black);
-          if (footer) footer.classList.toggle('is-black', black);
-        }
-        window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(check); } }, { passive: true });
-        window.addEventListener('resize', check);
-        check();
-      })();
-
       // Header hides while scrolling down and comes back on any scroll up
       (function () {
         const nav = document.querySelector('nav.glass-nav');
@@ -1071,5 +1055,22 @@
   });
   </script>
   <script src="assets/home/watercolor-hero.js" defer></script>
+  <script>
+    // Contact (and the footer) fade to black once you have scrolled well into it, and back on the way up
+    (function () {
+      var contact = document.getElementById('contact'), foot = document.querySelector('.site-footer');
+      if (!contact) return;
+      var pending = false;
+      function check() {
+        pending = false;
+        var black = contact.getBoundingClientRect().top < window.innerHeight * 0.45;
+        contact.classList.toggle('is-black', black);
+        if (foot) foot.classList.toggle('is-black', black);
+      }
+      window.addEventListener('scroll', function () { if (!pending) { pending = true; requestAnimationFrame(check); } }, { passive: true });
+      window.addEventListener('resize', check);
+      check();
+    })();
+  </script>
 </body>
 </html>
