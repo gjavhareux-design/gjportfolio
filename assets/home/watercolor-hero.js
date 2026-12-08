@@ -26,7 +26,7 @@
  *
  * The loop only runs while something is wet, the hero is on screen and the tab is visible.
  * Opening: once the preloader has gone, a new random painting is made on every visit from
- * ordinary pigment drops (the same drops a click makes), landing one after another in the
+ * ordinary pigment drops (the same drops a click makes), landing all at once in the
  * top-left corner and down the top-right edge; they spread, blend while wet and dry.
  * Reset fades the paint away and drops a new painting.
  */
@@ -347,8 +347,7 @@
     while (left.length || right.length) {
       var from = !left.length ? right : !right.length ? left : (drops.length % 2 ? left : right);
       var d = from.shift();
-      d.t = t;
-      t += 0.16 + 0.22 * Math.random();
+      d.t = 0;                       // every drop lands at the same moment
       drops.push(d);
     }
     return drops;
