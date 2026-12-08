@@ -105,8 +105,15 @@
     ctx.restore();
   }
 
-  function draw(p) {
-    var total = stamps.length, n = p * total, full = Math.floor(n), part = n - full;
+  // p: overall progress; frontY: how far down the screen-sized veil the wet edge has run (px)
+  function draw(p, frontY) {
+    var total = stamps.length, n = 0;
+    while (n < total && stamps[n].key < frontY) n++;
+    if (n < total) {                                  // ease the next bloom in for a smooth edge
+      var prev = n ? stamps[n - 1].key : frontY - 1, next = stamps[n].key;
+      n += Math.max(0, Math.min(1, (frontY - prev) / Math.max(next - prev, 1)));
+    }
+    var full = Math.floor(n), part = n - full;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalCompositeOperation = 'source-over';
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -151,12 +158,14 @@
     // 0 while the section's top is in the lower third of the screen, 1 as it reaches the top,
     // so the wash lifts while you are looking at it
     var p = Math.max(0, Math.min(1, (vh * 0.72 - r.top) / (vh * 0.66)));
-    p = p * p * (3 - 2 * p);
+    // The wet edge runs down the part of the section that is on screen, then past its bottom
+    var visible = Math.min(H, vh - Math.max(r.top, 0));
+    var frontY = visible * (0.15 + 1.35 * p * p);
     veil.style.transform = 'translateY(' + Math.max(0, -r.top) + 'px)';
     veil.style.visibility = p >= 1 ? 'hidden' : 'visible';
-    if (Math.abs(p - lastP) < 0.001) return;
-    lastP = p;
-    draw(p);
+    if (Math.abs(frontY - lastP) < 0.5) return;
+    lastP = frontY;
+    draw(p, frontY);
   }
 
   var ticking = false;
