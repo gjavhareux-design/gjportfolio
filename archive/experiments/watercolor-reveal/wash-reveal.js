@@ -113,7 +113,7 @@
     if (p >= 1) return;
     ctx.drawImage(wash, 0, 0);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var i, band = Math.max(8, total * 0.12);
+    var i, band = Math.max(8, Math.round(total * 0.12));
     // Pigment pooling at the wet edge: the newest blooms leave a darker rim on the wash
     ctx.globalCompositeOperation = 'source-atop';
     for (i = Math.max(0, full - band); i <= Math.min(full, total - 1); i++) {
