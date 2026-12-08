@@ -334,6 +334,8 @@
     #contact .contact-form input, #contact .contact-form textarea { background-color: var(--c-input); border-color: var(--c-input-border); color: var(--c-input-text); }
     #contact .contact-form input::placeholder, #contact .contact-form textarea::placeholder { color: var(--c-placeholder); }
     #contact .contact-form input:focus, #contact .contact-form textarea:focus { border-color: #ff5f00; }
+    /* Contact and the footer together fill exactly one screen (footer height is measured in JS) */
+    #contact { min-height: calc(100svh - var(--footer-h, 0px)); }
     /* Footer: same paper colour as Contact, turning black with it */
     .site-footer { --f-bg: #F5EFE6; --f-title: #262422; --f-text: #6B655E; --f-muted: #8A847C; --f-rule: rgba(38,36,34,0.10); --f-icon: rgba(38,36,34,0.35);
       background-color: var(--f-bg); }
@@ -343,8 +345,8 @@
     .site-footer .f-muted { color: var(--f-muted); }
     .site-footer .f-rule { border-color: var(--f-rule); }
     .site-footer .f-link:hover { color: #ff5f00; }
-    .site-footer .f-icon { width: 2rem; height: 2rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 0.5rem;
-      border: 1.5px solid var(--f-icon); color: var(--f-text); font-size: 0.85rem; }
+    .site-footer .f-icon { width: 1.75rem; height: 1.75rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 0.5rem;
+      border: 1.5px solid var(--f-icon); color: var(--f-text); font-size: 0.75rem; }
     .site-footer .f-icon:hover { color: #ff5f00; border-color: #ff5f00; }
     .site-footer, .site-footer .f-title, .site-footer .f-text, .site-footer .f-link, .site-footer .f-muted, .site-footer .f-rule, .site-footer .f-icon {
       transition: background-color 1.2s cubic-bezier(0.22, 1, 0.36, 1), color 1.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -812,7 +814,7 @@
   </section>
 
   <!-- Contact Section -->
-  <section id="contact" class="pt-[6.875rem] pb-[4.25rem] relative z-20 min-h-[100svh] flex items-center">
+  <section id="contact" class="pt-[6.875rem] pb-[2.625rem] relative z-20 flex items-center">
     <div class="contact-inner w-full max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-[2.625rem] lg:gap-[4.25rem] items-center">
       
       <!-- Left Contact Info -->
@@ -886,34 +888,34 @@
   <footer class="site-footer relative z-20">
     <div class="max-w-6xl mx-auto px-6">
       <div class="f-rule border-t"></div>
-      <div class="grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-10 pt-[4.25rem] pb-[4.25rem]">
+      <div class="grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-6 pt-[1.625rem] pb-[1.625rem]">
         <!-- About -->
         <div class="col-span-2 md:col-span-6">
           <div class="flex items-center gap-3">
-            <img src="assets/home/avatar.webp" alt="" class="w-10 h-10 rounded-full object-cover" loading="lazy">
-            <span class="f-title text-2xl font-semibold tracking-tight">Ganesh Javhare</span>
+            <img src="assets/home/avatar.webp" alt="" class="w-8 h-8 rounded-full object-cover" loading="lazy">
+            <span class="f-title text-lg font-semibold tracking-tight">Ganesh Javhare</span>
           </div>
-          <p class="f-text mt-4 text-lg leading-relaxed max-w-md">UX and Service Designer with a background in urban planning, designing inclusive experiences for people, businesses and government.</p>
-          <p class="f-muted mt-3 text-sm font-medium">© 2026 Ganesh Javhare · London</p>
+          <p class="f-text mt-2.5 text-sm leading-relaxed max-w-sm">UX and Service Designer with a background in urban planning, designing inclusive experiences for people, businesses and government.</p>
+          <p class="f-muted mt-2 text-xs font-medium">© 2026 Ganesh Javhare · London</p>
         </div>
         <!-- Links -->
         <nav aria-label="Site pages" class="md:col-span-3">
-          <div class="f-title text-sm font-semibold">Links</div>
-          <ul class="mt-4 space-y-2.5">
-            <li><a href="#work" class="f-link text-base">Work</a></li>
-            <li><a href="about.html" class="f-link text-base">About</a></li>
-            <li><a href="projects/otherworks-gallery/" class="f-link text-base">Other Work</a></li>
-            <li><a href="articles/designing-for-a-regulator.html" class="f-link text-base">Writing</a></li>
+          <div class="f-title text-xs font-semibold uppercase tracking-wider">Links</div>
+          <ul class="mt-2.5 space-y-1.5">
+            <li><a href="#work" class="f-link text-sm">Work</a></li>
+            <li><a href="about.html" class="f-link text-sm">About</a></li>
+            <li><a href="projects/otherworks-gallery/" class="f-link text-sm">Other Work</a></li>
+            <li><a href="articles/designing-for-a-regulator.html" class="f-link text-sm">Writing</a></li>
           </ul>
         </nav>
         <!-- Contact -->
         <div class="md:col-span-3">
-          <div class="f-title text-sm font-semibold">Contact</div>
-          <ul class="mt-4 space-y-2.5">
-            <li><a href="mailto:gjavhare.ux@gmail.com" class="f-link text-base">gjavhare.ux@gmail.com</a></li>
-            <li><a href="#contact" class="f-link text-base">Send a message</a></li>
+          <div class="f-title text-xs font-semibold uppercase tracking-wider">Contact</div>
+          <ul class="mt-2.5 space-y-1.5">
+            <li><a href="mailto:gjavhare.ux@gmail.com" class="f-link text-sm">gjavhare.ux@gmail.com</a></li>
+            <li><a href="#contact" class="f-link text-sm">Send a message</a></li>
           </ul>
-          <div class="mt-4 flex items-center gap-3">
+          <div class="mt-2.5 flex items-center gap-2">
             <a href="https://www.linkedin.com/in/gjuxdesigner" target="_blank" rel="noopener" aria-label="LinkedIn" class="f-icon"><i class="fa-brands fa-linkedin-in"></i></a>
             <a href="https://github.com/gjavhareux-design" target="_blank" rel="noopener" aria-label="GitHub" class="f-icon"><i class="fa-brands fa-github"></i></a>
             <a href="https://www.behance.net/ganeshjavhare" target="_blank" rel="noopener" aria-label="Behance" class="f-icon"><i class="fa-brands fa-behance"></i></a>
@@ -1145,13 +1147,16 @@
       var pending = false;
       function check() {
         pending = false;
-        var black = contact.getBoundingClientRect().top <= 1;
+        var black = contact.getBoundingClientRect().top <= 2;
         contact.classList.toggle('is-black', black);
         if (foot) foot.classList.toggle('is-black', black);
       }
       window.addEventListener('scroll', function () { if (!pending) { pending = true; requestAnimationFrame(check); } }, { passive: true });
       window.addEventListener('resize', check);
       check();
+      // Contact + footer fit one screen: Contact's height is the screen minus the footer
+      function fit() { if (foot) document.documentElement.style.setProperty('--footer-h', foot.offsetHeight + 'px'); }
+      fit(); window.addEventListener('resize', fit); window.addEventListener('load', fit);
     })();
   </script>
 </body>
