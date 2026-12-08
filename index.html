@@ -302,13 +302,13 @@
   
     /* ========== PRELOADER (from the CD_2 Preloader page) ========== */
     #work { position: relative; }
-    /* Contact reveal: black liquid rises up the screen as you scroll from the projects into
-       Contact, with a moving wavy surface, and drains back down when you scroll up. It sits
-       above the projects and below Contact's own content. */
-    .liquid-veil { position: fixed; inset: 0; z-index: 15; pointer-events: none; visibility: hidden; }
-    .liquid-veil svg { width: 100%; height: 100%; display: block; }
+    /* Contact reveal: five black columns rise up the screen one after another as you scroll
+       from the projects into Contact, and sink back down when you scroll up. They sit above the
+       projects and below Contact's own content. */
+    .column-veil { position: fixed; inset: 0; z-index: 15; pointer-events: none; display: flex; visibility: hidden; }
+    .column-veil span { flex: 1; margin-right: -1px; background: #000; transform: scaleY(0); transform-origin: 50% 100%; will-change: transform; }
     #contact { background: transparent !important; }
-    #contact::before { content: ""; position: absolute; inset: 0; background: #000; z-index: 0; }
+    /* Contact has no background of its own: the columns are what turn the screen black */
     #contact > .contact-inner { position: relative; z-index: 1; opacity: var(--reveal, 1);
       transform: translateY(calc((1 - var(--reveal, 1)) * 32px)); }
     #contact .contact-card { background-color: #121214; }
@@ -772,7 +772,7 @@
   </section>
 
   <!-- Contact Section -->
-  <div class="liquid-veil" aria-hidden="true"><svg preserveAspectRatio="none"><path fill="#000"/></svg></div>
+  <div class="column-veil" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
   <section id="contact" class="py-16 relative z-20 min-h-[100svh] flex items-center">
     <div class="contact-inner w-full max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
       
@@ -1061,48 +1061,27 @@
   </script>
   <script src="assets/home/watercolor-hero.js" defer></script>
   <script>
-    // Contact reveal: the black liquid level follows scroll position, rising from the bottom of
-    // the screen as Contact comes up and filling the screen by the time Contact's top is 40% of
-    // the way up (a quarter of the way up); scrolling back drains it. The surface keeps moving gently while it is partway.
+    // Contact reveal: each column's height follows scroll position, with the columns staggered
+    // left to right, so they rise one after another as Contact comes up and the screen is black
+    // by the time Contact's top is a quarter of the way up. Scrolling back sinks them in reverse.
     (function () {
-      var contact = document.getElementById('contact'), veil = document.querySelector('.liquid-veil');
+      var contact = document.getElementById('contact'), veil = document.querySelector('.column-veil');
       if (!contact || !veil) return;
-      var svg = veil.querySelector('svg'), path = veil.querySelector('path');
-      var p = 0, running = false, t0 = performance.now();
-
-      function progress() {
-        var vh = window.innerHeight, top = contact.getBoundingClientRect().top;
-        return Math.max(0, Math.min(1, (vh - top) / (vh * 0.75)));
-      }
-      function ease(x) { return 1 - Math.pow(1 - x, 2.4); }   // leads Contact's own top edge from the start
-
-      function render(now) {
-        var W = window.innerWidth, H = window.innerHeight, e = ease(p);
-        var level = H * (1 - e);                                  // liquid surface height
-        var amp = Math.min(46, H * 0.06) * Math.sin(Math.PI * Math.min(1, e * 1.05));   // calm at both ends
-        var t = (now - t0) / 1000, n = 48, d = 'M0 ' + (H + 2);
-        for (var i = 0; i <= n; i++) {
-          var x = i / n * W, u = i / n;
-          var y = level + amp * (Math.sin(u * 7.2 + t * 1.6) * 0.55 + Math.sin(u * 13.1 - t * 2.3 + 1.7) * 0.3 + Math.sin(u * 3.1 + t * 0.9 + 0.6) * 0.35);
-          d += ' L' + x.toFixed(1) + ' ' + y.toFixed(1);
-        }
-        d += ' L' + W + ' ' + (H + 2) + ' Z';
-        svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-        path.setAttribute('d', d);
-        veil.style.visibility = p > 0 ? 'visible' : 'hidden';
-        contact.style.setProperty('--reveal', Math.max(0, Math.min(1, (p - 0.55) / 0.45)).toFixed(3));
-      }
-
-      function loop(now) {
-        render(now);
-        if (p > 0 && p < 1) requestAnimationFrame(loop); else running = false;
-      }
+      var cols = veil.querySelectorAll('span'), N = cols.length, STAGGER = 0.5, pending = false;
+      function ease(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
       function update() {
-        p = progress();
-        if (p > 0 && p < 1) { if (!running) { running = true; requestAnimationFrame(loop); } }
-        else render(performance.now());
+        pending = false;
+        var vh = window.innerHeight, top = contact.getBoundingClientRect().top;
+        var p = Math.max(0, Math.min(1, (vh - top) / (vh * 0.75)));
+        for (var i = 0; i < N; i++) {
+          var start = i / (N - 1) * STAGGER;                    // column i starts later...
+          var local = Math.max(0, Math.min(1, (p - start) / (1 - STAGGER)));   // ...and fills in the same span
+          cols[i].style.transform = 'scaleY(' + ease(local).toFixed(4) + ')';
+        }
+        veil.style.visibility = p > 0 ? 'visible' : 'hidden';
+        contact.style.setProperty('--reveal', Math.max(0, Math.min(1, (p - 0.7) / 0.3)).toFixed(3));
       }
-      window.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('scroll', function () { if (!pending) { pending = true; requestAnimationFrame(update); } }, { passive: true });
       window.addEventListener('resize', update);
       update();
     })();
