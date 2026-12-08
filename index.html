@@ -302,21 +302,17 @@
   
     /* ========== PRELOADER (from the CD_2 Preloader page) ========== */
     #work { position: relative; }
-    /* Contact reveal: three black columns rise from the bottom one after another, then the
-       content fades up. Plays as Contact comes into view; resets once it is fully out of view. */
-    #contact .contact-cols { position: absolute; inset: 0; display: flex; z-index: 0; pointer-events: none; }
-    #contact .contact-cols span { flex: 1; margin-right: -1px; background: #000; transform-origin: 50% 100%;
-      transition: transform .8s cubic-bezier(0.77, 0, 0.18, 1); }
-    #contact .contact-cols span:nth-child(2) { transition-delay: .14s; }
-    #contact .contact-cols span:nth-child(3) { transition-delay: .28s; }
-    #contact > .contact-inner { position: relative; z-index: 1; transition: opacity .6s ease .7s, transform .7s cubic-bezier(0.22, 1, 0.36, 1) .7s; }
-    #contact.reveal-ready { background: #F5EFE6; }
-    #contact.reveal-ready .contact-cols span { transform: scaleY(0); }
-    #contact.reveal-ready > .contact-inner { opacity: 0; transform: translateY(28px); }
-    #contact.reveal-ready.revealed .contact-cols span { transform: scaleY(1); }
-    #contact.reveal-ready.revealed > .contact-inner { opacity: 1; transform: none; }
-    #contact.reveal-ready:not(.revealed) .contact-cols span,
-    #contact.reveal-ready:not(.revealed) > .contact-inner { transition-delay: 0s; transition-duration: .01s; }   /* reset instantly */
+    /* Contact reveal: when the Work section ends, a 7 x 5 grid of black tiles rises over the
+       whole screen in random order, then you land on Contact and its content fades up. */
+    .tile-veil { position: fixed; inset: 0; z-index: 70; display: grid; grid-template-columns: repeat(7, 1fr);
+      grid-template-rows: repeat(5, 1fr); pointer-events: none; }
+    .tile-veil span { background: #000; transform: scaleY(0); transform-origin: 50% 100%; margin: 0 -1px -1px 0;
+      transition: transform .42s cubic-bezier(0.65, 0, 0.35, 1); transition-delay: var(--d, 0s); }
+    .tile-veil.fill span { transform: scaleY(1); }
+    .tile-veil.fade { opacity: 0; transition: opacity .25s ease; }
+    #contact > .contact-inner { position: relative; z-index: 1; transition: opacity .6s ease, transform .7s cubic-bezier(0.22, 1, 0.36, 1); }
+    #contact.reveal-ready:not(.revealed) { background: #F5EFE6; }
+    #contact.reveal-ready:not(.revealed) > .contact-inner { opacity: 0; transform: translateY(28px); transition-duration: .01s; }
     #contact .contact-card { background-color: #121214; }
     [hidden] { display: none !important; }   /* the hidden attribute always wins over layout classes */
     body.loading { overflow: hidden !important; }
@@ -779,7 +775,6 @@
 
   <!-- Contact Section -->
   <section id="contact" class="py-16 bg-black relative z-20 min-h-[100svh] flex items-center">
-    <div class="contact-cols" aria-hidden="true"><span></span><span></span><span></span></div>
     <div class="contact-inner w-full max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-10 lg:gap-14 items-center">
       
       <!-- Left Contact Info -->
@@ -1067,18 +1062,49 @@
   </script>
   <script src="assets/home/watercolor-hero.js" defer></script>
   <script>
-    // Contact reveal: play when a third of the section is on screen; reset once it has left the
-    // screen entirely, so it plays again next time you scroll down to it
+    // Contact reveal: scrolling down past the end of the Work section fills the screen with a
+    // 7 x 5 grid of black tiles in random order, then jumps to Contact and fades its content up.
+    // Scrolling back up until Contact is off screen resets it, so it plays again next time.
     (function () {
       var contact = document.getElementById('contact');
-      if (!contact || !('IntersectionObserver' in window)) return;
+      if (!contact) return;
       contact.classList.add('reveal-ready');
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.intersectionRatio >= 0.3) contact.classList.add('revealed');
-          else if (!e.isIntersecting) contact.classList.remove('revealed');
-        });
-      }, { threshold: [0, 0.3] }).observe(contact);
+      var revealed = false, playing = false, lastY = window.scrollY, COLS = 7, ROWS = 5;
+
+      function play() {
+        playing = true;
+        var veil = document.createElement('div'); veil.className = 'tile-veil'; veil.setAttribute('aria-hidden', 'true');
+        var order = [], i, maxD = 0;
+        for (i = 0; i < COLS * ROWS; i++) order.push(i);
+        for (i = order.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = order[i]; order[i] = order[j]; order[j] = t; }
+        for (i = 0; i < COLS * ROWS; i++) {
+          var sp = document.createElement('span'), d = order[i] / (COLS * ROWS) * 0.6 + Math.random() * 0.05;
+          sp.style.setProperty('--d', d.toFixed(3) + 's'); maxD = Math.max(maxD, d);
+          veil.appendChild(sp);
+        }
+        document.body.appendChild(veil);
+        veil.getBoundingClientRect();                   // start from empty tiles
+        veil.classList.add('fill');
+        setTimeout(function () {                        // screen is black: land on Contact underneath
+          window.scrollTo({ top: contact.getBoundingClientRect().top + window.scrollY, behavior: 'instant' });
+          contact.classList.add('revealed'); revealed = true; lastY = window.scrollY;
+          veil.classList.add('fade');
+          setTimeout(function () { veil.remove(); playing = false; }, 300);
+        }, (maxD + 0.45) * 1000);
+      }
+
+      function check() {
+        pending = false;
+        var y = window.scrollY, top = contact.getBoundingClientRect().top, vh = window.innerHeight, down = y > lastY;
+        lastY = y;
+        if (playing) return;
+        if (!revealed && down && top < vh * 0.85) play();
+        else if (revealed && top > vh) { revealed = false; contact.classList.remove('revealed'); }
+      }
+      var pending = false;
+      window.addEventListener('scroll', function () { if (!pending) { pending = true; requestAnimationFrame(check); } }, { passive: true });
+      // Opened straight at Contact (a link or a reload): show it without the animation
+      if (contact.getBoundingClientRect().top < window.innerHeight * 0.85) { revealed = true; contact.classList.add('revealed'); }
     })();
   </script>
 </body>
