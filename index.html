@@ -301,11 +301,13 @@
     /* Marquee Animations */
   
     /* ========== PRELOADER (from the CD_2 Preloader page) ========== */
-    /* Contact slides up over the Work section: Work holds still once its bottom reaches the
-       screen's bottom (its sticky top is set in JS), and Contact scrolls over it like a sheet. */
-    #work { position: sticky; top: 0; }
-    #work::after { content: ""; position: absolute; inset: 0; background: #1d1e21; opacity: var(--cover, 0); pointer-events: none; z-index: 40; }
-    #contact { border-radius: 2rem 2rem 0 0; box-shadow: 0 -24px 48px -12px rgba(20,18,16,0.35); margin-top: -2rem; }
+    #work { position: relative; }
+    /* Contact is a plain, static section. As you scroll into it, it deepens to black. */
+    #contact, .site-footer { transition: background-color .9s ease; }
+    #contact .contact-card { transition: background-color .9s ease, border-color .2s, box-shadow .2s; }
+    #contact.is-black { background-color: #000; }
+    #contact.is-black .contact-card { background-color: #111113; }
+    .site-footer.is-black { background-color: #000; }
     [hidden] { display: none !important; }   /* the hidden attribute always wins over layout classes */
     body.loading { overflow: hidden !important; }
     body.loading #brand-icon { opacity: 0; }              /* header logo appears when the flying logo lands */
@@ -776,7 +778,7 @@
         <p class="text-base text-zinc-300 font-medium">Open to freelance projects, full-time roles, and interesting collaborations.</p>
         
         <div class="pt-2 flex flex-col gap-3">
-          <a href="mailto:gjavhare.ux@gmail.com" class="glow-card relative flex items-center gap-4 px-4 py-3 bg-[#202125] border border-white/10 rounded-2xl hover:border-[#ff5f00]/60 hover:shadow-md hover:shadow-black/30 transition-all group">
+          <a href="mailto:gjavhare.ux@gmail.com" class="glow-card contact-card relative flex items-center gap-4 px-4 py-3 bg-[#202125] border border-white/10 rounded-2xl hover:border-[#ff5f00]/60 hover:shadow-md hover:shadow-black/30 transition-all group">
             <div class="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center text-lg font-bold text-zinc-400 group-hover:bg-[#ff5f00] group-hover:text-white transition-colors">@</div>
             <div class="flex-1">
               <div class="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-0.5">Email</div>
@@ -785,7 +787,7 @@
             <i class="fa-solid fa-arrow-right text-zinc-500 group-hover:text-[#ff5f00] group-hover:-rotate-45 transition-all"></i>
           </a>
 
-          <a href="https://www.linkedin.com/in/gjuxdesigner" target="_blank" class="glow-card relative flex items-center gap-4 px-4 py-3 bg-[#202125] border border-white/10 rounded-2xl hover:border-[#ff5f00]/60 hover:shadow-md hover:shadow-black/30 transition-all group">
+          <a href="https://www.linkedin.com/in/gjuxdesigner" target="_blank" class="glow-card contact-card relative flex items-center gap-4 px-4 py-3 bg-[#202125] border border-white/10 rounded-2xl hover:border-[#ff5f00]/60 hover:shadow-md hover:shadow-black/30 transition-all group">
             <div class="w-10 h-10 bg-white/5 rounded-xl flex items-center justify-center text-lg font-bold text-zinc-400 group-hover:bg-[#ff5f00] group-hover:text-white transition-colors">in</div>
             <div class="flex-1">
               <div class="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-0.5">LinkedIn</div>
@@ -797,7 +799,7 @@
       </div>
 
       <!-- Right Form -->
-      <form action="https://formspree.io/f/xojbgavr" method="POST" id="portfolio-form" class="glow-card contact-form relative bg-[#202125] p-6 md:p-7 rounded-[1.75rem] border border-white/10 shadow-2xl shadow-black/40">
+      <form action="https://formspree.io/f/xojbgavr" method="POST" id="portfolio-form" class="contact-form contact-card relative bg-[#202125] p-6 md:p-7 rounded-[1.75rem] border border-white/10 shadow-2xl shadow-black/40">
         <p class="sr-only" id="required-note">Fields marked with an asterisk are required.</p>
         
         <div class="grid grid-cols-2 gap-3 mb-4">
@@ -891,21 +893,20 @@
       window.addEventListener('scroll', updateHeaderTitle);
       updateHeaderTitle(); // Call once on load
 
-      // Work section stays put while Contact rises over it; Work dims a little as it is covered
+      // Contact turns black once you have scrolled well into it (and back when you scroll up)
       (function () {
-        const work = document.getElementById('work'), contact = document.getElementById('contact');
-        if (!work || !contact) return;
-        function place() { work.style.top = Math.min(0, window.innerHeight - work.offsetHeight) + 'px'; }
-        function shade() {
-          const vh = window.innerHeight, t = contact.getBoundingClientRect().top;
-          const p = Math.max(0, Math.min(1, (vh - t) / vh));
-          work.style.setProperty('--cover', (p * 0.45).toFixed(3));
+        const contact = document.getElementById('contact'), footer = document.querySelector('.site-footer');
+        if (!contact) return;
+        let ticking = false;
+        function check() {
+          ticking = false;
+          const black = contact.getBoundingClientRect().top < window.innerHeight * 0.45;
+          contact.classList.toggle('is-black', black);
+          if (footer) footer.classList.toggle('is-black', black);
         }
-        place(); shade();
-        window.addEventListener('resize', () => { place(); shade(); });
-        window.addEventListener('load', () => { place(); shade(); });
-        window.addEventListener('scroll', () => requestAnimationFrame(shade), { passive: true });
-        if (window.ResizeObserver) new ResizeObserver(place).observe(work);
+        window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(check); } }, { passive: true });
+        window.addEventListener('resize', check);
+        check();
       })();
 
       // Header hides while scrolling down and comes back on any scroll up
