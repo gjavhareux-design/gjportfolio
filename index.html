@@ -334,7 +334,20 @@
     #contact .contact-form input, #contact .contact-form textarea { background-color: var(--c-input); border-color: var(--c-input-border); color: var(--c-input-text); }
     #contact .contact-form input::placeholder, #contact .contact-form textarea::placeholder { color: var(--c-placeholder); }
     #contact .contact-form input:focus, #contact .contact-form textarea:focus { border-color: #ff5f00; }
-    .site-footer.is-black { background-color: #000; }
+    /* Footer: same paper colour as Contact, turning black with it */
+    .site-footer { --f-bg: #F5EFE6; --f-title: #262422; --f-text: #6B655E; --f-muted: #8A847C; --f-rule: rgba(38,36,34,0.10); --f-icon: rgba(38,36,34,0.35);
+      background-color: var(--f-bg); }
+    .site-footer.is-black { --f-bg: #000000; --f-title: #F4F1EC; --f-text: #A9A6A0; --f-muted: #77777C; --f-rule: rgba(255,255,255,0.12); --f-icon: rgba(255,255,255,0.35); }
+    .site-footer .f-title { color: var(--f-title); }
+    .site-footer .f-text, .site-footer .f-link { color: var(--f-text); }
+    .site-footer .f-muted { color: var(--f-muted); }
+    .site-footer .f-rule { border-color: var(--f-rule); }
+    .site-footer .f-link:hover { color: #ff5f00; }
+    .site-footer .f-icon { width: 2rem; height: 2rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 0.5rem;
+      border: 1.5px solid var(--f-icon); color: var(--f-text); font-size: 0.85rem; }
+    .site-footer .f-icon:hover { color: #ff5f00; border-color: #ff5f00; }
+    .site-footer, .site-footer .f-title, .site-footer .f-text, .site-footer .f-link, .site-footer .f-muted, .site-footer .f-rule, .site-footer .f-icon {
+      transition: background-color 1.2s cubic-bezier(0.22, 1, 0.36, 1), color 1.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
     /* Smooth scrolling (Lenis) */
     html.lenis, html.lenis body { height: auto; }
     .lenis.lenis-smooth { scroll-behavior: auto !important; }
@@ -870,23 +883,42 @@
   </section>
 
   <!-- Footer: one strip. The small links double as the HTML sitemap for search engines. -->
-  <footer class="site-footer relative z-20 bg-[#1d1e21] border-t border-white/5">
-    <div class="max-w-7xl mx-auto px-6 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-3 text-sm">
-        <span class="font-bold text-[#F4F1EC]">Ganesh Javhare<span class="text-[#ff5f00]">.</span></span>
-        <span class="text-zinc-500">© 2026 · London</span>
-      </div>
-      <nav aria-label="Site pages" class="flex flex-wrap justify-center gap-x-5 gap-y-1 text-xs text-zinc-500">
-        <a href="https://www.gjuxdesign.in/" class="hover:text-[#F4F1EC] transition">Home</a>
-        <a href="#work" class="hover:text-[#F4F1EC] transition">Case studies</a>
-        <a href="about.html" class="hover:text-[#F4F1EC] transition">About</a>
-        <a href="projects/otherworks-gallery/" class="hover:text-[#F4F1EC] transition">Gallery</a>
-        <a href="articles/designing-for-a-regulator.html" class="hover:text-[#F4F1EC] transition">Writing</a>
-      </nav>
-      <div class="flex items-center gap-2">
-        <a href="https://www.linkedin.com/in/gjuxdesigner" target="_blank" rel="noopener" aria-label="LinkedIn" class="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-500 hover:text-[#ff5f00] hover:bg-white/5 transition"><i class="fa-brands fa-linkedin-in"></i></a>
-        <a href="https://github.com/gjavhareux-design" target="_blank" rel="noopener" aria-label="GitHub" class="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-500 hover:text-[#ff5f00] hover:bg-white/5 transition"><i class="fa-brands fa-github"></i></a>
-        <a href="https://www.behance.net/ganeshjavhare" target="_blank" rel="noopener" aria-label="Behance" class="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-500 hover:text-[#ff5f00] hover:bg-white/5 transition"><i class="fa-brands fa-behance"></i></a>
+  <footer class="site-footer relative z-20">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="f-rule border-t"></div>
+      <div class="grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-10 pt-[4.25rem] pb-[4.25rem]">
+        <!-- About -->
+        <div class="col-span-2 md:col-span-6">
+          <div class="flex items-center gap-3">
+            <img src="assets/home/avatar.webp" alt="" class="w-10 h-10 rounded-full object-cover" loading="lazy">
+            <span class="f-title text-2xl font-semibold tracking-tight">Ganesh Javhare</span>
+          </div>
+          <p class="f-text mt-4 text-lg leading-relaxed max-w-md">UX and Service Designer with a background in urban planning, designing inclusive experiences for people, businesses and government.</p>
+          <p class="f-muted mt-3 text-sm font-medium">© 2026 Ganesh Javhare · London</p>
+        </div>
+        <!-- Links -->
+        <nav aria-label="Site pages" class="md:col-span-3">
+          <div class="f-title text-sm font-semibold">Links</div>
+          <ul class="mt-4 space-y-2.5">
+            <li><a href="#work" class="f-link text-base">Work</a></li>
+            <li><a href="about.html" class="f-link text-base">About</a></li>
+            <li><a href="projects/otherworks-gallery/" class="f-link text-base">Other Work</a></li>
+            <li><a href="articles/designing-for-a-regulator.html" class="f-link text-base">Writing</a></li>
+          </ul>
+        </nav>
+        <!-- Contact -->
+        <div class="md:col-span-3">
+          <div class="f-title text-sm font-semibold">Contact</div>
+          <ul class="mt-4 space-y-2.5">
+            <li><a href="mailto:gjavhare.ux@gmail.com" class="f-link text-base">gjavhare.ux@gmail.com</a></li>
+            <li><a href="#contact" class="f-link text-base">Send a message</a></li>
+          </ul>
+          <div class="mt-4 flex items-center gap-3">
+            <a href="https://www.linkedin.com/in/gjuxdesigner" target="_blank" rel="noopener" aria-label="LinkedIn" class="f-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://github.com/gjavhareux-design" target="_blank" rel="noopener" aria-label="GitHub" class="f-icon"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.behance.net/ganeshjavhare" target="_blank" rel="noopener" aria-label="Behance" class="f-icon"><i class="fa-brands fa-behance"></i></a>
+          </div>
+        </div>
       </div>
     </div>
   </footer>
