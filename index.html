@@ -469,12 +469,22 @@
     /* City-to-user-journeys line drawing on the right of the hero. It sits over the watercolour
        canvas with multiply blending, so the paper colour is unchanged and paint shows through it;
        it fades out towards the intro text and the top. Hidden on small screens. */
-    #hero .wc-city { position: absolute; right: 0; bottom: 0; width: min(66%, 1180px); height: auto; pointer-events: none;
+    #hero .wc-city { position: absolute; right: -7%; bottom: 0; width: min(62%, 1120px); aspect-ratio: 2576 / 1449; pointer-events: none;
       mix-blend-mode: multiply; opacity: 0.62; user-select: none;
       -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 34%), linear-gradient(to bottom, transparent 0%, #000 22%);
               mask-image: linear-gradient(to right, transparent 0%, #000 34%), linear-gradient(to bottom, transparent 0%, #000 22%);
       -webkit-mask-composite: source-in; mask-composite: intersect; }
     @media (max-width: 767px) { #hero .wc-city { display: none; } }
+    #hero .wc-city svg { width: 100%; height: 100%; display: block; }
+    /* Draw-in: each line's outline is traced with a pen stroke, then it fills in; the shading and
+       ground shadows fade in last. Timings are set per path in JS. */
+    #hero .wc-city.drawing #lines path { fill-opacity: 0; stroke: #6E6862; stroke-width: 2.4; stroke-linejoin: round;
+      transition: stroke-dashoffset var(--dur, 1.2s) cubic-bezier(0.45, 0, 0.25, 1) var(--delay, 0s),
+                  fill-opacity .6s ease calc(var(--delay, 0s) + var(--dur, 1.2s) * 0.7),
+                  stroke-opacity .6s ease calc(var(--delay, 0s) + var(--dur, 1.2s)); }
+    #hero .wc-city.drawn #lines path { stroke-dashoffset: 0 !important; fill-opacity: 1; stroke-opacity: 0; }
+    #hero .wc-city.drawing #shade, #hero .wc-city.drawing #ground-shadow { opacity: 0; transition: opacity 1.4s ease var(--fill-at, 3s); }
+    #hero .wc-city.drawn #shade, #hero .wc-city.drawn #ground-shadow { opacity: 1; }
     .wc-chip {
       border-radius: 9999px; padding: 0.375rem 0.875rem; font-size: 0.75rem; font-weight: 500;
       color: rgba(38,36,34,0.85); background: rgba(245,239,230,0.7); border: 1px solid rgba(38,36,34,0.15);
@@ -648,7 +658,7 @@
     <!-- Watercolor background (assets/home/watercolor-hero.js): live wash, static splatters, paper grain -->
     <div class="wc-layer" aria-hidden="true">
       <canvas id="wc-canvas"></canvas>
-      <img class="wc-city" src="assets/home/city-journeys.svg" alt="" decoding="async" fetchpriority="low">
+      <div class="wc-city" data-src="assets/home/city-journeys.svg"></div>
       <canvas id="wc-splatter"></canvas>
       <svg class="wc-grain" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
         <filter id="wc-cold-press" x="0" y="0" width="100%" height="100%">
@@ -1164,6 +1174,43 @@
   });
   </script>
   <script src="assets/home/watercolor-hero.js" defer></script>
+  <script>
+    // Hero city drawing: load the SVG inline, then draw it in from the ground up once the intro
+    // has finished. Plays once per visit.
+    (function () {
+      var box = document.querySelector('#hero .wc-city');
+      if (!box || !window.fetch || window.matchMedia('(max-width: 767px)').matches) return;
+      fetch(box.getAttribute('data-src')).then(function (r) { return r.text(); }).then(function (txt) {
+        box.innerHTML = txt;
+        var svg = box.querySelector('svg'); if (!svg) return;
+        svg.setAttribute('preserveAspectRatio', 'xMaxYMax meet'); svg.setAttribute('aria-hidden', 'true');
+        var paths = Array.prototype.slice.call(svg.querySelectorAll('#lines path'));
+        // order: ground first (lowest on the page), rising up into the wireframes
+        var info = paths.map(function (p) { var b = p.getBBox(); return { p: p, y: b.y + b.height, len: p.getTotalLength() }; });
+        info.sort(function (a, b) { return b.y - a.y; });
+        var SPAN = 2.6, last = 0;
+        info.forEach(function (o, i) {
+          var delay = 0.15 + (i / info.length) * SPAN;
+          var dur = Math.min(1.6, 0.7 + o.len / 9000);
+          o.p.style.strokeDasharray = o.len + ' ' + o.len;
+          o.p.style.strokeDashoffset = o.len;
+          o.p.style.setProperty('--delay', delay.toFixed(2) + 's');
+          o.p.style.setProperty('--dur', dur.toFixed(2) + 's');
+          last = Math.max(last, delay + dur);
+        });
+        box.style.setProperty('--fill-at', (last * 0.75).toFixed(2) + 's');
+        box.classList.add('drawing');
+        function play() { box.getBoundingClientRect(); requestAnimationFrame(function () { box.classList.add('drawn'); }); }
+        if (document.body.classList.contains('loading')) {
+          new MutationObserver(function (m, mo) {
+            if (!document.body.classList.contains('loading')) { mo.disconnect(); setTimeout(play, 250); }
+          }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+        } else setTimeout(play, 250);
+      }).catch(function () {
+        box.innerHTML = '<img src="' + box.getAttribute('data-src') + '" alt="" style="width:100%;height:100%">';
+      });
+    })();
+  </script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
   <script>
     // Smooth, eased scrolling for wheel and trackpad (touch keeps the phone's own scrolling).
