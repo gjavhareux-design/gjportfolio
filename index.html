@@ -166,9 +166,8 @@
        glass), light along the top inside edge and a little depth at the bottom. A very fine grain keeps the matte surface from looking like plastic.
        (The earlier clear fluted-glass style is saved in archive/styles/.) */
     .glass-nav {
-      background:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-        rgba(12,12,14,0.84);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-color: rgba(12,12,14,0.84);
       -webkit-backdrop-filter: blur(22px) saturate(120%);
       backdrop-filter: blur(22px) saturate(120%);
       border: 1px solid rgba(255,255,255,0.12);
@@ -185,9 +184,9 @@
     }
     /* Hide on scroll down: the header slides up past the top edge and is gone.
        Scroll up: it slides back down from the top into place. Transform only, no fade. */
-    .glass-nav { transition: transform .6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s, width .3s, background-color .3s; will-change: transform; }
+    .glass-nav { transition: transform .6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s, width .3s, background-color .8s ease, border-color .8s ease, box-shadow .8s ease; will-change: transform; }
     .glass-nav.nav-hidden { transform: translateY(calc(-100% - 3rem)); visibility: hidden; pointer-events: none;
-      transition: transform .5s cubic-bezier(0.55, 0, 0.45, 1), visibility 0s linear .5s, width .3s, background-color .3s; }
+      transition: transform .5s cubic-bezier(0.55, 0, 0.45, 1), visibility 0s linear .5s, width .3s, background-color .8s ease, border-color .8s ease, box-shadow .8s ease; }
     .glass-nav .text-ink { color: #F4F1EC; }
     .glass-nav .text-zinc-500 { color: rgba(244,241,236,0.6); }
     .glass-nav .border-zinc-200 { border-color: rgba(255,255,255,0.16); }
@@ -202,9 +201,8 @@
 
     /* Avatar dropdown: the same matte black glass as the header */
     .glass-nav .nav-menu {
-      background:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
-        rgba(12,12,14,0.88);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-color: rgba(12,12,14,0.88);
       -webkit-backdrop-filter: blur(22px) saturate(120%);
       backdrop-filter: blur(22px) saturate(120%);
       border: 1px solid rgba(255,255,255,0.12);
@@ -219,6 +217,36 @@
     .glass-nav .nav-menu a:hover { color: #ff7a2e; background: rgba(255,255,255,0.06); }
     .glass-nav #section-title-display { color: rgba(244,241,236,0.72); }
     .glass-nav .greeting-item { color: #F4F1EC; }
+
+    /* Light version: white see-through glass with dark text, used everywhere except over the
+       black Contact screen, where the header switches to the matte black glass above. */
+    .glass-nav .text-ink, .glass-nav .text-zinc-500, .glass-nav .fluid-nav-btn, .glass-nav #section-title-display,
+    .glass-nav .greeting-item, .glass-nav .border-zinc-200, .glass-nav .bg-zinc-200.w-px {
+      transition: color .8s ease, background-color .8s ease, border-color .8s ease, transform .4s ease, width .4s ease; }
+    .glass-nav.nav-light {
+      background-color: rgba(255,255,255,0.55);
+      border-color: rgba(255,255,255,0.75);
+      box-shadow:
+        inset 0 0 0 2px rgba(255,255,255,0.25),
+        inset 0 1px 0 rgba(255,255,255,0.95),
+        inset 0 -4px 6px -4px rgba(38,36,34,0.08),
+        0 14px 34px -14px rgba(38,36,34,0.28),
+        0 2px 6px rgba(38,36,34,0.06);
+    }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .glass-nav.nav-light { background-color: rgba(250,248,245,0.96); }
+    }
+    .glass-nav.nav-light .text-ink, .glass-nav.nav-light .greeting-item { color: #262422; }
+    .glass-nav.nav-light .text-zinc-500 { color: #7A746D; }
+    .glass-nav.nav-light .border-zinc-200 { border-color: rgba(38,36,34,0.12); }
+    .glass-nav.nav-light .bg-zinc-200.w-px { background-color: rgba(38,36,34,0.12); }
+    .glass-nav.nav-light .fluid-nav-btn { color: #262422; background: rgba(255,255,255,0.7); border-color: rgba(38,36,34,0.10); }
+    .glass-nav.nav-light .fluid-nav-btn:hover { color: #fff; background: #ff5f00; border-color: #ff5f00; }
+    .glass-nav.nav-light #section-title-display { color: rgba(38,36,34,0.7); }
+    .glass-nav.nav-light .nav-menu { background-color: rgba(255,255,255,0.82); border-color: rgba(255,255,255,0.8);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 18px 36px -12px rgba(38,36,34,0.28), 0 2px 6px rgba(38,36,34,0.06); }
+    .glass-nav.nav-light .nav-menu a { color: #262422; }
+    .glass-nav.nav-light .nav-menu a:hover { color: #ff5f00; background: rgba(38,36,34,0.05); }
 
     /* --- Watercolor paper for the Work section ---
        The hero's cold-press paper (same colour, same grain recipe at the same strength), as a
@@ -522,7 +550,7 @@
 
 
   <!-- Centered, Pill-shaped Glass Header -->
-  <nav class="glow-card glow-nav glass-nav fixed top-8 left-0 right-0 mx-auto w-[calc(100%-2rem)] lg:w-[61.8vw] max-w-5xl h-16 rounded-full z-50">
+  <nav class="glow-card glow-nav glass-nav nav-light fixed top-8 left-0 right-0 mx-auto w-[calc(100%-2rem)] lg:w-[61.8vw] max-w-5xl h-16 rounded-full z-50">
     <div class="px-4 h-full flex justify-between items-center relative">
       
       <!-- Left: Logo & Branding -->
@@ -1149,7 +1177,7 @@
     // Contact turns black the moment its top edge reaches the top of the screen
     (function () {
       var contact = document.getElementById('contact'), foot = document.querySelector('.site-footer'), work = document.getElementById('work');
-      var wasBlack = false, lastY = window.scrollY;
+      var wasBlack = false, lastY = window.scrollY, nav = document.querySelector('nav.glass-nav');
       if (!contact) return;
       var pending = false;
       function check() {
@@ -1171,6 +1199,7 @@
         contact.classList.toggle('is-black', black);
         if (work) work.classList.toggle('is-black', black);
         if (foot) foot.classList.toggle('is-black', black);
+        if (nav) nav.classList.toggle('nav-light', !black);   // header: white glass, dark glass over Contact
       }
       window.addEventListener('scroll', function () { if (!pending) { pending = true; requestAnimationFrame(check); } }, { passive: true });
       window.addEventListener('resize', check);
