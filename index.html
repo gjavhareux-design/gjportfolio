@@ -476,15 +476,16 @@
       -webkit-mask-composite: source-in; mask-composite: intersect; }
     @media (max-width: 767px) { #hero .wc-city { display: none; } }
     #hero .wc-city svg { width: 100%; height: 100%; display: block; }
-    /* Draw-in: each line's outline is traced with a pen stroke, then it fills in; the shading and
-       ground shadows fade in last. Timings are set per path in JS. */
-    #hero .wc-city.drawing #lines path { fill-opacity: 0; stroke: #6E6862; stroke-width: 2.4; stroke-linejoin: round;
-      transition: stroke-dashoffset var(--dur, 1.2s) cubic-bezier(0.45, 0, 0.25, 1) var(--delay, 0s),
-                  fill-opacity .6s ease calc(var(--delay, 0s) + var(--dur, 1.2s) * 0.7),
-                  stroke-opacity .6s ease calc(var(--delay, 0s) + var(--dur, 1.2s)); }
-    #hero .wc-city.drawn #lines path { stroke-dashoffset: 0 !important; fill-opacity: 1; stroke-opacity: 0; }
-    #hero .wc-city.drawing #shade, #hero .wc-city.drawing #ground-shadow { opacity: 0; transition: opacity 1.4s ease var(--fill-at, 3s); }
-    #hero .wc-city.drawn #shade, #hero .wc-city.drawn #ground-shadow { opacity: 1; }
+    /* Draw-in: a pen traces every piece of line work from the bottom of the drawing up to the
+       wireframes; then the solid lines, building shading and ground shadows fade in. */
+    #hero .wc-city #lines-draw path { fill: none; stroke: #6E6862; stroke-width: 2.6; stroke-linejoin: round; stroke-linecap: round;
+      transition: stroke-dashoffset var(--dur, 0.9s) cubic-bezier(0.45, 0, 0.25, 1) var(--delay, 0s); }
+    #hero .wc-city.drawn #lines-draw path { stroke-dashoffset: 0 !important; }
+    #hero .wc-city #lines-draw { transition: opacity 1s ease var(--fill-at, 3.5s); }
+    #hero .wc-city.drawn #lines-draw { opacity: 0; }
+    #hero .wc-city #lines, #hero .wc-city #shade, #hero .wc-city #ground-shadow { opacity: 0; transition: opacity 1.2s ease var(--fill-at, 3.5s); }
+    #hero .wc-city.drawn #lines, #hero .wc-city.drawn #shade, #hero .wc-city.drawn #ground-shadow { opacity: 1; }
+    #hero .wc-city.rewind *, #hero .wc-city.rewind #lines-draw path { transition: none !important; }
     .wc-chip {
       border-radius: 9999px; padding: 0.375rem 0.875rem; font-size: 0.75rem; font-weight: 500;
       color: rgba(38,36,34,0.85); background: rgba(245,239,230,0.7); border: 1px solid rgba(38,36,34,0.15);
@@ -1175,40 +1176,88 @@
   </script>
   <script src="assets/home/watercolor-hero.js" defer></script>
   <script>
-    // Hero city drawing: load the SVG inline, then draw it in from the ground up once the intro
-    // has finished. Plays once per visit.
+    // Hero city drawing: load the SVG inline, split its line work into separate pieces and have a
+    // pen trace them from the bottom of the drawing up to the wireframes. Starts once the
+    // preloader has gone (with the watercolour drops) and replays with the Reset button.
     (function () {
       var box = document.querySelector('#hero .wc-city');
       if (!box || !window.fetch || window.matchMedia('(max-width: 767px)').matches) return;
+      var NS = 'http://www.w3.org/2000/svg', ready = false, wantPlay = false;
+
+      // Split a path's d into its subpaths, each starting with an absolute M
+      function splitD(d) {
+        var toks = d.match(/[a-zA-Z][^a-zA-Z]*/g) || [], out = [], cur = '', start = [0, 0], pen = [0, 0];
+        toks.forEach(function (t) {
+          var c = t[0];
+          if (c === 'M' || c === 'm') {
+            var n = (t.slice(1).match(/-?\d*\.?\d+(?:e-?\d+)?/gi) || []).map(Number);
+            var x = n[0], y = n[1];
+            if (c === 'm') { x += pen[0]; y += pen[1]; }
+            if (cur) out.push(cur);
+            start = [x, y]; pen = [x, y];
+            cur = 'M' + x.toFixed(1) + ',' + y.toFixed(1) + (n.length > 2 ? (c === 'm' ? 'l' : 'L') + n.slice(2).join(',') : '');
+          } else {
+            cur += t;
+            if (c === 'Z' || c === 'z') pen = start.slice();
+          }
+        });
+        if (cur) out.push(cur);
+        return out;
+      }
+
       fetch(box.getAttribute('data-src')).then(function (r) { return r.text(); }).then(function (txt) {
         box.innerHTML = txt;
         var svg = box.querySelector('svg'); if (!svg) return;
         svg.setAttribute('preserveAspectRatio', 'xMaxYMax meet'); svg.setAttribute('aria-hidden', 'true');
-        var paths = Array.prototype.slice.call(svg.querySelectorAll('#lines path'));
-        // order: ground first (lowest on the page), rising up into the wireframes
-        var info = paths.map(function (p) { var b = p.getBBox(); return { p: p, y: b.y + b.height, len: p.getTotalLength() }; });
-        info.sort(function (a, b) { return b.y - a.y; });
-        var SPAN = 2.6, last = 0;
-        info.forEach(function (o, i) {
-          var delay = 0.15 + (i / info.length) * SPAN;
-          var dur = Math.min(1.6, 0.7 + o.len / 9000);
-          o.p.style.strokeDasharray = o.len + ' ' + o.len;
-          o.p.style.strokeDashoffset = o.len;
-          o.p.style.setProperty('--delay', delay.toFixed(2) + 's');
-          o.p.style.setProperty('--dur', dur.toFixed(2) + 's');
+        var lines = svg.querySelector('#lines');
+        var draw = document.createElementNS(NS, 'g'); draw.setAttribute('id', 'lines-draw');
+        svg.appendChild(draw);
+        var pieces = [];
+        lines.querySelectorAll('path').forEach(function (p) {
+          var tr = p.getAttribute('transform');
+          splitD(p.getAttribute('d')).forEach(function (sd) {
+            var q = document.createElementNS(NS, 'path'); q.setAttribute('d', sd);
+            if (tr) q.setAttribute('transform', tr);
+            draw.appendChild(q);
+            var b = q.getBBox(), len = q.getTotalLength();
+            if (len < 6) { q.remove(); return; }
+            pieces.push({ q: q, y: b.y + b.height / 2 + (tr ? +(/translate\([^,]+,\s*([-\d.]+)/.exec(tr) || [0, 0])[1] : 0), len: len });
+          });
+        });
+        // bottom of the drawing first, wireframes last
+        pieces.sort(function (a, b) { return b.y - a.y; });
+        var SPAN = 3.4, last = 0;
+        pieces.forEach(function (o, i) {
+          var delay = (i / pieces.length) * SPAN, dur = Math.min(1.1, 0.35 + o.len / 2500);
+          o.q.style.strokeDasharray = o.len + ' ' + o.len;
+          o.q.style.strokeDashoffset = o.len;
+          o.q.style.setProperty('--delay', delay.toFixed(3) + 's');
+          o.q.style.setProperty('--dur', dur.toFixed(2) + 's');
           last = Math.max(last, delay + dur);
         });
-        box.style.setProperty('--fill-at', (last * 0.75).toFixed(2) + 's');
-        box.classList.add('drawing');
-        function play() { box.getBoundingClientRect(); requestAnimationFrame(function () { box.classList.add('drawn'); }); }
-        if (document.body.classList.contains('loading')) {
-          new MutationObserver(function (m, mo) {
-            if (!document.body.classList.contains('loading')) { mo.disconnect(); setTimeout(play, 250); }
-          }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
-        } else setTimeout(play, 250);
+        box.style.setProperty('--fill-at', (last - 0.3).toFixed(2) + 's');
+        ready = true;
+        if (wantPlay) play();
       }).catch(function () {
         box.innerHTML = '<img src="' + box.getAttribute('data-src') + '" alt="" style="width:100%;height:100%">';
       });
+
+      function play() {
+        if (!ready) { wantPlay = true; return; }
+        box.classList.add('rewind'); box.classList.remove('drawn');
+        box.getBoundingClientRect();                    // apply the undrawn state instantly
+        box.classList.remove('rewind');
+        requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add('drawn'); }); });
+      }
+      // Start with the watercolour drops: once the preloader has gone
+      function introOver() { return !document.body.classList.contains('loading'); }
+      if (introOver()) setTimeout(play, 150);
+      else new MutationObserver(function (m, mo) {
+        if (introOver()) { mo.disconnect(); setTimeout(play, 150); }
+      }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      // Reset repaints the drops and redraws the city
+      var reset = document.getElementById('wc-reset');
+      if (reset) reset.addEventListener('click', function () { setTimeout(play, 200); });
     })();
   </script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
