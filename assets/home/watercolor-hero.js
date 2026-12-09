@@ -27,7 +27,7 @@
  * The loop only runs while something is wet, the hero is on screen and the tab is visible.
  * Opening: once the preloader has gone, a new random painting is made on every visit from
  * ordinary pigment drops (the same drops a click makes), landing all at once in the
- * top-left and bottom-left corners; they spread, blend while wet and dry.
+ * top-left corner; they spread, blend while wet and dry.
  * Reset fades the paint away and drops a new painting.
  */
 (function () {
@@ -320,7 +320,7 @@
   // ---------------------------------------------------------------------------
   // Opening: a fresh, random painting on every visit, made of ordinary pigment drops
   // (the same drops a visitor makes by clicking), landing all at once in the
-  // top-left and bottom-left corners.
+  // top-left corner.
   // ---------------------------------------------------------------------------
   function pickPigment() {
     var r = Math.random();
@@ -328,22 +328,14 @@
   }
 
   function planOpening() {
-    // Two washes on the left: one in the top-left corner, one in the bottom-left corner.
-    // The right side stays clear for the city drawing.
-    var top = [], bottom = [], i;
-    for (i = 0; i < 6; i++) {
-      top.push({ uv: [0.15 * Math.pow(Math.random(), 1.4), 1 - 0.36 * Math.pow(Math.random(), 1.2)],
-        name: pickPigment(), r: 0.075 + 0.06 * Math.random() });
+    // One wash in the top-left corner; the rest of the hero stays clear for the text and the
+    // city drawing.
+    var drops = [], i;
+    for (i = 0; i < 7; i++) {
+      drops.push({ uv: [0.16 * Math.pow(Math.random(), 1.3), 1 - 0.38 * Math.pow(Math.random(), 1.2)],
+        name: pickPigment(), r: 0.075 + 0.06 * Math.random(), t: 0 });   // every drop lands at once
     }
-    for (i = 0; i < 6; i++) {
-      bottom.push({ uv: [0.15 * Math.pow(Math.random(), 1.4), 0.3 * Math.pow(Math.random(), 1.2)],
-        name: pickPigment(), r: 0.07 + 0.06 * Math.random() });
-    }
-    // at least one indigo in each wash, so warm and cool colours meet and blend
-    top[1 + Math.floor(Math.random() * 5)].name = 'indigo';
-    bottom[1 + Math.floor(Math.random() * 5)].name = 'indigo';
-    var drops = top.concat(bottom);
-    drops.forEach(function (d) { d.t = 0; });   // every drop lands at the same moment
+    drops[1 + Math.floor(Math.random() * 6)].name = 'indigo';   // warm and cool colours meet and blend
     return drops;
   }
 
@@ -469,7 +461,7 @@
       // x, y (fractions of the hero), spread in px, count, colours
       // all on the left, near the two corner washes; the right side stays clear for the city drawing
       [0.17, 0.12, 22, 3, [sienna]], [0.21, 0.24, 30, 4, [indigo, sienna]], [0.04, 0.42, 26, 4, [indigo, sienna]],
-      [0.05, 0.62, 24, 3, [sienna, terra]], [0.19, 0.83, 30, 4, [sienna, terra]], [0.22, 0.93, 22, 3, [indigo]]
+      [0.12, 0.36, 24, 3, [sienna, terra]]
     ];
     var narrow = heroW < 768;
     groups.forEach(function (g) {
