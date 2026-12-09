@@ -467,8 +467,9 @@
     var sienna = [168, 74, 44], indigo = [40, 54, 89], terra = [140, 58, 34];
     var groups = [
       // x, y (fractions of the hero), spread in px, count, colours
-      [0.955, 0.13, 26, 4, [indigo]], [0.93, 0.27, 40, 6, [sienna, terra]], [0.965, 0.42, 30, 4, [sienna]],
-      [0.9, 0.52, 22, 3, [sienna]], [0.04, 0.38, 26, 4, [indigo, sienna]], [0.17, 0.12, 22, 3, [sienna]]
+      // all on the left, near the two corner washes; the right side stays clear for the city drawing
+      [0.17, 0.12, 22, 3, [sienna]], [0.21, 0.24, 30, 4, [indigo, sienna]], [0.04, 0.42, 26, 4, [indigo, sienna]],
+      [0.05, 0.62, 24, 3, [sienna, terra]], [0.19, 0.83, 30, 4, [sienna, terra]], [0.22, 0.93, 22, 3, [indigo]]
     ];
     var narrow = heroW < 768;
     groups.forEach(function (g) {
