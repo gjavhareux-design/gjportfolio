@@ -335,6 +335,11 @@
     #contact .contact-form input, #contact .contact-form textarea { background-color: var(--c-input); border-color: var(--c-input-border); color: var(--c-input-text); }
     #contact .contact-form input::placeholder, #contact .contact-form textarea::placeholder { color: var(--c-placeholder); }
     #contact .contact-form input:focus, #contact .contact-form textarea:focus { border-color: #ff5f00; }
+    /* Project cards: a clear outline (orange on hover; lighter on black) */
+    #work .glow-card.card-paper { border: 1.5px solid rgba(38,36,34,0.16); }
+    #work .glow-card.card-paper:hover { border-color: rgba(255,95,0,0.55); }
+    #work.is-black .glow-card.card-paper { border-color: rgba(255,255,255,0.22); }
+    #work.is-black .glow-card.card-paper:hover { border-color: rgba(255,95,0,0.7); }
     /* The end of the Work section turns black together with Contact */
     #work { transition: background-color 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
     #work.is-black { background-color: #000 !important; }
