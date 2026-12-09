@@ -528,8 +528,6 @@
     @media (hover: none) { .wc-hint-pointer { display: none; } .wc-hint-touch { display: inline; } }
   </style>
   <noscript><style>#preloader{display:none!important} body.loading{overflow:auto!important} body.loading #brand-icon{opacity:1!important}</style></noscript>
-  <script>try { if (sessionStorage.getItem('gj-intro-seen') === '1') document.documentElement.classList.add('intro-seen'); } catch (e) {}</script>
-  <style>html.intro-seen #preloader { display: none !important; } html.intro-seen body.loading { overflow: visible !important; } html.intro-seen body.loading #brand-icon { opacity: 1; }</style>
   <link rel="stylesheet" href="assets/home/tailwind.css">
 </head>
 <body class="loading bg-[#F9F7F5] text-ink selection:bg-[#ff5f00]/20 selection:text-[#ff5f00]">
@@ -1118,9 +1116,9 @@
     const targetLogo = document.getElementById('brand-icon');
     if (!preloader || !targetLogo) { document.body.classList.remove('loading'); return; }
 
-    // Play the intro once per visit: coming back from a case study or the About page skips it
-    let seen = false;
-    try { seen = sessionStorage.getItem('gj-intro-seen') === '1'; sessionStorage.setItem('gj-intro-seen', '1'); } catch (e) {}
+    // The intro plays on every visit to the homepage (including reloads and coming back from a
+    // case study). Skip remains available.
+    const seen = false;
     if (seen) {
       preloader.remove();
       document.body.classList.remove('loading');
