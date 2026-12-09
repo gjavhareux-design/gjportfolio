@@ -343,7 +343,7 @@
     #work.is-black #explore-all { background: #121214; border-color: rgba(255,255,255,0.14); color: #F4F1EC; }
     #explore-all { transition: background-color 1.2s cubic-bezier(0.22, 1, 0.36, 1), border-color .3s, color 1.2s; }
     /* Contact and the footer together fill exactly one screen (footer height is measured in JS) */
-    #contact { min-height: calc(100svh - var(--footer-h, 0px)); }
+    #contact { min-height: calc(100svh - var(--footer-h, 0px)); margin-top: -1px; }   /* -1px: no seam against Work */
     /* Footer: same paper colour as Contact, turning black with it */
     .site-footer { --f-bg: #F5EFE6; --f-title: #262422; --f-text: #6B655E; --f-muted: #8A847C; --f-rule: rgba(38,36,34,0.10); --f-icon: rgba(38,36,34,0.35);
       background-color: var(--f-bg); }
