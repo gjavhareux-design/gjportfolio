@@ -335,6 +335,13 @@
     #contact .contact-form input, #contact .contact-form textarea { background-color: var(--c-input); border-color: var(--c-input-border); color: var(--c-input-text); }
     #contact .contact-form input::placeholder, #contact .contact-form textarea::placeholder { color: var(--c-placeholder); }
     #contact .contact-form input:focus, #contact .contact-form textarea:focus { border-color: #ff5f00; }
+    /* The end of the Work section turns black together with Contact */
+    #work { transition: background-color 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+    #work.is-black { background-color: #000 !important; }
+    #work :is(h2, h3):not(.glow-card *) { transition: color 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+    #work.is-black :is(h2, h3):not(.glow-card *) { color: #F4F1EC; }
+    #work.is-black #explore-all { background: #121214; border-color: rgba(255,255,255,0.14); color: #F4F1EC; }
+    #explore-all { transition: background-color 1.2s cubic-bezier(0.22, 1, 0.36, 1), border-color .3s, color 1.2s; }
     /* Contact and the footer together fill exactly one screen (footer height is measured in JS) */
     #contact { min-height: calc(100svh - var(--footer-h, 0px)); }
     /* Footer: same paper colour as Contact, turning black with it */
@@ -806,7 +813,7 @@
       </div>
       
       <div class="mt-16 text-center">
-        <a href="projects/otherworks-gallery/" class="inline-flex items-center justify-center gap-3 px-8 py-4 bg-white border border-zinc-200 rounded-full text-ink font-bold hover:border-[#ff5f00] hover:text-[#ff5f00] hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+        <a href="projects/otherworks-gallery/" id="explore-all" class="inline-flex items-center justify-center gap-3 px-8 py-4 bg-white border border-zinc-200 rounded-full text-ink font-bold hover:border-[#ff5f00] hover:text-[#ff5f00] hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
           Explore All Projects <i class="fa-solid fa-arrow-right"></i>
         </a>
       </div>
@@ -1136,13 +1143,17 @@
 
     // Contact turns black the moment its top edge reaches the top of the screen
     (function () {
-      var contact = document.getElementById('contact'), foot = document.querySelector('.site-footer');
+      var contact = document.getElementById('contact'), foot = document.querySelector('.site-footer'), work = document.getElementById('work');
       if (!contact) return;
       var pending = false;
       function check() {
         pending = false;
-        var black = contact.getBoundingClientRect().top <= 2;
+        // Turns black once "Explore All Projects" has scrolled just above the middle of the screen
+        var btn = document.getElementById('explore-all');
+        var black = btn ? btn.getBoundingClientRect().top < window.innerHeight * 0.45
+                        : contact.getBoundingClientRect().top <= 2;
         contact.classList.toggle('is-black', black);
+        if (work) work.classList.toggle('is-black', black);
         if (foot) foot.classList.toggle('is-black', black);
       }
       window.addEventListener('scroll', function () { if (!pending) { pending = true; requestAnimationFrame(check); } }, { passive: true });
