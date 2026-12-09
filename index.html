@@ -1149,6 +1149,7 @@
     // Contact turns black the moment its top edge reaches the top of the screen
     (function () {
       var contact = document.getElementById('contact'), foot = document.querySelector('.site-footer'), work = document.getElementById('work');
+      var wasBlack = false, lastY = window.scrollY;
       if (!contact) return;
       var pending = false;
       function check() {
@@ -1157,6 +1158,15 @@
         var btn = document.getElementById('explore-all');
         var black = btn ? btn.getBoundingClientRect().top < window.innerHeight * 0.45
                         : contact.getBoundingClientRect().top <= 2;
+        // The moment it turns black on the way down, glide on so Contact and the footer fill the screen.
+        // Scrolling back up (it turns cream again) re-arms it; it never pulls you down on the way up.
+        var y = window.scrollY, down = y > lastY; lastY = y;
+        if (black && !wasBlack && down && contact.getBoundingClientRect().top > 2) {
+          var target = contact.getBoundingClientRect().top + y;
+          if (window.lenis) window.lenis.scrollTo(target, { duration: 1.4, easing: function (t) { return 1 - Math.pow(1 - t, 3); } });
+          else window.scrollTo({ top: target, behavior: 'smooth' });
+        }
+        wasBlack = black;
         contact.classList.toggle('is-black', black);
         if (work) work.classList.toggle('is-black', black);
         if (foot) foot.classList.toggle('is-black', black);
@@ -1164,23 +1174,6 @@
       window.addEventListener('scroll', function () { if (!pending) { pending = true; requestAnimationFrame(check); } }, { passive: true });
       window.addEventListener('resize', check);
       check();
-      // Once the whole form is on screen while scrolling down, glide the rest of the way so Contact
-      // and the footer fill the screen. Only on the way down, once per pass; scrolling back up
-      // above the form re-arms it.
-      var form = document.getElementById('portfolio-form'), armed = true, lastY = window.scrollY;
-      window.addEventListener('scroll', function () {
-        var y = window.scrollY, down = y > lastY; lastY = y;
-        if (!form) return;
-        var r = form.getBoundingClientRect(), vh = window.innerHeight;
-        if (r.top > vh) armed = true;                                   // form is below the screen again
-        if (armed && down && r.bottom <= vh && contact.getBoundingClientRect().top > 2) {
-          armed = false;
-          var target = contact.getBoundingClientRect().top + window.scrollY;
-          if (window.lenis) window.lenis.scrollTo(target, { duration: 1.1, easing: function (t) { return 1 - Math.pow(1 - t, 3); } });
-          else window.scrollTo({ top: target, behavior: 'smooth' });
-        }
-      }, { passive: true });
-
       // Contact + footer fit one screen: Contact's height is the screen minus the footer
       function fit() { if (foot) document.documentElement.style.setProperty('--footer-h', foot.offsetHeight + 'px'); }
       fit(); window.addEventListener('resize', fit); window.addEventListener('load', fit);
