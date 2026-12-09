@@ -27,7 +27,7 @@
  * The loop only runs while something is wet, the hero is on screen and the tab is visible.
  * Opening: once the preloader has gone, a new random painting is made on every visit from
  * ordinary pigment drops (the same drops a click makes), landing all at once in the
- * top-left corner and down the top-right edge; they spread, blend while wet and dry.
+ * top-left and bottom-left corners; they spread, blend while wet and dry.
  * Reset fades the paint away and drops a new painting.
  */
 (function () {
@@ -319,8 +319,8 @@
 
   // ---------------------------------------------------------------------------
   // Opening: a fresh, random painting on every visit, made of ordinary pigment drops
-  // (the same drops a visitor makes by clicking), landing one after another in the
-  // top-left corner and down the top-right edge.
+  // (the same drops a visitor makes by clicking), landing all at once in the
+  // top-left and bottom-left corners.
   // ---------------------------------------------------------------------------
   function pickPigment() {
     var r = Math.random();
@@ -328,28 +328,22 @@
   }
 
   function planOpening() {
-    var left = [], right = [], i;
+    // Two washes on the left: one in the top-left corner, one in the bottom-left corner.
+    // The right side stays clear for the city drawing.
+    var top = [], bottom = [], i;
     for (i = 0; i < 6; i++) {
-      left.push({ uv: [0.15 * Math.pow(Math.random(), 1.4), 1 - 0.36 * Math.pow(Math.random(), 1.2)],
+      top.push({ uv: [0.15 * Math.pow(Math.random(), 1.4), 1 - 0.36 * Math.pow(Math.random(), 1.2)],
         name: pickPigment(), r: 0.075 + 0.06 * Math.random() });
     }
-    for (i = 0; i < 8; i++) {
-      right.push({ uv: [1 - 0.15 * Math.pow(Math.random(), 1.4), 1 - 0.66 * Math.random()],
+    for (i = 0; i < 6; i++) {
+      bottom.push({ uv: [0.15 * Math.pow(Math.random(), 1.4), 0.3 * Math.pow(Math.random(), 1.2)],
         name: pickPigment(), r: 0.07 + 0.06 * Math.random() });
     }
     // at least one indigo in each wash, so warm and cool colours meet and blend
-    left[1 + Math.floor(Math.random() * 5)].name = 'indigo';
-    right[1 + Math.floor(Math.random() * 7)].name = 'indigo';
-    // left grows out from the corner; right runs from the top down towards the middle
-    left.sort(function (a, b) { return Math.hypot(a.uv[0], 1 - a.uv[1]) - Math.hypot(b.uv[0], 1 - b.uv[1]); });
-    right.sort(function (a, b) { return b.uv[1] - a.uv[1]; });
-    var drops = [], t = 0;
-    while (left.length || right.length) {
-      var from = !left.length ? right : !right.length ? left : (drops.length % 2 ? left : right);
-      var d = from.shift();
-      d.t = 0;                       // every drop lands at the same moment
-      drops.push(d);
-    }
+    top[1 + Math.floor(Math.random() * 5)].name = 'indigo';
+    bottom[1 + Math.floor(Math.random() * 5)].name = 'indigo';
+    var drops = top.concat(bottom);
+    drops.forEach(function (d) { d.t = 0; });   // every drop lands at the same moment
     return drops;
   }
 
