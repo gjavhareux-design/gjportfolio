@@ -1163,7 +1163,8 @@
         var y = window.scrollY, down = y > lastY; lastY = y;
         if (black && !wasBlack && down && contact.getBoundingClientRect().top > 2) {
           var target = contact.getBoundingClientRect().top + y;
-          if (window.lenis) window.lenis.scrollTo(target, { duration: 1.4, easing: function (t) { return 1 - Math.pow(1 - t, 3); } });
+          if (window.lenis) window.lenis.scrollTo(target, { duration: 1.4, easing: function (t) { return 1 - Math.pow(1 - t, 3); },
+            lock: true, force: true });   // lock: wheel ticks still arriving can't cut the glide short
           else window.scrollTo({ top: target, behavior: 'smooth' });
         }
         wasBlack = black;
