@@ -29,6 +29,12 @@
      ===================================================================================== */
 
   :root {
+    /* Type scale: grows with the viewport, never above the max */
+    --fs-hero: clamp(30px, 4.2vw + 12px, 48px);     /* hero heading, max 48 */
+    --fs-chapter: clamp(22px, 1.6vw + 16px, 28px);  /* chapter heading, max 28 */
+    --fs-sub: clamp(16px, 0.6vw + 13px, 18px);      /* subheading, max 18 */
+    --fs-body: clamp(15px, 0.3vw + 13.5px, 16px);   /* body text, max 16 */
+    --fs-label: clamp(13px, 0.2vw + 12px, 14px);    /* orange section label, max 14 */
     --page: #F5EFE6;                 /* homepage paper colour */
     --paper: #F5EFE6;
     --title: #262422;                /* headings */
@@ -64,7 +70,7 @@
   html { scroll-behavior: smooth; scroll-padding-top: 120px; overflow-x: clip; }
   body { overflow-x: hidden; }
   body {
-    margin: 0; font-family: 'Google Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.65;
+    margin: 0; font-family: 'Google Sans', system-ui, sans-serif; font-size: var(--fs-body); line-height: 1.65;
     color: var(--text); -webkit-font-smoothing: antialiased;
     /* Paper: the homepage's cold-press grain multiplied into the cream */
     background-color: var(--page);
@@ -102,6 +108,34 @@
                 inset 0 -4px 6px -4px rgba(38,36,34,0.08), 0 14px 34px -14px rgba(38,36,34,0.28), 0 2px 6px rgba(38,36,34,0.06);
   }
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass-nav { background-color: rgba(250,248,245,0.96); } }
+  /* Header behaviour, as on the homepage:
+     1. hides while scrolling down, slides back on any scroll up (always shown near the top)
+     2. golden glow follows the cursor inside the pill
+     3. switches to matte black glass over dark sections (the short version) */
+  .glass-nav { --mx: 50%; --my: 50%; --glow-size: 240px; isolation: isolate; will-change: transform;
+    transition: transform .6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s, background-color .8s ease, border-color .8s ease, box-shadow .8s ease; }
+  .glass-nav.nav-hidden { transform: translateY(calc(-100% - 3rem)); visibility: hidden; pointer-events: none;
+    transition: transform .5s cubic-bezier(0.55, 0, 0.45, 1), visibility 0s linear .5s, background-color .8s ease, border-color .8s ease, box-shadow .8s ease; }
+  .glass-nav::before, .glass-nav::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s ease; }
+  .glass-nav::after { z-index: 0; background: radial-gradient(circle var(--glow-size) at var(--mx) var(--my), rgba(255,193,54,0.40), rgba(230,165,40,0.16) 40%, transparent 70%); }
+  .glass-nav::before { z-index: 1; padding: 1.5px;
+    background: radial-gradient(circle calc(var(--glow-size) * 0.75) at var(--mx) var(--my), rgba(235,175,45,0.95), rgba(235,175,45,0.35) 45%, transparent 75%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; }
+  @media (hover: hover) { .glass-nav:hover::before, .glass-nav:hover::after { opacity: 1; } }
+  .glass-nav .nav-now { position: relative; z-index: 2; }
+  .brand-text b, .brand-text span, .nav-now, .nav-sep, .fluid-nav-btn { transition: color .8s ease, background-color .8s ease, border-color .8s ease, width .5s cubic-bezier(0.34,1.56,0.64,1); }
+  .glass-nav.nav-dark { background-color: rgba(12,12,14,0.84); border-color: rgba(255,255,255,0.12);
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.03), inset 0 1px 0 rgba(255,255,255,0.14), inset 0 3px 5px -3px rgba(255,255,255,0.07),
+                inset 0 -4px 6px -4px rgba(0,0,0,0.4), 0 14px 34px -14px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.16); }
+  .glass-nav.nav-dark .brand-text { border-left-color: rgba(255,255,255,0.16); }
+  .glass-nav.nav-dark .brand-text b { color: #F4F1EC; }
+  .glass-nav.nav-dark .brand-text span { color: rgba(244,241,236,0.6); }
+  .glass-nav.nav-dark .nav-now { color: rgba(244,241,236,0.72); }
+  .glass-nav.nav-dark .nav-sep { background: rgba(255,255,255,0.16); }
+  .glass-nav.nav-dark .fluid-nav-btn { color: #F4F1EC; background: #1E1E21; border-color: rgba(255,255,255,0.10); }
+  .glass-nav.nav-dark .fluid-nav-btn:hover { color: #fff; background: var(--accent); border-color: var(--accent); }
+  @media (prefers-reduced-motion: reduce) { .glass-nav, .glass-nav.nav-hidden, .glass-nav::before, .glass-nav::after { transition: none; } }
   .brand { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 12px; text-decoration: none; z-index: 2; }
   .brand-icon { width: 32px; height: 32px; }
   .brand-icon svg { width: 100%; height: 100%; overflow: visible; }
@@ -140,9 +174,9 @@
   .intro { padding: 176px 0 0; }
   .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: var(--muted); margin-bottom: 18px; }
   .eyebrow i { width: 4px; height: 4px; border-radius: 50%; background: var(--muted); }
-  .intro h1 { font-size: clamp(36px, 5vw, 52px); font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 22px; }
+  .intro h1 { font-size: var(--fs-hero); font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 22px; }
   .intro h1 .dot { color: var(--accent); }
-  .intro .lede { font-size: 19px; color: var(--text); }
+  .intro .lede { font-size: var(--fs-body); color: var(--text); }
   .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
   .pill { font-size: 13px; font-weight: 600; color: #5C5650; padding: 6px 14px; border-radius: 999px;
           background: linear-gradient(145deg, #E9E1D3, #F4EEE4); border: 1px solid rgba(255,253,248,0.7);
@@ -153,11 +187,11 @@
 
   /* ---------- Sections ---------- */
   .chap { padding: 72px 0 24px; }
-  .label { display: block; font-size: 14px; font-weight: 600; color: var(--accent); margin-bottom: 10px; }
-  .chap h2 { font-size: clamp(28px, 3.4vw, 36px); margin-bottom: 18px; }
+  .label { display: block; font-size: var(--fs-label); font-weight: 600; color: var(--accent); margin-bottom: 10px; }
+  .chap h2 { font-size: var(--fs-chapter); margin-bottom: 18px; }
   .sub { margin-top: 48px; }
-  .sub > h3, h3.h3 { font-size: 22px; margin-bottom: 12px; }
-  .chap h4 { font-size: 17px; margin-bottom: 6px; }
+  .sub > h3, h3.h3 { font-size: var(--fs-sub); margin-bottom: 12px; }
+  .chap h4 { font-size: var(--fs-body); margin-bottom: 6px; }
   .mt { margin-top: 28px; }
   .note { font-size: 14px; color: var(--muted); }
   .caption { font-size: 14px; color: var(--muted); margin-top: 14px; }
@@ -239,7 +273,7 @@
 
   /* quote card */
   .quote .qm { font-size: 40px; line-height: .6; color: var(--accent); font-weight: 700; display: block; margin-bottom: 14px; }
-  .quote p { font-size: 18px; color: var(--title); line-height: 1.55; }
+  .quote p { font-size: var(--fs-sub); color: var(--title); line-height: 1.55; }
   .quote cite { font-style: normal; display: block; font-size: 14px; color: var(--muted); margin-top: 6px; }
   .quote cite b { color: var(--title); font-weight: 600; display: block; }
 
@@ -304,6 +338,47 @@
   .tile p { font-size: 14.5px; margin: 0; }
   .tile .ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 14px; color: var(--accent);
                background: linear-gradient(145deg, #E9E1D3, #F4EEE4); box-shadow: inset 2px 2px 5px var(--t-sh), inset -2px -2px 5px var(--t-hl); }
+  .nowrap { white-space: nowrap; }
+  /* User avatars: face kept in focus (--k = zoom, --ox/--oy place the face at the centre) */
+  .avatars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px 16px; text-align: center; }
+  .who-av { --av: 104px; }
+  .who-av .av { display: block; width: var(--av); height: var(--av); margin: 0 auto 14px; border-radius: 50%;
+                background-size: calc(var(--av) * var(--k, 2.2)) auto; background-repeat: no-repeat;
+                background-position: calc(var(--av) * var(--ox)) calc(var(--av) * var(--oy));
+                box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--rule), 0 10px 22px -12px rgba(0,0,0,.35); }
+  .who-av h4 { font-size: var(--fs-body); margin-bottom: 4px; }
+  .who-av p { font-size: 14px; color: var(--muted); margin: 0; line-height: 1.5; }
+  @media (max-width: 900px) { .avatars { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .avatars { grid-template-columns: repeat(2, minmax(0, 1fr)); } .who-av { --av: 88px; } }
+  /* The short version: 30-second summary after the hero */
+  .short { margin-top: 72px; padding: 64px 0 56px; background: #1f1d1b; color: #CFC8BF; }
+  .short h2, .short h3, .short .stat b { color: #F5EFE6; }
+  .short .short-time { color: #A39B91; }
+  .short .card { background: #2a2826; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.07), 0 18px 30px -22px rgba(0,0,0,.8); }
+  .short .card p, .short .stat span { color: #CFC8BF; }
+  .short .short-more { color: #ff8a3d; }
+  .short .s-ico--problem { background: linear-gradient(145deg, #5a5d65, #3a3c42); }
+  .short-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+  .short-head h2 { font-size: var(--fs-chapter); }
+  .short-time { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+  .short-time svg { width: 16px; height: 16px; }
+  .short-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .short-grid .card { margin: 0; }
+  .short-card { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; align-items: center; align-content: start; }
+  .short-card h3 { font-size: var(--fs-sub); margin: 0; }
+  .short-card p { grid-column: 1 / -1; font-size: var(--fs-body); margin: 16px 0 0; }
+  .s-ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: #fff; box-shadow: 0 8px 16px -10px rgba(0,0,0,.5); }
+  .s-ico svg { width: 22px; height: 22px; }
+  .s-ico--problem { background: linear-gradient(145deg, #3a3d44, #1f2126); }
+  .s-ico--did { background: linear-gradient(145deg, #6863c4, var(--mr-indigo)); }
+  .s-ico--changed { background: linear-gradient(145deg, #ff8a3d, var(--accent)); }
+  .short .stats { margin-top: 22px; }
+  .short .stat { padding: 20px 24px; }
+  .short .stat b { font-size: clamp(24px, 1.4vw + 18px, 30px); margin-bottom: 4px; }
+  .short .stat span { font-size: 14px; line-height: 1.5; display: block; }
+  .short-more { display: inline-flex; gap: 6px; margin-top: 26px; font-size: var(--fs-body); font-weight: 600; text-decoration: none; }
+  .short-more:hover { text-decoration: underline; }
+  @media (max-width: 720px) { .short-grid { grid-template-columns: 1fr; } }
   .tile .ico svg { width: 20px; height: 20px; }
   .tile .for { display: inline-block; margin-top: 12px; font-size: 12px; font-weight: 600; color: var(--accent); }
   .status { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
@@ -325,7 +400,7 @@
   .sw b { display: block; font-size: 15px; color: var(--title); font-weight: 600; }
   .sw span { font-size: 12.5px; color: var(--muted); line-height: 1.45; display: block; }
   .aa { font-family: Poppins, 'Google Sans', sans-serif; font-size: 72px; font-weight: 600; color: var(--mr-indigo); line-height: 1; }
-  .mr { font-size: 19px; color: var(--title); }
+  .mr { font-size: var(--fs-sub); color: var(--title); }
   .grid12 { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; margin: 8px 0 10px; }
   .grid12 i { height: 46px; border-radius: 3px; background: #DCD9F2; }
   .btn-demo { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0 10px; }
@@ -399,7 +474,7 @@
   .pcard .well::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--well); }
   .pcard .well img { aspect-ratio: 16/10; object-fit: cover; width: 100%; transition: transform .7s; }
   .pcard:hover .well img { transform: scale(1.04); }
-  .pcard h3 { font-size: 20px; margin: 6px 24px 4px; transition: color .2s; }
+  .pcard h3 { font-size: var(--fs-sub); margin: 6px 24px 4px; transition: color .2s; }
   .pcard p { font-size: 14.5px; color: var(--muted); margin: 0 24px; }
   .pcard:hover h3 { color: var(--accent); }
 
@@ -439,7 +514,6 @@
   @media (max-width: 719px) { .brand-text, .fluid-nav-btn, .nav-sep { display: none; } }   /* phones: logo, chapter, avatar (as on the homepage) */
   @media (max-width: 900px) { .grid5 { grid-template-columns: repeat(3, 1fr); } .metrics { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 720px) {
-    body { font-size: 16px; }
     .glass-nav { top: 16px; }
 
     .intro { padding-top: 128px; }
@@ -812,16 +886,36 @@
 <!-- ================= INTRO (no header images) ================= -->
 <section class="intro" id="overview-top">
   <div class="col">
-    <h1 class="rv">Redesigning MahaRERA: Simplifying Project Discovery and Regulatory Services <br><span class="dot">for 6 Million Users</span></h1>
-    <p class="lede rv"><strong>Story of designing the MahaRERA public website</strong></p>
+    <h1 class="rv">Redesigning MahaRERA: Simplifying Project Discovery and Regulatory Services <span class="dot nowrap">for 6 Million Users</span></h1>
     <p class="lede rv">Improved usability and streamlined key user journeys, reducing task completion time by 80% for a better, more efficient user experience.</p>
     <figure class="win rv"><div class="well"><img src="assets/maharera-mockup-devices.webp" alt="The redesigned MahaRERA homepage on a laptop and a phone: a purple search panel for projects, promoters, agents and complaints over a city skyline, with Homebuyers, Promoters and Real Estate Agent corners below" width="1672" height="941" fetchpriority="high"></div></figure>
     <dl class="meta rv">
       <div><dt>Role</dt><dd>Lead UX Designer</dd></div>
-      <div><dt>Timeline</dt><dd>2019 – 2024</dd></div>
+      <div><dt>Timeline</dt><dd>Oct 2022 – Jun 2023</dd></div>
       <div><dt>Scope</dt><dd>Research → UI → Handoff</dd></div>
       <div><dt>Platform</dt><dd>Public website, desktop &amp; mobile</dd></div>
     </dl>
+  </div>
+</section>
+
+<!-- ================= THE SHORT VERSION (30-second summary + key stats) ================= -->
+<section class="short" id="short-version" data-dark-header aria-labelledby="short-h">
+  <div class="col">
+    <div class="short-head rv">
+      <h2 id="short-h">The short version</h2>
+      <span class="short-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>A 30-second read</span>
+    </div>
+    <div class="short-grid">
+      <div class="card short-card rv"><span class="s-ico s-ico--problem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span><h3>The problem</h3><p>Finding and verifying a registered project on MahaRERA was complicated. Users had to navigate through different tabs to find project details and relevant information.</p></div>
+      <div class="card short-card rv"><span class="s-ico s-ico--did"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span><h3>What I did</h3><p>I redesigned the homepage around project discovery, bringing search filters, project categories and key user services into one place.</p></div>
+      <div class="card short-card rv"><span class="s-ico s-ico--changed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 17 5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg></span><h3>What changed</h3><p>Project search became more visible and easier to access, reducing registered project discovery time by 80%. Information was also made more user-specific, accessible and easier to navigate.</p></div>
+    </div>
+    <div class="stats">
+      <div class="card stat rv"><b>80<em>%</em></b><span>less time to complete key tasks</span></div>
+      <div class="card stat rv"><b>46 <em>→</em> 82</b><span>System Usability Scale, "Poor" to "Excellent"</span></div>
+      <div class="card stat rv"><b>90<em>%</em></b><span>fewer office visits. Reduced in-person visits through digital service accessibility.</span></div>
+    </div>
+    <a class="short-more rv" href="#overview">Read the full story <span aria-hidden="true">↓</span></a>
   </div>
 </section>
 
@@ -833,44 +927,27 @@
     <p class="ch3 sr-only">About MahaRERA, its users and the impact</p>
     <div data-nav="About MahaRERA" data-nav-h="Meet MahaRERA" data-nav-sub="The regulator and its services" id="about">
       <p>MahaRERA is the autonomous authority set up by the Government of Maharashtra to regulate real estate in the state. Its job is to make the industry transparent and accountable, and to protect homebuyers.</p>
-      <p>It does that through digital services: a public website to check projects and approvals, an application portal for project and agent registration, complaint filing and dispute resolution, and information for citizens.</p>
+    </div>
+    <div class="grid2 mt">
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></div><h4>Website</h4><p>Used for information and verification: project and agent registration verification, notifications, judgements, rules and regulations, and government tenders.</p></div>
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h6M7 16h10"/></svg></div><h4>Application portal</h4><p>For registration of projects, agents and complaints.</p></div>
     </div>
   </div>
 
   <div class="col sub" data-nav="The users" data-nav-h="Who uses it, and why?" data-nav-sub="Five groups, different needs" id="users">
-    <h3>Who uses it, and why</h3>
+    <h2 class="ch2">Who uses it, and why</h2>
     <p>Five groups, with different needs, all relying on accurate, accessible and trustworthy information from MahaRERA.</p>
   </div>
   <div class="wide">
-    <div class="grid5 mt">
-      <figure class="win sm ph rv"><div class="well"><img src="assets/U1.jpg" alt="Homebuyer relaxing at home with a cup of coffee" loading="lazy"></div><div class="win-txt"><h4>Homebuyers</h4><ul><li>Verify a project</li><li>Track progress</li><li>Verify agents</li><li>Raise a dispute</li></ul></div></figure>
-      <figure class="win sm ph rv"><div class="well"><img src="assets/U2.jpg" alt="Promoter holding building plans at a construction site" loading="lazy"></div><div class="win-txt"><h4>Promoters</h4><ul><li>Register projects</li><li>Stay compliant</li><li>Update progress</li><li>Answer disputes</li></ul></div></figure>
-      <figure class="win sm ph rv"><div class="well"><img src="assets/U3.jpg" alt="Real estate agent at a laptop beside her MahaRERA certificate" loading="lazy"></div><div class="win-txt"><h4>Agents</h4><ul><li>Agent registration</li><li>Check projects</li><li>Support settlements</li></ul></div></figure>
-      <figure class="win sm ph rv"><div class="well"><img src="assets/U4.webp" alt="Complainant reviewing her case on a laptop" loading="lazy"></div><div class="win-txt"><h4>Complainants</h4><ul><li>File a complaint</li><li>Track status</li><li>Hearings &amp; orders</li></ul></div></figure>
-      <figure class="win sm ph rv"><div class="well"><img src="assets/U5.webp" alt="Vendor working on a laptop with building models and plans" loading="lazy"></div><div class="win-txt"><h4>Vendors</h4><ul><li>Notices &amp; tenders</li><li>Submission updates</li></ul></div></figure>
+    <div class="avatars mt">
+      <div class="who-av rv"><span class="av" role="img" aria-label="Homebuyer relaxing at home with a cup of coffee" style="background-image:url(assets/U1.jpg);--ox:-1.17;--oy:-0.99"></span><h4>Homebuyers</h4><p>Verify a project · Track progress · Verify agents · Raise a dispute</p></div>
+      <div class="who-av rv"><span class="av" role="img" aria-label="Promoter holding building plans at a construction site" style="background-image:url(assets/U2.jpg);--ox:-0.25;--oy:-1.08"></span><h4>Promoters</h4><p>Register projects · Stay compliant · Update progress · Answer disputes</p></div>
+      <div class="who-av rv"><span class="av" role="img" aria-label="Real estate agent at a laptop beside her MahaRERA certificate" style="background-image:url(assets/U3.jpg);--ox:-1.2;--oy:-1.48"></span><h4>Agents</h4><p>Agent registration · Check projects · Support settlements</p></div>
+      <div class="who-av rv"><span class="av" role="img" aria-label="Complainant reviewing her case on a laptop" style="background-image:url(assets/U4.webp);--k:1.4;--ox:-0.12;--oy:-0.32"></span><h4>Complainants</h4><p>File a complaint · Track status · Hearings &amp; orders</p></div>
+      <div class="who-av rv"><span class="av" role="img" aria-label="Vendor working on a laptop with building models and plans" style="background-image:url(assets/U5.webp);--k:1.5;--ox:-0.24;--oy:-0.65"></span><h4>Vendors</h4><p>Notices &amp; tenders · Submission updates</p></div>
     </div>
   </div>
 
-  <div class="col sub" data-nav="Scope" data-nav-h="Two products, one regulator." data-nav-sub="This case study covers the website" id="products">
-    <h3>Two products, one regulator</h3>
-    <p>MahaRERA runs a public <strong>website</strong> for information and verification: public disclosures, project and agent verification, notifications, judgements, rules and regulations, and notices and tenders. That website is what this case study is about.</p>
-    <p class="note">Application portal is not part of this case study.</p>
-  </div>
-  <!-- product image removed
-  <div class="wide">
-    <figure class="win rv"><div class="well"><img src="assets/product.webp" alt="The MahaRERA website shown on a laptop and tablet beside a model of a housing project" width="2752" height="1536" loading="lazy"></div></figure>
-  </div>
-  -->
-
-  <div class="col sub" data-nav="The impact" data-nav-h="The impact" data-nav-sub="What changed after launch" id="impact-summary">
-    <h3>The impact</h3>
-    <p>The redesign put search, project status and plain-language guidance first. Homebuyers can now verify a project in three steps, on their phone, in English or मराठी, and the regulator's staff take far fewer "how do I find…" calls.</p>
-    <div class="stats">
-      <div class="card stat rv"><b>80<em>%</em></b><span>less time to complete key tasks</span></div>
-      <div class="card stat rv"><b>46 <em>→</em> 82</b><span>System Usability Scale, "Poor" to "Excellent"</span></div>
-      <div class="card stat rv"><b>6M</b><span>users served by the public website</span></div>
-    </div>
-  </div>
   <div class="col"><hr class="fold"></div>
 </section>
 
@@ -2101,5 +2178,37 @@
   </script>
 
 
+<script>
+/* Header behaviour, as on the homepage: hide on scroll down / show on scroll up,
+   cursor glow inside the pill, matte black glass while it sits over a dark section. */
+(function () {
+  var nav = document.querySelector('header.glass-nav');
+  if (!nav) return;
+  var darks = document.querySelectorAll('[data-dark-header]');
+  var lastY = window.scrollY, ticking = false;
+  function update() {
+    var y = window.scrollY, dy = y - lastY;
+    if (y < 80) nav.classList.remove('nav-hidden');
+    else if (dy > 6 && !nav.matches(':hover, :focus-within')) nav.classList.add('nav-hidden');
+    else if (dy < -6) nav.classList.remove('nav-hidden');
+    if (Math.abs(dy) > 6) lastY = y;
+    var r = nav.getBoundingClientRect(), mid = r.top + r.height / 2, dark = false;
+    darks.forEach(function (d) { var b = d.getBoundingClientRect(); if (b.top <= mid && b.bottom >= mid) dark = true; });
+    nav.classList.toggle('nav-dark', dark);
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  nav.addEventListener('focusin', function () { nav.classList.remove('nav-hidden'); });
+  function glow(e) {
+    var r = nav.getBoundingClientRect();
+    nav.style.setProperty('--mx', Math.min(Math.max(e.clientX - r.left, 0), r.width) + 'px');
+    nav.style.setProperty('--my', Math.min(Math.max(e.clientY - r.top, 0), r.height) + 'px');
+  }
+  nav.addEventListener('pointerenter', glow);
+  nav.addEventListener('pointermove', glow);
+  update();
+})();
+</script>
 </body>
 </html>
