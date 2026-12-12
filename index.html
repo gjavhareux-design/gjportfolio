@@ -488,6 +488,10 @@
        right edges stay unlit. */
     #work .glow-card.card-paper > div:first-child { margin: 12px; border-radius: 1.5rem; padding: 0; background: #E9E2D6; }
     #work .glow-card.card-paper > div:first-child > img { border-radius: inherit; }
+    /* Concentric corners: the window's radius is the card's radius minus the 12px gap and the
+       card's 1px border, so the inner and outer edges run parallel all the way round */
+    #work .glow-card.card-paper.rounded-3xl > div:first-child { border-radius: calc(1.5rem - 13px); }
+    #work .glow-card.card-paper.rounded-\[2\.5rem\] > div:first-child { border-radius: calc(2.5rem - 13px); }
     #work .glow-card.card-paper > div:first-child::after {
       content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
       box-shadow: inset 6px 6px 14px rgba(110,88,55,0.24), inset 1.5px 1.5px 3px rgba(110,88,55,0.2),
