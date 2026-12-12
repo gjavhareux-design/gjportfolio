@@ -42,7 +42,9 @@
     --mr-indigo: #4B469C;            /* MahaRERA brand, used only for MahaRERA content */
     --mr-coral: #FE5858;
     --good: #2F7D4F; --bad: #C2410C;
-    --gutter: clamp(24px, 5vw, 96px); /* side margin: the page runs edge to edge inside it */
+    /* Golden-ratio width, the same as the homepage header: 61.8% of the viewport (max 1024px)
+       on laptop, iPad landscape and desktop; the full width minus 1rem each side below that */
+    --frame: calc(100% - 2rem);
     --t-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23FFFFFF' surfaceScale='1.35'%3E%3CfeDistantLight azimuth='45' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23p%29' opacity='0.34'/%3E%3C/svg%3E");
     --t-surface: linear-gradient(145deg, #FAF6F0 0%, #F5EFE6 60%, #F1EBE1 100%);
     --t-hl: #FFFDF8; --t-sh: #CFC4AE;
@@ -79,21 +81,20 @@
   /* Body text is justified, edge to edge */
   main p, main li, .f-text { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
   .card p, .card li, .win-txt p, .win-txt li, .pcard p { hyphens: manual; -webkit-hyphens: manual; }
+  .quote p { text-align: left; }   /* large quote text: justifying a narrow card leaves gaps */
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .skip { position: absolute; left: -999px; top: 8px; z-index: 300; background: #fff; padding: 8px 14px; border-radius: 8px; }
   .skip:focus { left: 8px; }
   :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
-  /* Full width on laptop, iPad and desktop: content runs to the gutter on both sides */
-  .col, .wide { max-width: none; margin: 0; padding: 0 var(--gutter); }
-  /* Desktop: leave room on the right for the chapter wheel peeking in from the edge */
-  @media (min-width: 1024px) { .col, .wide { padding-right: calc(var(--gutter) + 72px); } }
+  .col, .wide { width: var(--frame); max-width: 1024px; margin: 0 auto; padding: 0; }
+  @media (min-width: 1024px) { :root { --frame: 61.8vw; } }
 
   /* ---------- Header: the homepage's light glass pill, with the case-study tabs in the middle ---------- */
   .glass-nav {
     position: fixed; top: 24px; left: 0; right: 0; margin: 0 auto; z-index: 90;
-    width: calc(100% - 2 * var(--gutter)); height: 64px; border-radius: 999px;
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px 0 16px;
+    width: var(--frame); max-width: 1024px; height: 64px; border-radius: 999px;
+    display: flex; align-items: center; justify-content: center; padding: 0 16px;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     background-color: rgba(255,255,255,0.55);
     -webkit-backdrop-filter: blur(22px) saturate(120%); backdrop-filter: blur(22px) saturate(120%);
@@ -102,7 +103,7 @@
                 inset 0 -4px 6px -4px rgba(38,36,34,0.08), 0 14px 34px -14px rgba(38,36,34,0.28), 0 2px 6px rgba(38,36,34,0.06);
   }
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass-nav { background-color: rgba(250,248,245,0.96); } }
-  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; flex: none; }
+  .brand { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 12px; text-decoration: none; z-index: 2; }
   .brand-icon { width: 32px; height: 32px; }
   .brand-icon svg { width: 100%; height: 100%; overflow: visible; }
   .brand-text { display: flex; flex-direction: column; border-left: 2px solid rgba(38,36,34,0.12); padding-left: 12px; }
@@ -118,7 +119,7 @@
   /* Active tab: the homepage's engraved pill, pressed into the glass */
   .tabs a.on { color: var(--title); background: linear-gradient(145deg, #E9E1D3, #F4EEE4); border-color: rgba(255,253,248,0.7);
                box-shadow: inset 2px 2px 5px var(--t-sh), inset -2px -2px 5px var(--t-hl); }
-  .nav-now { display: none; font-size: 15px; color: rgba(38,36,34,0.7); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .nav-now { display: none; font-size: 15px; font-weight: 500; color: rgba(38,36,34,0.75); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: calc(100% - 120px); }
 
   .nav-right { display: flex; align-items: center; gap: 8px; flex: none; }
   .fluid-nav-btn { position: relative; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 20px;
@@ -396,7 +397,7 @@
 
   /* footer: same strip as the homepage */
   .site-footer { margin-top: 96px; }
-  .site-footer .in-f { padding: 0 var(--gutter); }
+  .site-footer .in-f { width: var(--frame); max-width: 1024px; margin: 0 auto; }
   .f-rule { border-top: 1px solid var(--rule); }
   .f-grid { display: grid; grid-template-columns: 6fr 3fr 3fr; gap: 24px; padding: 26px 0; }
   .f-title { color: var(--title); }
@@ -425,12 +426,16 @@
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } .rv { opacity: 1; transform: none; } }
 
   /* responsive */
-  @media (max-width: 1180px) { .tabs { display: none; } .nav-now { display: block; flex: 1; text-align: center; } }
+  /* 1200px and up: logo and the chapter tabs, centred. Below: logo (with name on tablets)
+     and the current chapter's name in the middle. */
+  @media (min-width: 1200px) { .brand-text { display: none; } }   /* tabs showing: logo only, so they stay centred */
+  @media (max-width: 1199px) { .tabs { display: none; } .nav-now { display: block; } }
+  @media (max-width: 719px) { .brand-text { display: none; } }
   @media (max-width: 900px) { .grid5 { grid-template-columns: repeat(3, 1fr); } .metrics { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 720px) {
     body { font-size: 16px; }
-    .glass-nav { top: 16px; width: calc(100% - 2rem); }
-    .brand-text, .nav-sep, .fluid-nav-btn { display: none; }
+    .glass-nav { top: 16px; }
+
     .intro { padding-top: 128px; }
     .meta { grid-template-columns: 1fr 1fr; }
     .grid2, .grid2.uneven, .grid3, .more, .tiers, .stats { grid-template-columns: 1fr; }
@@ -765,21 +770,6 @@
   </a>
   <nav class="tabs" id="tabs" aria-label="Case study sections"></nav>
   <span class="nav-now" id="navNow" aria-live="polite">MahaRERA</span>
-  <div class="nav-right">
-    <a class="fluid-nav-btn" href="../../index.html#work" aria-label="Back to projects">
-      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-      <span class="nav-text">Projects</span>
-    </a>
-    <span class="nav-sep"></span>
-    <div class="me">
-      <button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Open menu"><img src="../../assets/home/avatar-96.webp" alt=""></button>
-      <div class="nav-menu" role="menu">
-        <a href="../../about.html" role="menuitem">About Me</a>
-        <a href="../otherworks-gallery/" role="menuitem">Other Work</a>
-        <a href="mailto:gjavhare.ux@gmail.com" role="menuitem">Contact</a>
-      </div>
-    </div>
-  </div>
 </header>
 
 <nav class="cnav" id="cnav" aria-label="Chapter navigation"></nav>
@@ -1443,7 +1433,7 @@
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><img alt=""></div>
 
 <script>
-/* Page: section tabs, reading progress, reveal, lightbox, avatar menu */
+/* Page: section tabs, reading progress, reveal, lightbox */
 (() => {
   const chaps = [...document.querySelectorAll('section.chap[data-tab]')];
   const tabs = document.getElementById('tabs'), now = document.getElementById('navNow');
@@ -1476,9 +1466,6 @@
   lb.addEventListener('click', () => lb.classList.remove('open'));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
 
-  const me = document.querySelector('.me'), btn = me.querySelector('button');
-  btn.addEventListener('click', e => { e.stopPropagation(); const o = me.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
-  document.addEventListener('click', () => { me.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); });
 })();
 </script>
 

@@ -209,7 +209,7 @@ The hero should say "designer who also paints" before anyone reads a word. A lan
 The case study should feel like part of the same portfolio as the homepage, not a separate site. A single column with section tabs is easier to read and skim than wide chapters, and putting pictures in windows and data in cards makes it clear at a glance what is evidence and what is story.
 
 **Follow-up, same day**
-- The page now uses the full width of laptop, iPad and desktop screens, with a fluid side margin (5% of the width, 24–96px). On desktop it leaves room on the right for the chapter wheel.
-- Body text is justified edge to edge. Text inside cards isn't hyphenated, so narrow cards don't break words.
+- The page and its header use the homepage header's golden-ratio width: 61.8% of the screen (up to 1024px) on laptop, iPad landscape and desktop, and the full width minus 1rem each side on smaller screens. Header, content and footer line up on every screen.
+- The header shows only the logo and the chapter names, centred. Below 1200px it shows the current chapter's name in the middle instead. The back button and avatar menu are gone.
+- Body text is justified edge to edge. Text inside cards isn't hyphenated, and quotes stay left-aligned so narrow cards don't open wide gaps.
 - Image windows lost their raised paper frame. Each picture now sits in a frame cut straight into the page, so the paper reads as one continuous sheet.
-
