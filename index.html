@@ -365,7 +365,11 @@
        page on hover, engraved pills and frames, and one paper grain across every section.
        Colours are this site's own; only the treatment is borrowed.
        ===================================================================================== */
-    :root { --t-hl: #FFFDF8; --t-sh: #CFC4AE; --t-sh-deep: #BCB099; }
+    :root { --t-hl: #FFFDF8; --t-sh: #CFC4AE; --t-sh-deep: #BCB099;
+      --t-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23FFFFFF' surfaceScale='1.35'%3E%3CfeDistantLight azimuth='45' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23p%29' opacity='0.34'/%3E%3C/svg%3E");
+      /* light falls from the top left onto a domed surface: bright cap, shaded lower-right flank */
+      --t-dome: radial-gradient(120% 140% at 22% 12%, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 55%),
+                linear-gradient(145deg, rgba(255,255,255,0) 52%, rgba(110,92,64,0.13) 100%); }
     #work.is-black, #contact.is-black, .site-footer.is-black { --t-hl: rgba(255,255,255,0.06); --t-sh: rgba(0,0,0,0.85); --t-sh-deep: #000; }
 
     /* One paper grain for Work, Contact and the footer: the hero's cold-press recipe, multiplied
@@ -373,7 +377,7 @@
     #work, #contact, .site-footer { isolation: isolate; }
     #work::before, #contact::before, .site-footer::before {
       content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23FFFFFF' surfaceScale='1.35'%3E%3CfeDistantLight azimuth='45' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23p%29' opacity='0.34'/%3E%3C/svg%3E");
+      background-image: var(--t-grain);
       background-size: 320px 320px; mix-blend-mode: multiply; opacity: 0.9; transition: opacity 1.2s ease;
     }
     #work.is-black::before, #contact.is-black::before, .site-footer.is-black::before { mix-blend-mode: screen; opacity: 0.16; filter: brightness(0.55) contrast(4); }
@@ -382,36 +386,36 @@
 
     /* Primary button: raised orange that presses into the paper on hover, deeper on click */
     .btn-tactile {
-      background: linear-gradient(145deg, #FF7A2E, #E85600); color: #fff;
+      background: var(--t-dome), var(--t-grain), linear-gradient(145deg, #FF7A2E, #E85600); background-size: 100% 100%, 100% 100%, 320px 320px, 100% 100%; background-blend-mode: normal, normal, multiply, normal; color: #fff;
       border: 1px solid rgba(255, 170, 120, 0.45);
       box-shadow: -5px -5px 11px var(--t-hl), 5px 5px 12px var(--t-sh-deep), inset 1px 1px 2px rgba(255,255,255,0.28);
       transition: box-shadow .2s cubic-bezier(0.22, 1, 0.36, 1), background .2s ease, transform .18s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .btn-tactile:hover {
-      background: linear-gradient(145deg, #E04F00, #F26A1B);
+      background: var(--t-grain), linear-gradient(145deg, #E04F00, #F26A1B); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal;
       box-shadow: 0 0 0 3px rgba(207,196,174,0.55), -2px -2px 6px var(--t-hl), 2px 2px 6px var(--t-sh),
                   inset 4px 4px 9px #A63D00, inset -3px -3px 7px #FF8F4D;
       transform: translateY(1px) scale(0.985);
     }
-    .btn-tactile:active { background: linear-gradient(145deg, #C94600, #E35F12);
+    .btn-tactile:active { background: var(--t-grain), linear-gradient(145deg, #C94600, #E35F12); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal;
       box-shadow: 0 0 0 4px rgba(207,196,174,0.6), inset 5px 5px 11px #8A3300, inset -3px -3px 7px #F27A33; transform: translateY(2px) scale(0.972); }
 
     /* Secondary button / interactive card: raised paper that recesses on hover */
     .btn-paper {
-      background: linear-gradient(145deg, #FBF7F0, #EAE2D5); color: #262422;
+      background: var(--t-dome), var(--t-grain), linear-gradient(145deg, #FBF7F0, #EAE2D5); background-size: 100% 100%, 100% 100%, 320px 320px, 100% 100%; background-blend-mode: normal, normal, multiply, normal; color: #262422;
       border: 1px solid rgba(255,253,248,0.8);
       box-shadow: -5px -5px 11px var(--t-hl), 5px 5px 11px var(--t-sh), inset 1px 1px 1px rgba(255,255,255,0.85);
       transition: box-shadow .2s cubic-bezier(0.22, 1, 0.36, 1), background .2s ease, transform .18s cubic-bezier(0.22, 1, 0.36, 1), color .2s ease, border-color .2s;
     }
     .btn-paper:hover {
-      background: linear-gradient(145deg, #E6DDCD, #F1EADF); color: #ff5f00; border-color: rgba(207,196,174,0.55);
+      background: var(--t-grain), linear-gradient(145deg, #E6DDCD, #F1EADF); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal; color: #ff5f00; border-color: rgba(207,196,174,0.55);
       box-shadow: inset 4px 4px 9px var(--t-sh), inset -4px -4px 9px var(--t-hl);
       transform: translateY(1px) scale(0.988);
     }
-    .btn-paper:active { background: linear-gradient(145deg, #DCD2C0, #E8DFD0);
+    .btn-paper:active { background: var(--t-grain), linear-gradient(145deg, #DCD2C0, #E8DFD0); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal;
       box-shadow: inset 6px 6px 12px var(--t-sh-deep), inset -4px -4px 9px var(--t-hl); transform: translateY(2px) scale(0.975); }
-    #work.is-black .btn-paper { background: linear-gradient(145deg, #1A1A1D, #0E0E10); color: #F4F1EC; border-color: rgba(255,255,255,0.08); }
-    #work.is-black .btn-paper:hover { background: linear-gradient(145deg, #0B0B0C, #151517); color: #ff7a2e; }
+    #work.is-black .btn-paper { background: var(--t-grain), linear-gradient(145deg, #1A1A1D, #0E0E10); background-size: 320px 320px, 100% 100%; background-blend-mode: soft-light, normal; color: #F4F1EC; border-color: rgba(255,255,255,0.08); }
+    #work.is-black .btn-paper:hover { background: var(--t-grain), linear-gradient(145deg, #0B0B0C, #151517); background-size: 320px 320px, 100% 100%; background-blend-mode: soft-light, normal; color: #ff7a2e; }
 
     /* Engraved pill (labels and tags) */
     .tag-engraved {
@@ -422,7 +426,8 @@
 
     /* Project cards: raised paper with contour shadows; the image sits in an engraved frame */
     #work .glow-card.card-paper {
-      background-color: transparent; background-image: linear-gradient(145deg, #FBF7F0, #ECE4D6); background-size: 100% 100%; background-blend-mode: normal;
+      background-color: transparent; background-image: var(--t-dome), var(--t-grain), linear-gradient(145deg, #FBF7F0, #ECE4D6);
+      background-size: 100% 100%, 100% 100%, 320px 320px, 100% 100%; background-blend-mode: normal, normal, multiply, normal;
       border: 1px solid rgba(255,253,248,0.85);
       box-shadow: -8px -8px 18px var(--t-hl), 8px 8px 18px var(--t-sh), inset 1px 1px 1px rgba(255,255,255,0.8);
       transition: box-shadow .3s cubic-bezier(0.22, 1, 0.36, 1), transform .3s cubic-bezier(0.22, 1, 0.36, 1), border-color .3s;
@@ -430,25 +435,28 @@
     #work .glow-card.card-paper:hover { border-color: rgba(255,95,0,0.35);
       box-shadow: -10px -10px 22px var(--t-hl), 10px 10px 24px var(--t-sh-deep), inset 1px 1px 1px rgba(255,255,255,0.8); }
     #work .glow-card.card-paper > div:first-child {
-      margin: 10px; border-radius: 1.6rem; padding: 6px; background: #EDE5D8;
+      margin: 10px; border-radius: 1.6rem; padding: 6px; background: var(--t-grain), #EDE5D8; background-size: 320px 320px, auto; background-blend-mode: multiply, normal;
       box-shadow: -4px -4px 10px var(--t-hl), 4px 4px 10px var(--t-sh), inset 1px 1px 2px rgba(255,255,255,0.7);
     }
-    #work .glow-card.card-paper > div:first-child > img { border-radius: calc(1.6rem - 6px); }
+    #work .glow-card.card-paper > div:first-child > img { border-radius: calc(1.6rem - 6px);
+      clip-path: inset(0 round calc(1.6rem - 6px)); transition: transform .7s cubic-bezier(0.22, 1, 0.36, 1), clip-path .7s cubic-bezier(0.22, 1, 0.36, 1); }
+    /* the image zooms 5%; the clip shrinks by the same amount so it never spills over the frame */
+    #work .glow-card.card-paper:hover > div:first-child > img { clip-path: inset(2.381% round calc((1.6rem - 6px) / 1.05)); }
     #work .glow-card.card-paper > div:first-child::after {
       content: ""; position: absolute; inset: 6px; border-radius: calc(1.6rem - 6px); pointer-events: none;
       box-shadow: inset 4px 4px 8px rgba(120,104,80,0.35), inset -3px -3px 7px rgba(255,253,248,0.55);
     }
-    #work.is-black .glow-card.card-paper { background-image: linear-gradient(145deg, #1A1A1D, #0F0F11); border-color: rgba(255,255,255,0.08); }
-    #work.is-black .glow-card.card-paper > div:first-child { background: #131315; }
+    #work.is-black .glow-card.card-paper { background-image: var(--t-grain), linear-gradient(145deg, #1A1A1D, #0F0F11); background-size: 320px 320px, 100% 100%; background-blend-mode: soft-light, normal; border-color: rgba(255,255,255,0.08); }
+    #work.is-black .glow-card.card-paper > div:first-child { background: var(--t-grain), #131315; background-size: 320px 320px, 100% 100%; background-blend-mode: soft-light, normal; }
     /* Email / LinkedIn cards: tactile paper on cream, tactile charcoal on black
        (#contact in the selector so it outranks the Contact theme's card rule) */
-    #contact a.contact-card.btn-paper { background: linear-gradient(145deg, #FBF7F0, #EAE2D5); border-color: rgba(255,253,248,0.8);
+    #contact a.contact-card.btn-paper { background: var(--t-dome), var(--t-grain), linear-gradient(145deg, #FBF7F0, #EAE2D5); background-size: 100% 100%, 100% 100%, 320px 320px, 100% 100%; background-blend-mode: normal, normal, multiply, normal; border-color: rgba(255,253,248,0.8);
       box-shadow: -5px -5px 11px var(--t-hl), 5px 5px 11px var(--t-sh), inset 1px 1px 1px rgba(255,255,255,0.85); }
-    #contact a.contact-card.btn-paper:hover { background: linear-gradient(145deg, #E6DDCD, #F1EADF); border-color: rgba(207,196,174,0.55);
+    #contact a.contact-card.btn-paper:hover { background: var(--t-grain), linear-gradient(145deg, #E6DDCD, #F1EADF); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal; border-color: rgba(207,196,174,0.55);
       box-shadow: inset 4px 4px 9px var(--t-sh), inset -4px -4px 9px var(--t-hl); }
-    #contact.is-black a.contact-card.btn-paper { background: linear-gradient(145deg, #1A1A1D, #0E0E10); border-color: rgba(255,255,255,0.08);
+    #contact.is-black a.contact-card.btn-paper { background: var(--t-grain), linear-gradient(145deg, #1A1A1D, #0E0E10); background-size: 320px 320px, 100% 100%; background-blend-mode: soft-light, normal; border-color: rgba(255,255,255,0.08);
       box-shadow: -5px -5px 11px var(--t-hl), 5px 5px 11px var(--t-sh), inset 1px 1px 1px rgba(255,255,255,0.05); }
-    #contact.is-black a.contact-card.btn-paper:hover { background: linear-gradient(145deg, #0B0B0C, #151517);
+    #contact.is-black a.contact-card.btn-paper:hover { background: var(--t-grain), linear-gradient(145deg, #0B0B0C, #151517); background-size: 320px 320px, 100% 100%; background-blend-mode: soft-light, normal;
       box-shadow: inset 4px 4px 9px var(--t-sh), inset -4px -4px 9px var(--t-hl); }
     #work.is-black .tag-engraved { background: linear-gradient(145deg, #0F0F11, #19191C) !important; border-color: rgba(255,255,255,0.06) !important; color: #B9B5AE; }
     /* The end of the Work section turns black together with Contact */
@@ -760,15 +768,9 @@
     <div class="max-w-6xl mx-auto px-6 w-full relative z-10 top-0 md:top-10 flex flex-col md:flex-row items-center gap-20">
       <div class="hero-copy max-w-4xl" data-wc-clear>
 
-        <!-- Role capsules -->
-        <ul class="flex flex-wrap gap-2" aria-label="Roles">
-          <li class="tag-engraved rounded-full border border-[#262422]/15 bg-[#F5EFE6]/70 backdrop-blur-sm px-4 py-1.5 text-sm font-medium text-[#262422]">UX Designer</li>
-          <li class="tag-engraved rounded-full border border-[#262422]/15 bg-[#F5EFE6]/70 backdrop-blur-sm px-4 py-1.5 text-sm font-medium text-[#262422]">Product Designer</li>
-          <li class="tag-engraved rounded-full border border-[#262422]/15 bg-[#F5EFE6]/70 backdrop-blur-sm px-4 py-1.5 text-sm font-medium text-[#262422]">Service Designer</li>
-        </ul>
 
         <!-- Emphasized Name with 70% White Transparency -->
-        <h1 class="mt-[1.618rem] text-6xl lg:text-[clamp(3.5rem,8.2vh,4.5rem)] font-extrabold leading-[1.05] tracking-tight font-['Google_Sans'] text-[#262422]">
+        <h1 class="text-6xl lg:text-[clamp(3.5rem,8.2vh,4.5rem)] font-extrabold leading-[1.05] tracking-tight font-['Google_Sans'] text-[#262422]">
           Hello,<br>I'm Ganesh<span class="text-[#ff5f00]">.</span>
         </h1>
         
@@ -857,10 +859,6 @@
             <img src="assets/home/maharera-card.webp" alt="Redesigned MahaRERA website on a laptop and a phone" class="w-full h-full object-cover group-hover:scale-105 transition duration-700">
           </div>
           <div class="md:w-[45%] p-8 md:p-14 flex flex-col justify-center">
-            <div class="flex gap-2 flex-wrap mb-6">
-              <span class="tag-engraved px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-xs font-bold rounded-full uppercase tracking-wide">Gov. Tech</span>
-              <span class="tag-engraved px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-xs font-bold rounded-full uppercase tracking-wide">Web Design</span>
-            </div>
             <h3 class="text-3xl md:text-4xl font-bold mb-4 font-['Google_Sans'] text-ink group-hover:text-[#ff5f00] transition-colors">MahaRERA Portal</h3>
             <p class="text-zinc-600 font-medium text-base leading-relaxed mb-8">Redesign of a complex, fragmented government template into a unified, accessible, and citizen-first transparency platform used by millions across the state.</p>
             <div class="inline-flex items-center gap-2 text-[#ff5f00] font-bold text-lg">
@@ -886,10 +884,6 @@
             <img src="assets/home/imagine-as-you-read-card.webp" alt="Imagine As You Read, an AI-powered reading companion, shown on five phone screens: welcome, library, book details, reading mode and AR mode" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
           </div>
           <div class="p-8 flex flex-col flex-1">
-            <div class="flex gap-2 flex-wrap mb-4">
-              <span class="tag-engraved px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">UX Research</span>
-              <span class="tag-engraved px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">Mobile App</span>
-            </div>
             <h3 class="text-xl font-bold mb-3 font-['Google_Sans'] group-hover:text-[#ff5f00] transition-colors">Imagine As You Read</h3>
             <p class="text-zinc-600 font-medium text-sm leading-relaxed mb-6 flex-1">A research-led exploration of reading habits and experiences in the modern era, integrating AI for immersive storytelling.</p>
             <div class="inline-flex items-center gap-2 text-[#ff5f00] font-bold text-sm">Read Case Study <span class="group-hover:translate-x-1 transition-transform">→</span></div>
@@ -902,10 +896,6 @@
             <img src="assets/home/thumb-xp-sarthi.webp" alt="Traveller pointing a phone at an ancient temple while XP Sarthi overlays its history in AR" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
           </div>
           <div class="p-8 flex flex-col flex-1">
-            <div class="flex gap-2 flex-wrap mb-4">
-              <span class="tag-engraved px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">AI</span>
-              <span class="tag-engraved px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">AR / Travel</span>
-            </div>
             <h3 class="text-xl font-bold mb-3 font-['Google_Sans'] group-hover:text-[#ff5f00] transition-colors">XP Sarthi</h3>
             <p class="text-zinc-600 font-medium text-sm leading-relaxed mb-6 flex-1">An AI-powered AR travel companion that brings destinations to life with personalised recommendations, real-time storytelling, and historical insights.</p>
             <div class="inline-flex items-center gap-2 text-[#ff5f00] font-bold text-sm">Read Case Study <span class="group-hover:translate-x-1 transition-transform">→</span></div>
@@ -921,10 +911,6 @@
             </div>
           </div>
           <div class="p-8 flex flex-col flex-1">
-            <div class="flex gap-2 flex-wrap mb-4">
-              <span class="tag-engraved px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">Mobile App</span>
-              <span class="tag-engraved px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">Wellness</span>
-            </div>
             <h3 class="text-xl font-bold mb-3 font-['Google_Sans']">ZenSphere</h3>
             <p class="text-zinc-600 font-medium text-sm leading-relaxed mb-6 flex-1">A mindful wellbeing platform designed to create personalised meditation and focus experiences through distraction-free interactions.</p>
             <span class="inline-flex items-center gap-2 text-zinc-400 font-bold text-sm">Coming Soon</span>
@@ -938,11 +924,6 @@
             <img src="assets/home/focusxr-card.webp" alt="FocusXR, a hybrid learning platform, shown on five phone screens: onboarding, role selection, student home, a live class and the teacher dashboard" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
           </div>
           <div class="p-8 flex flex-col flex-1">
-            <div class="flex gap-2 flex-wrap mb-4">
-              <span class="tag-engraved px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">Ed. Tech</span>
-              <span class="tag-engraved px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">AR/VR</span>
-              <span class="px-3 py-1 bg-[#ff5f00]/10 border border-[#ff5f00]/30 text-[#ff5f00] text-[10px] font-bold rounded-full uppercase tracking-wide">Concept</span>
-            </div>
             <h3 class="text-xl font-bold mb-3 font-['Google_Sans'] group-hover:text-[#ff5f00] transition-colors">FocusXR</h3>
             <p class="text-zinc-600 font-medium text-sm leading-relaxed mb-6 flex-1">A conceptual XR classroom that gives remote students social superpowers, like rewinding a live lecture, and shows lecturers how the room is following.</p>
             <div class="inline-flex items-center gap-2 text-[#ff5f00] font-bold text-sm">Read Case Study <span class="group-hover:translate-x-1 transition-transform">→</span></div>
