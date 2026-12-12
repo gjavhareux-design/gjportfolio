@@ -423,7 +423,7 @@
   /* reveal */
   .rv { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
   .rv.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } .rv { opacity: 1; transform: none; } }
+  /* Animations always play, whatever the device's reduce-motion setting (owner's choice). */
 
   /* responsive */
   /* 1400px and up: logo, chapter tabs centred, back button and avatar. Below: logo (with name),
@@ -734,10 +734,6 @@
       footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .cnav-wheel, .cnav-wheel.is-shown, .cnav-dot, .cnav-name text, .cnav-toast { transition-duration: .01s !important; transition-delay: 0s !important; }
-      :root { --cn-spring: cubic-bezier(.2, .8, .2, 1); --cn-bounce: cubic-bezier(.2, .8, .2, 1); }
-    }
   </style>
 </head>
 <body>
@@ -1509,7 +1505,7 @@
     };
 
     const NS = 'http://www.w3.org/2000/svg';
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    const reduce = { matches: false };   /* animations always play */
     const svgEl = (tag, attrs = {}, parent) => {
       const e = document.createElementNS(NS, tag);
       for (const k in attrs) e.setAttribute(k, attrs[k]);
