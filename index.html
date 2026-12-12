@@ -449,19 +449,18 @@
                   inset 3px 3px 6px rgba(255,255,255,0.75), inset -6px -6px 12px rgba(150,128,96,0.15); }
     #work.is-black .glow-card.card-paper:hover { box-shadow: var(--t-raise-lg); }
     /* Image well: a window cut through the card's paper with the image lying beneath it.
-       The cut edge throws a soft shadow onto the image along the top and left, and the paper's
-       thickness catches the light along the bottom and right. */
+       The cut edge throws a soft shadow onto the image along the top and left; the bottom and
+       right edges stay unlit. */
     #work .glow-card.card-paper > div:first-child { margin: 12px; border-radius: 1.5rem; padding: 0; background: #D8CFC0; }
     #work .glow-card.card-paper > div:first-child > img { border-radius: inherit; }
     #work .glow-card.card-paper > div:first-child::after {
       content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-      box-shadow: inset 8px 8px 16px rgba(45,32,15,0.42), inset 2px 2px 3px rgba(45,32,15,0.4),
-                  inset -2px -2px 2px rgba(255,253,248,0.85), inset -5px -5px 10px rgba(255,253,248,0.25);
+      box-shadow: inset 8px 8px 16px rgba(45,32,15,0.42), inset 2px 2px 3px rgba(45,32,15,0.4);
     }
     #work.is-black .glow-card.card-paper { background-image: var(--t-grain), var(--t-surface); background-size: 320px 320px, 100% 100%; background-blend-mode: soft-light, normal; border-color: transparent; box-shadow: var(--t-raise-lg); }
     #work.is-black .glow-card.card-paper > div:first-child { background: #060606; }
     #work.is-black .glow-card.card-paper > div:first-child::after {
-      box-shadow: inset 8px 8px 16px rgba(0,0,0,0.85), inset 2px 2px 3px rgba(0,0,0,0.8), inset -2px -2px 2px rgba(255,255,255,0.12); }
+      box-shadow: inset 8px 8px 16px rgba(0,0,0,0.85), inset 2px 2px 3px rgba(0,0,0,0.8); }
     /* Email / LinkedIn cards: tactile paper on cream, tactile charcoal on black
        (#contact in the selector so it outranks the Contact theme's card rule) */
     #contact a.contact-card.btn-paper { background: var(--t-grain), var(--t-surface); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal; border-color: transparent;
