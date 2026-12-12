@@ -421,6 +421,11 @@
     .btn-tactile:active { background: var(--t-grain), linear-gradient(145deg, #C94600, #E35F12); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal;
       box-shadow: 0 0 0 4px rgba(207,196,174,0.6), inset 5px 5px 11px #8A3300, inset -3px -3px 7px #F27A33; transform: translateY(2px) scale(0.972); }
 
+    /* On the black screen: no light glow or cream ring around the orange button, only a dark shadow */
+    #contact.is-black .btn-tactile { box-shadow: 8px 8px 18px rgba(0,0,0,0.75), inset 1px 1px 0 rgba(255,200,160,0.6), inset -1px -1px 0 rgba(150,50,0,0.3); }
+    #contact.is-black .btn-tactile:hover { box-shadow: inset 4px 4px 9px #A63D00, inset -3px -3px 7px #FF8F4D; }
+    #contact.is-black .btn-tactile:active { box-shadow: inset 5px 5px 11px #8A3300, inset -3px -3px 7px #F27A33; }
+
     /* Secondary button / interactive card: raised paper that recesses on hover */
     .btn-paper {
       background: var(--t-grain), var(--t-surface); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal; color: #262422;
