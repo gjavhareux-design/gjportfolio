@@ -359,17 +359,103 @@
     #contact .contact-form input::placeholder, #contact .contact-form textarea::placeholder { color: var(--c-placeholder); }
     #contact .contact-form input:focus, #contact .contact-form textarea:focus { border-color: #ff5f00; }
     /* Project cards: a clear outline (orange on hover; lighter on black) */
-    #work .glow-card.card-paper { border: 2px solid rgba(38,36,34,0.14); }   /* 2px: stays visible after display scaling rounds it */
-    #work .glow-card.card-paper:hover { border-color: rgba(255,95,0,0.55); }
-    #work.is-black .glow-card.card-paper { border-color: rgba(255,255,255,0.22); }
-    #work.is-black .glow-card.card-paper:hover { border-color: rgba(255,95,0,0.7); }
+
+    /* =====================================================================================
+       Tactile paper style (from the reference design): raised paper that presses into the
+       page on hover, engraved pills and frames, and one paper grain across every section.
+       Colours are this site's own; only the treatment is borrowed.
+       ===================================================================================== */
+    :root { --t-hl: #FFFDF8; --t-sh: #CFC4AE; --t-sh-deep: #BCB099; }
+    #work.is-black, #contact.is-black, .site-footer.is-black { --t-hl: rgba(255,255,255,0.06); --t-sh: rgba(0,0,0,0.85); --t-sh-deep: #000; }
+
+    /* One paper grain for Work, Contact and the footer: the hero's cold-press recipe, multiplied
+       into the cream; on the black screen the same grain is screened in as faint light fibres */
+    #work, #contact, .site-footer { isolation: isolate; }
+    #work::before, #contact::before, .site-footer::before {
+      content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23FFFFFF' surfaceScale='1.35'%3E%3CfeDistantLight azimuth='45' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23p%29' opacity='0.34'/%3E%3C/svg%3E");
+      background-size: 320px 320px; mix-blend-mode: multiply; opacity: 0.9; transition: opacity 1.2s ease;
+    }
+    #work.is-black::before, #contact.is-black::before, .site-footer.is-black::before { mix-blend-mode: screen; opacity: 0.09; }
+    #work > div, .site-footer > div { position: relative; z-index: 1; }
+    .site-footer { position: relative; }
+
+    /* Primary button: raised orange that presses into the paper on hover, deeper on click */
+    .btn-tactile {
+      background: linear-gradient(145deg, #FF7A2E, #E85600); color: #fff;
+      border: 1px solid rgba(255, 170, 120, 0.45);
+      box-shadow: -5px -5px 11px var(--t-hl), 5px 5px 12px var(--t-sh-deep), inset 1px 1px 2px rgba(255,255,255,0.28);
+      transition: box-shadow .2s cubic-bezier(0.22, 1, 0.36, 1), background .2s ease, transform .18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-tactile:hover {
+      background: linear-gradient(145deg, #E04F00, #F26A1B);
+      box-shadow: 0 0 0 3px rgba(207,196,174,0.55), -2px -2px 6px var(--t-hl), 2px 2px 6px var(--t-sh),
+                  inset 4px 4px 9px #A63D00, inset -3px -3px 7px #FF8F4D;
+      transform: translateY(1px) scale(0.985);
+    }
+    .btn-tactile:active { background: linear-gradient(145deg, #C94600, #E35F12);
+      box-shadow: 0 0 0 4px rgba(207,196,174,0.6), inset 5px 5px 11px #8A3300, inset -3px -3px 7px #F27A33; transform: translateY(2px) scale(0.972); }
+
+    /* Secondary button / interactive card: raised paper that recesses on hover */
+    .btn-paper {
+      background: linear-gradient(145deg, #FBF7F0, #EAE2D5); color: #262422;
+      border: 1px solid rgba(255,253,248,0.8);
+      box-shadow: -5px -5px 11px var(--t-hl), 5px 5px 11px var(--t-sh), inset 1px 1px 1px rgba(255,255,255,0.85);
+      transition: box-shadow .2s cubic-bezier(0.22, 1, 0.36, 1), background .2s ease, transform .18s cubic-bezier(0.22, 1, 0.36, 1), color .2s ease, border-color .2s;
+    }
+    .btn-paper:hover {
+      background: linear-gradient(145deg, #E6DDCD, #F1EADF); color: #ff5f00; border-color: rgba(207,196,174,0.55);
+      box-shadow: inset 4px 4px 9px var(--t-sh), inset -4px -4px 9px var(--t-hl);
+      transform: translateY(1px) scale(0.988);
+    }
+    .btn-paper:active { background: linear-gradient(145deg, #DCD2C0, #E8DFD0);
+      box-shadow: inset 6px 6px 12px var(--t-sh-deep), inset -4px -4px 9px var(--t-hl); transform: translateY(2px) scale(0.975); }
+    #work.is-black .btn-paper { background: linear-gradient(145deg, #1A1A1D, #0E0E10); color: #F4F1EC; border-color: rgba(255,255,255,0.08); }
+    #work.is-black .btn-paper:hover { background: linear-gradient(145deg, #0B0B0C, #151517); color: #ff7a2e; }
+
+    /* Engraved pill (labels and tags) */
+    .tag-engraved {
+      background: linear-gradient(145deg, #E9E1D3, #F4EEE4) !important; border: 1px solid rgba(255,253,248,0.7) !important;
+      box-shadow: inset 2px 2px 5px var(--t-sh), inset -2px -2px 5px var(--t-hl);
+      -webkit-backdrop-filter: none; backdrop-filter: none;
+    }
+
+    /* Project cards: raised paper with contour shadows; the image sits in an engraved frame */
+    #work .glow-card.card-paper {
+      background-color: transparent; background-image: linear-gradient(145deg, #FBF7F0, #ECE4D6);
+      border: 1px solid rgba(255,253,248,0.85);
+      box-shadow: -8px -8px 18px var(--t-hl), 8px 8px 18px var(--t-sh), inset 1px 1px 1px rgba(255,255,255,0.8);
+      transition: box-shadow .3s cubic-bezier(0.22, 1, 0.36, 1), transform .3s cubic-bezier(0.22, 1, 0.36, 1), border-color .3s;
+    }
+    #work .glow-card.card-paper:hover { border-color: rgba(255,95,0,0.35);
+      box-shadow: -10px -10px 22px var(--t-hl), 10px 10px 24px var(--t-sh-deep), inset 1px 1px 1px rgba(255,255,255,0.8); }
+    #work .glow-card.card-paper > div:first-child {
+      margin: 10px; border-radius: 1.6rem; padding: 6px; background: #EDE5D8;
+      box-shadow: -4px -4px 10px var(--t-hl), 4px 4px 10px var(--t-sh), inset 1px 1px 2px rgba(255,255,255,0.7);
+    }
+    #work .glow-card.card-paper > div:first-child > img { border-radius: calc(1.6rem - 6px); }
+    #work .glow-card.card-paper > div:first-child::after {
+      content: ""; position: absolute; inset: 6px; border-radius: calc(1.6rem - 6px); pointer-events: none;
+      box-shadow: inset 4px 4px 8px rgba(120,104,80,0.35), inset -3px -3px 7px rgba(255,253,248,0.55);
+    }
+    #work.is-black .glow-card.card-paper { background-image: linear-gradient(145deg, #1A1A1D, #0F0F11); border-color: rgba(255,255,255,0.08); }
+    #work.is-black .glow-card.card-paper > div:first-child { background: #131315; }
+    /* Email / LinkedIn cards: tactile paper on cream, tactile charcoal on black
+       (#contact in the selector so it outranks the Contact theme's card rule) */
+    #contact a.contact-card.btn-paper { background: linear-gradient(145deg, #FBF7F0, #EAE2D5); border-color: rgba(255,253,248,0.8);
+      box-shadow: -5px -5px 11px var(--t-hl), 5px 5px 11px var(--t-sh), inset 1px 1px 1px rgba(255,255,255,0.85); }
+    #contact a.contact-card.btn-paper:hover { background: linear-gradient(145deg, #E6DDCD, #F1EADF); border-color: rgba(207,196,174,0.55);
+      box-shadow: inset 4px 4px 9px var(--t-sh), inset -4px -4px 9px var(--t-hl); }
+    #contact.is-black a.contact-card.btn-paper { background: linear-gradient(145deg, #1A1A1D, #0E0E10); border-color: rgba(255,255,255,0.08);
+      box-shadow: -5px -5px 11px var(--t-hl), 5px 5px 11px var(--t-sh), inset 1px 1px 1px rgba(255,255,255,0.05); }
+    #contact.is-black a.contact-card.btn-paper:hover { background: linear-gradient(145deg, #0B0B0C, #151517);
+      box-shadow: inset 4px 4px 9px var(--t-sh), inset -4px -4px 9px var(--t-hl); }
+    #work.is-black .tag-engraved { background: linear-gradient(145deg, #0F0F11, #19191C) !important; border-color: rgba(255,255,255,0.06) !important; color: #B9B5AE; }
     /* The end of the Work section turns black together with Contact */
     #work { transition: background-color 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
     #work.is-black { background-color: #000 !important; }
     #work :is(h2, h3):not(.glow-card *) { transition: color 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
     #work.is-black :is(h2, h3):not(.glow-card *) { color: #F4F1EC; }
-    #work.is-black #explore-all { background: #121214; border-color: rgba(255,255,255,0.14); color: #F4F1EC; }
-    #explore-all { transition: background-color 1.2s cubic-bezier(0.22, 1, 0.36, 1), border-color .3s, color 1.2s; }
     /* Contact and the footer together fill exactly one screen (footer height is measured in JS) */
     #contact { min-height: calc(100svh - var(--footer-h, 0px)); margin-top: -1px; }   /* -1px: no seam against Work */
     /* Footer: same paper colour as Contact, turning black with it */
@@ -676,9 +762,9 @@
 
         <!-- Role capsules -->
         <ul class="flex flex-wrap gap-2" aria-label="Roles">
-          <li class="rounded-full border border-[#262422]/15 bg-[#F5EFE6]/70 backdrop-blur-sm px-4 py-1.5 text-sm font-medium text-[#262422]">UX Designer</li>
-          <li class="rounded-full border border-[#262422]/15 bg-[#F5EFE6]/70 backdrop-blur-sm px-4 py-1.5 text-sm font-medium text-[#262422]">Product Designer</li>
-          <li class="rounded-full border border-[#262422]/15 bg-[#F5EFE6]/70 backdrop-blur-sm px-4 py-1.5 text-sm font-medium text-[#262422]">Service Designer</li>
+          <li class="tag-engraved rounded-full border border-[#262422]/15 bg-[#F5EFE6]/70 backdrop-blur-sm px-4 py-1.5 text-sm font-medium text-[#262422]">UX Designer</li>
+          <li class="tag-engraved rounded-full border border-[#262422]/15 bg-[#F5EFE6]/70 backdrop-blur-sm px-4 py-1.5 text-sm font-medium text-[#262422]">Product Designer</li>
+          <li class="tag-engraved rounded-full border border-[#262422]/15 bg-[#F5EFE6]/70 backdrop-blur-sm px-4 py-1.5 text-sm font-medium text-[#262422]">Service Designer</li>
         </ul>
 
         <!-- Emphasized Name with 70% White Transparency -->
@@ -697,7 +783,7 @@
         </p>
         
         <div class="mt-[2.618rem]">
-          <a href="#work" class="inline-flex items-center gap-3 bg-[#ff5f00] text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-[#e65500] hover:-translate-y-1 transition-all duration-300 shadow-xl shadow-[#ff5f00]/30 group">
+          <a href="#work" class="btn-tactile inline-flex items-center gap-3 text-white px-8 py-4 rounded-full font-bold text-lg group">
             View Case Studies <svg class="svg-icon group-hover:translate-y-1 transition-transform" viewBox="0 0 384 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z"/></svg>
           </a>
         </div>
@@ -726,8 +812,8 @@
                 <button type="button" role="radio" class="wc-swatch" data-wc-brush="ochre" aria-checked="false" aria-label="Warm ochre" title="Warm ochre" style="--sw:#DC9B6A"></button>
                 <button type="button" role="radio" class="wc-swatch wc-swatch-water" data-wc-brush="water" aria-checked="false" aria-label="Clear water (blends and lifts paint)" title="Clear water" style="--sw:#cfe0ea"></button>
               </div>
-              <button type="button" id="wc-drop" class="wc-chip">Drop pigment</button>
-              <button type="button" id="wc-reset" class="wc-chip">Reset</button>
+              <button type="button" id="wc-drop" class="wc-chip btn-paper">Drop pigment</button>
+              <button type="button" id="wc-reset" class="wc-chip btn-paper">Reset</button>
             </div>
           </div>
         </div>
@@ -772,8 +858,8 @@
           </div>
           <div class="md:w-[45%] p-8 md:p-14 flex flex-col justify-center">
             <div class="flex gap-2 flex-wrap mb-6">
-              <span class="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-xs font-bold rounded-full uppercase tracking-wide">Gov. Tech</span>
-              <span class="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-xs font-bold rounded-full uppercase tracking-wide">Web Design</span>
+              <span class="tag-engraved px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-xs font-bold rounded-full uppercase tracking-wide">Gov. Tech</span>
+              <span class="tag-engraved px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-xs font-bold rounded-full uppercase tracking-wide">Web Design</span>
             </div>
             <h3 class="text-3xl md:text-4xl font-bold mb-4 font-['Google_Sans'] text-ink group-hover:text-[#ff5f00] transition-colors">MahaRERA Portal</h3>
             <p class="text-zinc-600 font-medium text-base leading-relaxed mb-8">Redesign of a complex, fragmented government template into a unified, accessible, and citizen-first transparency platform used by millions across the state.</p>
@@ -801,8 +887,8 @@
           </div>
           <div class="p-8 flex flex-col flex-1">
             <div class="flex gap-2 flex-wrap mb-4">
-              <span class="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">UX Research</span>
-              <span class="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">Mobile App</span>
+              <span class="tag-engraved px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">UX Research</span>
+              <span class="tag-engraved px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">Mobile App</span>
             </div>
             <h3 class="text-xl font-bold mb-3 font-['Google_Sans'] group-hover:text-[#ff5f00] transition-colors">Imagine As You Read</h3>
             <p class="text-zinc-600 font-medium text-sm leading-relaxed mb-6 flex-1">A research-led exploration of reading habits and experiences in the modern era, integrating AI for immersive storytelling.</p>
@@ -817,8 +903,8 @@
           </div>
           <div class="p-8 flex flex-col flex-1">
             <div class="flex gap-2 flex-wrap mb-4">
-              <span class="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">AI</span>
-              <span class="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">AR / Travel</span>
+              <span class="tag-engraved px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">AI</span>
+              <span class="tag-engraved px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">AR / Travel</span>
             </div>
             <h3 class="text-xl font-bold mb-3 font-['Google_Sans'] group-hover:text-[#ff5f00] transition-colors">XP Sarthi</h3>
             <p class="text-zinc-600 font-medium text-sm leading-relaxed mb-6 flex-1">An AI-powered AR travel companion that brings destinations to life with personalised recommendations, real-time storytelling, and historical insights.</p>
@@ -836,8 +922,8 @@
           </div>
           <div class="p-8 flex flex-col flex-1">
             <div class="flex gap-2 flex-wrap mb-4">
-              <span class="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">Mobile App</span>
-              <span class="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">Wellness</span>
+              <span class="tag-engraved px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">Mobile App</span>
+              <span class="tag-engraved px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">Wellness</span>
             </div>
             <h3 class="text-xl font-bold mb-3 font-['Google_Sans']">ZenSphere</h3>
             <p class="text-zinc-600 font-medium text-sm leading-relaxed mb-6 flex-1">A mindful wellbeing platform designed to create personalised meditation and focus experiences through distraction-free interactions.</p>
@@ -853,8 +939,8 @@
           </div>
           <div class="p-8 flex flex-col flex-1">
             <div class="flex gap-2 flex-wrap mb-4">
-              <span class="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">Ed. Tech</span>
-              <span class="px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">AR/VR</span>
+              <span class="tag-engraved px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">Ed. Tech</span>
+              <span class="tag-engraved px-3 py-1 bg-white border border-zinc-200 text-zinc-600 text-[10px] font-bold rounded-full uppercase tracking-wide">AR/VR</span>
               <span class="px-3 py-1 bg-[#ff5f00]/10 border border-[#ff5f00]/30 text-[#ff5f00] text-[10px] font-bold rounded-full uppercase tracking-wide">Concept</span>
             </div>
             <h3 class="text-xl font-bold mb-3 font-['Google_Sans'] group-hover:text-[#ff5f00] transition-colors">FocusXR</h3>
@@ -865,7 +951,7 @@
       </div>
       
       <div class="mt-16 text-center">
-        <a href="projects/otherworks-gallery/" id="explore-all" class="inline-flex items-center justify-center gap-3 px-8 py-4 bg-white border border-zinc-200 rounded-full text-ink font-bold hover:border-[#ff5f00] hover:text-[#ff5f00] hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+        <a href="projects/otherworks-gallery/" id="explore-all" class="btn-paper inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full text-ink font-bold">
           Explore All Projects <svg class="svg-icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></svg>
         </a>
       </div>
@@ -882,7 +968,7 @@
         <p class="c-text mt-3 text-base md:text-lg font-medium leading-relaxed max-w-md">Open to collaboration.</p>
         
         <div class="mt-[2.625rem] flex flex-col gap-4 max-w-md">
-          <a href="mailto:gjavhare.ux@gmail.com" class="glow-card contact-card relative flex items-center gap-4 px-4 py-3.5 border rounded-2xl group">
+          <a href="mailto:gjavhare.ux@gmail.com" class="glow-card contact-card btn-paper relative flex items-center gap-4 px-4 py-3.5 border rounded-2xl group">
             <div class="c-icon w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold">@</div>
             <div class="flex-1">
               <div class="c-muted text-xs font-bold uppercase tracking-wider mb-0.5">Email</div>
@@ -891,7 +977,7 @@
             <svg class="svg-icon c-muted c-arrow group-hover:-rotate-45 transition-transform" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></svg>
           </a>
 
-          <a href="https://www.linkedin.com/in/gjuxdesigner" target="_blank" class="glow-card contact-card relative flex items-center gap-4 px-4 py-3.5 border rounded-2xl group">
+          <a href="https://www.linkedin.com/in/gjuxdesigner" target="_blank" class="glow-card contact-card btn-paper relative flex items-center gap-4 px-4 py-3.5 border rounded-2xl group">
             <div class="c-icon w-10 h-10 rounded-xl flex items-center justify-center text-lg font-bold">in</div>
             <div class="flex-1">
               <div class="c-muted text-xs font-bold uppercase tracking-wider mb-0.5">LinkedIn</div>
@@ -934,7 +1020,7 @@
           <textarea id="field-message" name="message" required rows="3" class="w-full px-4 py-2.5 rounded-xl border outline-none font-medium resize-none" placeholder="Tell me about your project..."></textarea>
         </div>
         
-        <button type="submit" id="form-submit-btn" class="w-full bg-[#ff5f00] text-white font-bold py-3 rounded-xl hover:bg-[#e65500] hover:-translate-y-1 transition-all duration-300 shadow-lg shadow-[#ff5f00]/20 flex items-center justify-center gap-2">
+        <button type="submit" id="form-submit-btn" class="btn-tactile w-full text-white font-bold py-3 rounded-xl flex items-center justify-center gap-2">
           Send Message <svg class="svg-icon btn-arrow transition-transform duration-300" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></svg>
         </button>
       </form>
