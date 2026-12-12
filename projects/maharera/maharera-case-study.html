@@ -163,7 +163,8 @@
   .caption { font-size: 14px; color: var(--muted); margin-top: 14px; }
 
   /* Paper fold between sections (the homepage's crease: lit upper face, bright crest, soft shade) */
-  .fold { height: 36px; margin: 48px 0 0; border: 0;
+  /* full-bleed: the crease runs across the whole screen, not just the column */
+  .fold { height: 36px; margin: 48px 0 0 calc(50% - 50vw); width: 100vw; border: 0;
           background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.22) 30%, rgba(255,255,255,0.5) 47%,
             rgba(176,160,134,0.18) 53%, rgba(176,160,134,0.07) 72%, rgba(176,160,134,0) 100%); }
 
