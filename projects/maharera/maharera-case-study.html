@@ -42,8 +42,7 @@
     --mr-indigo: #4B469C;            /* MahaRERA brand, used only for MahaRERA content */
     --mr-coral: #FE5858;
     --good: #2F7D4F; --bad: #C2410C;
-    --col: 720px;                    /* reading column */
-    --wide: 920px;                   /* pictures and wide cards */
+    --gutter: clamp(24px, 5vw, 96px); /* side margin: the page runs edge to edge inside it */
     --t-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23FFFFFF' surfaceScale='1.35'%3E%3CfeDistantLight azimuth='45' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23p%29' opacity='0.34'/%3E%3C/svg%3E");
     --t-surface: linear-gradient(145deg, #FAF6F0 0%, #F5EFE6 60%, #F1EBE1 100%);
     --t-hl: #FFFDF8; --t-sh: #CFC4AE;
@@ -77,18 +76,23 @@
   ul, ol { margin: 0; padding-left: 1.2em; }
   li { margin-bottom: .4em; }
   strong { color: var(--title); font-weight: 600; }
+  /* Body text is justified, edge to edge */
+  main p, main li, .f-text { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
+  .card p, .card li, .win-txt p, .win-txt li, .pcard p { hyphens: manual; -webkit-hyphens: manual; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .skip { position: absolute; left: -999px; top: 8px; z-index: 300; background: #fff; padding: 8px 14px; border-radius: 8px; }
   .skip:focus { left: 8px; }
   :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
-  .col  { max-width: calc(var(--col) + 48px);  margin: 0 auto; padding: 0 24px; }
-  .wide { max-width: calc(var(--wide) + 48px); margin: 0 auto; padding: 0 24px; }
+  /* Full width on laptop, iPad and desktop: content runs to the gutter on both sides */
+  .col, .wide { max-width: none; margin: 0; padding: 0 var(--gutter); }
+  /* Desktop: leave room on the right for the chapter wheel peeking in from the edge */
+  @media (min-width: 1024px) { .col, .wide { padding-right: calc(var(--gutter) + 72px); } }
 
   /* ---------- Header: the homepage's light glass pill, with the case-study tabs in the middle ---------- */
   .glass-nav {
     position: fixed; top: 24px; left: 0; right: 0; margin: 0 auto; z-index: 90;
-    width: calc(100% - 2rem); max-width: 1040px; height: 64px; border-radius: 999px;
+    width: calc(100% - 2 * var(--gutter)); height: 64px; border-radius: 999px;
     display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 12px 0 16px;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     background-color: rgba(255,255,255,0.55);
@@ -145,7 +149,7 @@
   .eyebrow i { width: 4px; height: 4px; border-radius: 50%; background: var(--muted); }
   .intro h1 { font-size: clamp(36px, 5vw, 52px); font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 22px; }
   .intro h1 .dot { color: var(--accent); }
-  .intro .lede { font-size: 19px; color: var(--text); max-width: 680px; }
+  .intro .lede { font-size: 19px; color: var(--text); }
   .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
   .pill { font-size: 13px; font-weight: 600; color: #5C5650; padding: 6px 14px; border-radius: 999px;
           background: linear-gradient(145deg, #E9E1D3, #F4EEE4); border: 1px solid rgba(255,253,248,0.7);
@@ -170,26 +174,26 @@
           background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.22) 30%, rgba(255,255,255,0.5) 47%,
             rgba(176,160,134,0.18) 53%, rgba(176,160,134,0.07) 72%, rgba(176,160,134,0) 100%); }
 
-  /* ---------- Image window: a window cut through raised paper, the picture lying beneath it ---------- */
-  .win { position: relative; margin: 32px 0 0; padding: 12px; border-radius: 28px;
-         background-image: var(--t-grain), var(--t-surface); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal;
-         box-shadow: var(--t-raise-lg); }
-  .win .well { position: relative; border-radius: 16px; overflow: hidden; background: #E9E2D6; }
+  /* ---------- Image window: a frame cut straight into the page paper, the picture lying beneath it.
+     No raised border: the page stays one continuous sheet, only the cut edge shows (shadow cast
+     along the top and left, a lit lip along the bottom and right). ---------- */
+  .win { position: relative; margin: 32px 0 0; padding: 0; background: none; box-shadow: none; }
+  .win .well { position: relative; border-radius: 18px; overflow: hidden; background: #E9E2D6;
+               box-shadow: 1px 1px 0 rgba(255,253,248,0.9), -1px -1px 0 rgba(176,160,134,0.25); }
   .win .well::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: var(--well); }
   .win .well img { width: 100%; cursor: zoom-in; }
   .win.white .well { background: #fff; }
   .win.white .well img { mix-blend-mode: multiply; }
   .win .mark { position: absolute; z-index: 2; width: 30px; height: 30px; border-radius: 8px; background: #262422; color: #F4F1EC;
                font-size: 13px; font-weight: 600; display: grid; place-items: center; box-shadow: 0 6px 14px -6px rgba(0,0,0,.5); }
-  .win figcaption { font-size: 14px; color: var(--muted); padding: 14px 8px 4px; }
+  .win figcaption { font-size: 14px; color: var(--muted); padding: 12px 2px 0; }
   .grid2, .grid3, .grid5 { display: grid; gap: 22px; }
   .grid2 { grid-template-columns: 1fr 1fr; }
   .grid3 { grid-template-columns: repeat(3, 1fr); }
   .grid5 { grid-template-columns: repeat(5, 1fr); gap: 16px; }
   .grid2 .win, .grid3 .win, .grid5 .win { margin-top: 0; }
-  .win.sm { padding: 9px; border-radius: 22px; }
-  .win.sm .well { border-radius: 13px; }
-  .win-txt { padding: 14px 8px 6px; }
+  .win.sm .well { border-radius: 14px; }
+  .win-txt { padding: 14px 2px 0; }
   .win-txt h4 { font-size: 16px; margin-bottom: 6px; }
   .win-txt p, .win-txt ul { font-size: 14.5px; margin: 0; }
   .win-txt .n { font-size: 13px; font-weight: 600; color: var(--accent); display: block; margin-bottom: 4px; }
@@ -392,13 +396,13 @@
 
   /* footer: same strip as the homepage */
   .site-footer { margin-top: 96px; }
-  .site-footer .in-f { max-width: 1152px; margin: 0 auto; padding: 0 24px; }
+  .site-footer .in-f { padding: 0 var(--gutter); }
   .f-rule { border-top: 1px solid var(--rule); }
   .f-grid { display: grid; grid-template-columns: 6fr 3fr 3fr; gap: 24px; padding: 26px 0; }
   .f-title { color: var(--title); }
   .f-name { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
   .f-name img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
-  .f-text { color: #6B655E; font-size: 14px; margin: 10px 0 0; max-width: 560px; }
+  .f-text { color: #6B655E; font-size: 14px; margin: 10px 0 0; max-width: 640px; }
   .f-muted { color: #8A847C; font-size: 12px; font-weight: 500; margin-top: 8px; }
   .f-h { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--title); }
   .f-list { list-style: none; padding: 0; margin: 10px 0 0; }
@@ -425,7 +429,7 @@
   @media (max-width: 900px) { .grid5 { grid-template-columns: repeat(3, 1fr); } .metrics { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 720px) {
     body { font-size: 16px; }
-    .glass-nav { top: 16px; }
+    .glass-nav { top: 16px; width: calc(100% - 2rem); }
     .brand-text, .nav-sep, .fluid-nav-btn { display: none; }
     .intro { padding-top: 128px; }
     .meta { grid-template-columns: 1fr 1fr; }
@@ -896,11 +900,11 @@
   </div>
   <div class="wide">
     <div class="grid5 mt">
-      <figure class="win sm sq rv"><span class="mark" style="top:16px;left:16px">01</span><div class="well"><img src="assets/UXP1.jpg" alt="Old homepage window with a pie chart and four small task icons" loading="lazy"></div><div class="win-txt"><h4>Tasks are buried</h4><p>Finding a project or filing a complaint took digging.</p></div></figure>
-      <figure class="win sm sq rv"><span class="mark" style="top:16px;left:16px">02</span><div class="well"><img src="assets/UXP2.jpg" alt="Search bar with filter chips for RERA ID, developer, location and project" loading="lazy"></div><div class="win-txt"><h4>No central search</h4><p>Projects, developers, IDs and locations each needed their own route.</p></div></figure>
-      <figure class="win sm sq rv"><span class="mark" style="top:16px;left:16px">03</span><div class="well"><img src="assets/UXP3.jpg" alt="Long blocks of text next to a few small action links" loading="lazy"></div><div class="win-txt"><h4>Too much information</h4><p>Dense legal text buried what mattered.</p></div></figure>
-      <figure class="win sm sq rv"><span class="mark" style="top:16px;left:16px">04</span><div class="well"><img src="assets/UXP4.jpg" alt="Crowded dropdown menu bar and a cramped mobile screen" loading="lazy"></div><div class="win-txt"><h4>Confusing navigation</h4><p>Unclear labels, crowded menus, scattered tools.</p></div></figure>
-      <figure class="win sm sq rv"><span class="mark" style="top:16px;left:16px">05</span><div class="well"><img src="assets/UXP5.jpg" alt="Scrolling banner and 3D chart on a small screen" loading="lazy"></div><div class="win-txt"><h4>Outdated interactions</h4><p>Moving banners, a 3D chart and no responsive layout.</p></div></figure>
+      <figure class="win sm sq rv"><span class="mark" style="top:10px;left:10px">01</span><div class="well"><img src="assets/UXP1.jpg" alt="Old homepage window with a pie chart and four small task icons" loading="lazy"></div><div class="win-txt"><h4>Tasks are buried</h4><p>Finding a project or filing a complaint took digging.</p></div></figure>
+      <figure class="win sm sq rv"><span class="mark" style="top:10px;left:10px">02</span><div class="well"><img src="assets/UXP2.jpg" alt="Search bar with filter chips for RERA ID, developer, location and project" loading="lazy"></div><div class="win-txt"><h4>No central search</h4><p>Projects, developers, IDs and locations each needed their own route.</p></div></figure>
+      <figure class="win sm sq rv"><span class="mark" style="top:10px;left:10px">03</span><div class="well"><img src="assets/UXP3.jpg" alt="Long blocks of text next to a few small action links" loading="lazy"></div><div class="win-txt"><h4>Too much information</h4><p>Dense legal text buried what mattered.</p></div></figure>
+      <figure class="win sm sq rv"><span class="mark" style="top:10px;left:10px">04</span><div class="well"><img src="assets/UXP4.jpg" alt="Crowded dropdown menu bar and a cramped mobile screen" loading="lazy"></div><div class="win-txt"><h4>Confusing navigation</h4><p>Unclear labels, crowded menus, scattered tools.</p></div></figure>
+      <figure class="win sm sq rv"><span class="mark" style="top:10px;left:10px">05</span><div class="well"><img src="assets/UXP5.jpg" alt="Scrolling banner and 3D chart on a small screen" loading="lazy"></div><div class="win-txt"><h4>Outdated interactions</h4><p>Moving banners, a 3D chart and no responsive layout.</p></div></figure>
     </div>
   </div>
 
