@@ -375,18 +375,22 @@
          shadow to the bottom right and a white glow to the top left, with a hairline rim
          (lit top-left edge, faint shaded bottom-right edge) instead of a heavy bevel. */
       --t-surface: linear-gradient(145deg, #FAF6F0 0%, #F5EFE6 60%, #F1EBE1 100%);
-      --t-raise: 10px 10px 22px rgba(176,160,134,0.42), -10px -10px 22px rgba(255,255,255,0.92),
+      --t-raise: 4px 4px 9px rgba(176,160,134,0.24), 14px 14px 38px rgba(176,160,134,0.16),
+                 -4px -4px 9px rgba(255,255,255,0.65), -14px -14px 38px rgba(255,255,255,0.4),
                  inset 1px 1px 0 rgba(255,255,255,0.9), inset -1px -1px 0 rgba(176,160,134,0.18);
-      --t-raise-lg: 18px 18px 40px rgba(176,160,134,0.38), -16px -16px 36px rgba(255,255,255,0.92),
+      --t-raise-lg: 6px 6px 14px rgba(176,160,134,0.22), 24px 24px 64px rgba(176,160,134,0.15),
+                    -6px -6px 14px rgba(255,255,255,0.65), -22px -22px 58px rgba(255,255,255,0.4),
                     inset 1.5px 1.5px 0 rgba(255,255,255,0.9), inset -1.5px -1.5px 0 rgba(176,160,134,0.16);
       /* Dimmed inner depth for pressed states and the image windows */
       --t-press: inset 4px 4px 10px rgba(176,160,134,0.42), inset -4px -4px 10px rgba(255,255,255,0.85);
       --t-press-deep: inset 6px 6px 13px rgba(176,160,134,0.5), inset -4px -4px 10px rgba(255,255,255,0.85); }
     #work.is-black, #contact.is-black, .site-footer.is-black { --t-hl: rgba(255,255,255,0.06); --t-sh: rgba(0,0,0,0.85); --t-sh-deep: #000;
       --t-surface: linear-gradient(145deg, #1C1C1F 0%, #161618 60%, #121214 100%);
-      --t-raise: 10px 10px 22px rgba(0,0,0,0.75), -8px -8px 18px rgba(255,255,255,0.045),
+      --t-raise: 4px 4px 9px rgba(0,0,0,0.5), 14px 14px 38px rgba(0,0,0,0.4),
+                 -4px -4px 9px rgba(255,255,255,0.03), -14px -14px 38px rgba(255,255,255,0.02),
                  inset 1px 1px 0 rgba(255,255,255,0.07), inset -1px -1px 0 rgba(0,0,0,0.5);
-      --t-raise-lg: 18px 18px 40px rgba(0,0,0,0.75), -14px -14px 32px rgba(255,255,255,0.04),
+      --t-raise-lg: 6px 6px 14px rgba(0,0,0,0.5), 24px 24px 64px rgba(0,0,0,0.4),
+                    -6px -6px 14px rgba(255,255,255,0.03), -22px -22px 58px rgba(255,255,255,0.02),
                     inset 1.5px 1.5px 0 rgba(255,255,255,0.07), inset -1.5px -1.5px 0 rgba(0,0,0,0.5);
       --t-press: inset 4px 4px 10px rgba(0,0,0,0.6), inset -3px -3px 8px rgba(255,255,255,0.04);
       --t-press-deep: inset 6px 6px 13px rgba(0,0,0,0.7), inset -3px -3px 8px rgba(255,255,255,0.04); }
@@ -408,21 +412,22 @@
     #work::after, #contact::after, .site-footer::after {
       content: ""; position: absolute; left: 0; right: 0; top: -18px; height: 36px; z-index: 3; pointer-events: none;
       background: linear-gradient(to bottom,
-        rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 30%, rgba(255,255,255,0.95) 47%,
-        rgba(176,160,134,0.38) 53%, rgba(176,160,134,0.16) 72%, rgba(176,160,134,0) 100%);
+        rgba(255,255,255,0) 0%, rgba(255,255,255,0.22) 30%, rgba(255,255,255,0.5) 47%,
+        rgba(176,160,134,0.18) 53%, rgba(176,160,134,0.07) 72%, rgba(176,160,134,0) 100%);
       transition: opacity 1.2s ease;
     }
     #work.is-black::after, #contact.is-black::after, .site-footer.is-black::after {
       background: linear-gradient(to bottom,
-        rgba(255,255,255,0) 0%, rgba(255,255,255,0.03) 30%, rgba(255,255,255,0.09) 47%,
-        rgba(0,0,0,0.7) 53%, rgba(0,0,0,0.3) 72%, rgba(0,0,0,0) 100%);
+        rgba(255,255,255,0) 0%, rgba(255,255,255,0.015) 30%, rgba(255,255,255,0.05) 47%,
+        rgba(0,0,0,0.38) 53%, rgba(0,0,0,0.14) 72%, rgba(0,0,0,0) 100%);
     }
 
     /* Primary button: raised orange that presses into the paper on hover, deeper on click */
     .btn-tactile {
       background: var(--t-grain), linear-gradient(145deg, #FF8540 0%, #FA6714 50%, #E85500 100%); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal; color: #fff;
       border: 1px solid transparent;
-      box-shadow: 10px 10px 22px rgba(176,160,134,0.5), -10px -10px 22px rgba(255,255,255,0.92),
+      box-shadow: 4px 4px 9px rgba(176,160,134,0.3), 14px 14px 38px rgba(176,160,134,0.2),
+                  -4px -4px 9px rgba(255,255,255,0.65), -14px -14px 38px rgba(255,255,255,0.4),
                   inset 1px 1px 0 rgba(255,200,160,0.75), inset -1px -1px 0 rgba(150,50,0,0.3),
                   inset 0 0 14px rgba(255,170,110,0.18);
       transition: box-shadow .2s cubic-bezier(0.22, 1, 0.36, 1), background .2s ease, transform .18s cubic-bezier(0.22, 1, 0.36, 1);
@@ -437,7 +442,7 @@
       box-shadow: 0 0 0 4px rgba(207,196,174,0.6), inset 5px 5px 11px #8A3300, inset -3px -3px 7px #F27A33; transform: translateY(2px) scale(0.972); }
 
     /* On the black screen: no light glow or cream ring around the orange button, only a dark shadow */
-    #contact.is-black .btn-tactile { box-shadow: 8px 8px 18px rgba(0,0,0,0.75), inset 1px 1px 0 rgba(255,200,160,0.6), inset -1px -1px 0 rgba(150,50,0,0.3); }
+    #contact.is-black .btn-tactile { box-shadow: 4px 4px 9px rgba(0,0,0,0.5), 14px 14px 38px rgba(0,0,0,0.4), inset 1px 1px 0 rgba(255,200,160,0.6), inset -1px -1px 0 rgba(150,50,0,0.3); }
     #contact.is-black .btn-tactile:hover { box-shadow: inset 4px 4px 9px #A63D00, inset -3px -3px 7px #FF8F4D; }
     #contact.is-black .btn-tactile:active { box-shadow: inset 5px 5px 11px #8A3300, inset -3px -3px 7px #F27A33; }
 
@@ -474,7 +479,8 @@
       transition: box-shadow .3s cubic-bezier(0.22, 1, 0.36, 1), transform .3s cubic-bezier(0.22, 1, 0.36, 1), border-color .3s;
     }
     #work .glow-card.card-paper:hover {
-      box-shadow: 22px 22px 46px rgba(176,160,134,0.42), -18px -18px 40px rgba(255,255,255,0.95),
+      box-shadow: 8px 8px 18px rgba(176,160,134,0.24), 30px 30px 76px rgba(176,160,134,0.17),
+                  -8px -8px 18px rgba(255,255,255,0.7), -26px -26px 66px rgba(255,255,255,0.45),
                   inset 1.5px 1.5px 0 rgba(255,255,255,0.9), inset -1.5px -1.5px 0 rgba(176,160,134,0.16); }
     #work.is-black .glow-card.card-paper:hover { box-shadow: var(--t-raise-lg); }
     /* Image well: a window cut through the card's paper with the image lying beneath it.
