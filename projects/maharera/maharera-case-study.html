@@ -110,15 +110,7 @@
   .brand-text span { font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
   .brand:hover b { color: var(--accent); }
 
-  .tabs { display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 999px; overflow-x: auto; scrollbar-width: none; }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tabs a { font-size: 13.5px; font-weight: 500; color: #6B655E; text-decoration: none; padding: 7px 9px; border-radius: 999px; white-space: nowrap;
-            border: 1px solid transparent; transition: color .2s, background .25s, box-shadow .25s; }
-  .tabs a:hover { color: var(--title); }
-  /* Active tab: the homepage's engraved pill, pressed into the glass */
-  .tabs a.on { color: var(--title); background: linear-gradient(145deg, #E9E1D3, #F4EEE4); border-color: rgba(255,253,248,0.7);
-               box-shadow: inset 2px 2px 5px var(--t-sh), inset -2px -2px 5px var(--t-hl); }
-  .nav-now { display: none; font-size: 15px; font-weight: 500; color: rgba(38,36,34,0.75); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: calc(100% - 440px); }
+  .nav-now { display: block; font-size: 15px; font-weight: 500; color: rgba(38,36,34,0.75); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: calc(100% - 440px); }
   @media (max-width: 719px) { .nav-now { max-width: calc(100% - 140px); } }
 
   .nav-right { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 8px; z-index: 2; }
@@ -426,10 +418,8 @@
   /* Animations always play, whatever the device's reduce-motion setting (owner's choice). */
 
   /* responsive */
-  /* 1400px and up: logo, chapter tabs centred, back button and avatar. Below: logo (with name),
-     the current chapter's name in the middle, back button and avatar. */
-  @media (min-width: 1400px) { .brand-text { display: none; } }   /* tabs showing: logo only, so they stay centred */
-  @media (max-width: 1399px) { .tabs { display: none; } .nav-now { display: block; } }
+  /* Header: logo and name, the current chapter's name in the middle, back button and avatar
+     (as on the homepage). Phones: logo, chapter name, avatar. */
   @media (max-width: 719px) { .brand-text, .fluid-nav-btn, .nav-sep { display: none; } }   /* phones: logo, chapter, avatar (as on the homepage) */
   @media (max-width: 900px) { .grid5 { grid-template-columns: repeat(3, 1fr); } .metrics { grid-template-columns: repeat(3, 1fr); } }
   @media (max-width: 720px) {
@@ -764,7 +754,6 @@
           </svg></span>
     <span class="brand-text"><b>Ganesh Javhare</b><span>UX Designer</span></span>
   </a>
-  <nav class="tabs" id="tabs" aria-label="Case study sections"></nav>
   <span class="nav-now" id="navNow" aria-live="polite">MahaRERA</span>
   <div class="nav-right">
     <a class="fluid-nav-btn" href="../../index.html#work" aria-label="Back to projects">
@@ -1443,12 +1432,10 @@
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><img alt=""></div>
 
 <script>
-/* Page: section tabs, reading progress, reveal, lightbox, avatar menu */
+/* Page: current chapter in the header, reading progress, reveal, lightbox, avatar menu */
 (() => {
   const chaps = [...document.querySelectorAll('section.chap[data-tab]')];
-  const tabs = document.getElementById('tabs'), now = document.getElementById('navNow');
-  chaps.forEach(c => { const a = document.createElement('a'); a.href = '#' + c.id; a.textContent = c.dataset.tab; tabs.appendChild(a); });
-  const links = [...tabs.querySelectorAll('a')];
+  const now = document.getElementById('navNow');
   const bar = document.getElementById('progress');
   let last = -1;
   const onScroll = () => {
@@ -1458,8 +1445,6 @@
     chaps.forEach((c, i) => { if (c.getBoundingClientRect().top < innerHeight * .35) idx = i; });
     if (idx !== last) {
       last = idx;
-      links.forEach((l, i) => { l.classList.toggle('on', i === idx); if (i === idx) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
-      if (idx >= 0) links[idx].scrollIntoView({ block: 'nearest', inline: 'center' });
       now.textContent = idx >= 0 ? 'MahaRERA · ' + chaps[idx].dataset.tab : 'MahaRERA';
     }
   };

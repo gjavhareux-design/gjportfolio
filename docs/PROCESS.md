@@ -210,6 +210,6 @@ The case study should feel like part of the same portfolio as the homepage, not 
 
 **Follow-up, same day**
 - The page and its header use the homepage header's golden-ratio width: 61.8% of the screen (up to 1024px) on laptop, iPad landscape and desktop, and the full width minus 1rem each side on smaller screens. Header, content and footer line up on every screen.
-- The header keeps the homepage header's features: the logo on the left, and the back-to-projects button (it widens into an orange "Projects" pill on hover), divider and avatar menu on the right. The chapter names sit centred between them from 1400px wide. Narrower screens show the current chapter's name in the middle instead, and phones keep the logo, chapter name and avatar, as on the homepage.
+- The header matches the homepage header: logo and name on the left, the current chapter's name in the middle ("MahaRERA · Research"), and the back-to-projects button (it widens into an orange "Projects" pill on hover), divider and avatar menu on the right. Phones keep the logo, chapter name and avatar.
 - Body text runs the full width of the column with normal word spacing: left-aligned rather than strictly justified, so no extra space opens up between words, with balanced line breaks so lines end close to the right edge.
 - Image windows lost their raised paper frame. Each picture now sits in a frame cut straight into the page, so the paper reads as one continuous sheet.
