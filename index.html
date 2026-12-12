@@ -376,7 +376,7 @@
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23FFFFFF' surfaceScale='1.35'%3E%3CfeDistantLight azimuth='45' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23p%29' opacity='0.34'/%3E%3C/svg%3E");
       background-size: 320px 320px; mix-blend-mode: multiply; opacity: 0.9; transition: opacity 1.2s ease;
     }
-    #work.is-black::before, #contact.is-black::before, .site-footer.is-black::before { mix-blend-mode: screen; opacity: 0.09; }
+    #work.is-black::before, #contact.is-black::before, .site-footer.is-black::before { mix-blend-mode: screen; opacity: 0.16; filter: brightness(0.55) contrast(4); }
     #work > div, .site-footer > div { position: relative; z-index: 1; }
     .site-footer { position: relative; }
 
@@ -422,7 +422,7 @@
 
     /* Project cards: raised paper with contour shadows; the image sits in an engraved frame */
     #work .glow-card.card-paper {
-      background-color: transparent; background-image: linear-gradient(145deg, #FBF7F0, #ECE4D6);
+      background-color: transparent; background-image: linear-gradient(145deg, #FBF7F0, #ECE4D6); background-size: 100% 100%; background-blend-mode: normal;
       border: 1px solid rgba(255,253,248,0.85);
       box-shadow: -8px -8px 18px var(--t-hl), 8px 8px 18px var(--t-sh), inset 1px 1px 1px rgba(255,255,255,0.8);
       transition: box-shadow .3s cubic-bezier(0.22, 1, 0.36, 1), transform .3s cubic-bezier(0.22, 1, 0.36, 1), border-color .3s;
