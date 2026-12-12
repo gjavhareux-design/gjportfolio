@@ -724,6 +724,46 @@
       footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
     }
 
+
+  /* ---------- Radial chapter dial (desktop) ----------
+     A round dial cut into the page, like the image frames: a recessed paper well with the
+     chapter icons sitting on a ring inside it as small raised paper buttons. Closed, a slice
+     peeks in from the right edge with the current chapter at its left; on hover or keyboard
+     focus the whole dial slides in, and its centre names the chapter under the pointer.
+     The thin orange arc round the rim is reading progress. Sizes: --d (dial), --ri (icon ring). */
+  @property --a { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+  .rnav { --d: 232px; --ri: 84px; --ic: 38px;
+    position: fixed; top: 50%; right: 0; width: var(--d); height: var(--d); z-index: 85;
+    transform: translate(calc(var(--d) - 104px), -50%); opacity: 0; visibility: hidden;
+    transition: transform .55s cubic-bezier(.22,1,.36,1), opacity .4s ease, visibility 0s linear .55s; }
+  .rnav.show { opacity: 1; visibility: visible; transition: transform .55s cubic-bezier(.22,1,.36,1), opacity .4s ease; }
+  .rnav.open { transform: translate(-28px, -50%); }
+  .rnav .dial { position: absolute; inset: 0; border-radius: 50%;
+    background-image: var(--t-grain), linear-gradient(145deg, #E6DDCF, #EFE8DD); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal;
+    box-shadow: var(--well), 1px 1px 0 rgba(255,253,248,0.9), -1px -1px 0 rgba(176,160,134,0.25); }
+  .rnav svg.prog { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); pointer-events: none; }
+  .rnav .trk { fill: none; stroke: rgba(176,160,134,0.28); stroke-width: 3; }
+  .rnav .bar { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; transition: stroke-dashoffset .2s linear; }
+  .rnav .ring { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+  .rnav .ch { --a: 0deg; position: absolute; left: calc(var(--ic) / -2); top: calc(var(--ic) / -2); width: var(--ic); height: var(--ic);
+    border-radius: 50%; border: 0; padding: 0; cursor: pointer; display: grid; place-items: center; color: #6B655E;
+    transform: rotate(var(--a)) translateX(calc(var(--ri) * -1)) rotate(calc(var(--a) * -1));
+    background-image: var(--t-grain), var(--t-surface); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal;
+    box-shadow: 2px 2px 5px rgba(176,160,134,0.35), -2px -2px 5px rgba(255,255,255,0.7), inset 1px 1px 0 rgba(255,255,255,0.9);
+    transition: --a .6s cubic-bezier(.22,1,.36,1), color .2s, box-shadow .2s, background .2s; }
+  .rnav .ch svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .rnav .ch:hover, .rnav .ch:focus-visible { color: var(--accent); box-shadow: var(--t-press); outline: none; }
+  .rnav .ch.done { color: #A3876B; }
+  .rnav .ch.on { color: #fff; background-image: var(--t-grain), linear-gradient(145deg, #FF8540, #E85500);
+    box-shadow: 2px 2px 6px rgba(176,160,134,0.45), inset 1px 1px 0 rgba(255,200,160,0.75), inset -1px -1px 0 rgba(150,50,0,0.3); }
+  .rnav .mid { position: absolute; left: 50%; top: 50%; width: 112px; transform: translate(-50%, -50%); text-align: center; pointer-events: none;
+    opacity: 0; transition: opacity .3s ease; }
+  .rnav.open .mid { opacity: 1; }
+  .rnav .mid b { display: block; font-size: 12px; font-weight: 600; color: var(--accent); letter-spacing: .02em; }
+  .rnav .mid span { display: block; font-size: 15px; font-weight: 600; color: var(--title); line-height: 1.2; margin-top: 2px; }
+  @media (max-width: 1023px) { .rnav { display: none; } }
+  .cnav-wheel { display: none !important; }   /* the old desktop wheel is replaced by the dial; its phone sheet stays */
+
   </style>
 </head>
 <body>
@@ -772,6 +812,12 @@
 </header>
 
 <nav class="cnav" id="cnav" aria-label="Chapter navigation"></nav>
+<nav class="rnav" id="rnav" aria-label="Chapters">
+  <div class="dial"></div>
+  <svg class="prog" viewBox="0 0 100 100" aria-hidden="true"><circle class="trk" cx="50" cy="50" r="47"/><circle class="bar" cx="50" cy="50" r="47" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
+  <div class="ring"></div>
+  <div class="mid" aria-hidden="true"><b></b><span></span></div>
+</nav>
 
 <main id="main">
 
@@ -1033,7 +1079,7 @@
 </section>
 
 <!-- ================= 04 DEFINE ================= -->
-<section class="chap break" id="define" data-chapter="04 · Define" data-icon="target" data-tab="Define">
+<section class="chap break" id="define" data-chapter="04 · Define" data-icon="users" data-tab="Define">
   <div class="col">
     <span class="label">Define</span>
     <h2 class="ch2">One problem for each user</h2>
@@ -2056,6 +2102,63 @@
     else init();
   })();
   </script>
-  <script>
+
+<script>
+/* Radial chapter dial (desktop): builds one button per chapter on a ring, keeps the current
+   chapter at the dial's left (9 o'clock), and shows reading progress round the rim. */
+(() => {
+  const nav = document.getElementById('rnav'); if (!nav) return;
+  const ICON = {
+    book: '<path d="M2 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H2z"/><path d="M22 4h-7a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h8z"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c1.9.7 3.1 2.4 3.5 5.2"/>',
+    layers: '<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>',
+    palette: '<path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 22 9.8C22 5.5 17.5 2 12 2z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="6.8" r="1"/><circle cx="15" cy="6.8" r="1"/>',
+    flask: '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/>',
+    rocket: '<path d="M5 15c-1.5 1.3-2 4-2 6 2 0 4.7-.5 6-2"/><path d="M14.5 4.5c2.5-2 5.5-2 6.5-1.5.5 1 .5 4-1.5 6.5L12 17l-5-5z"/><path d="M7 12H4l3-4h4M12 17v3l4-3v-4"/>'
+  };
+  const chaps = [...document.querySelectorAll('section.chap.break[data-chapter]')];
+  const ring = nav.querySelector('.ring'), midB = nav.querySelector('.mid b'), midS = nav.querySelector('.mid span');
+  const bar = nav.querySelector('.bar'), hero = document.getElementById('overview-top');
+  const step = 360 / chaps.length;
+  const btns = chaps.map((c, i) => {
+    const [num, name] = c.dataset.chapter.split('·').map(t => t.trim());
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'ch'; b.dataset.num = num; b.dataset.name = name;
+    b.setAttribute('aria-label', num + ' ' + name);
+    b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (ICON[c.dataset.icon] || ICON.target) + '</svg>';
+    b.addEventListener('click', () => c.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    b.addEventListener('mouseenter', () => label(b)); b.addEventListener('focus', () => label(b));
+    ring.appendChild(b); return b;
+  });
+  let cur = 0;
+  const label = b => { midB.textContent = b.dataset.num; midS.textContent = b.dataset.name; };
+  const place = () => btns.forEach((b, i) => b.style.setProperty('--a', ((i - cur) * step) + 'deg'));
+  const open = o => nav.classList.toggle('open', o);
+  nav.addEventListener('mouseenter', () => open(true));
+  nav.addEventListener('mouseleave', () => { open(false); label(btns[cur]); });
+  nav.addEventListener('focusin', () => open(true));
+  nav.addEventListener('focusout', e => { if (!nav.contains(e.relatedTarget)) { open(false); label(btns[cur]); } });
+  nav.addEventListener('keydown', e => {
+    const i = btns.indexOf(document.activeElement); if (i < 0) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { btns[(i + 1) % btns.length].focus(); e.preventDefault(); }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') { btns[(i - 1 + btns.length) % btns.length].focus(); e.preventDefault(); }
+    if (e.key === 'Escape') { document.activeElement.blur(); }
+  });
+  const update = () => {
+    const h = document.documentElement;
+    bar.style.strokeDashoffset = 100 - (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+    nav.classList.toggle('show', hero.getBoundingClientRect().bottom < innerHeight * .5);
+    let idx = 0;
+    chaps.forEach((c, i) => { if (c.getBoundingClientRect().top < innerHeight * .35) idx = i; });
+    if (idx !== cur) { cur = idx; place(); if (!nav.classList.contains('open')) label(btns[cur]); }
+    btns.forEach((b, i) => { b.classList.toggle('on', i === cur); b.classList.toggle('done', i < cur); if (i === cur) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+  };
+  place(); label(btns[0]); update();
+  addEventListener('scroll', update, { passive: true }); addEventListener('resize', update);
+})();
+</script>
+
 </body>
 </html>
