@@ -403,6 +403,21 @@
     #work > div, .site-footer > div { position: relative; z-index: 1; }
     .site-footer { position: relative; }
 
+    /* Paper fold along each section border: the sheet is creased into a soft raised ridge,
+       lit on its upper face, a bright crest, then shaded below and fading into the next section */
+    #work::after, #contact::after, .site-footer::after {
+      content: ""; position: absolute; left: 0; right: 0; top: -18px; height: 36px; z-index: 3; pointer-events: none;
+      background: linear-gradient(to bottom,
+        rgba(255,255,255,0) 0%, rgba(255,255,255,0.55) 30%, rgba(255,255,255,0.95) 47%,
+        rgba(176,160,134,0.38) 53%, rgba(176,160,134,0.16) 72%, rgba(176,160,134,0) 100%);
+      transition: opacity 1.2s ease;
+    }
+    #work.is-black::after, #contact.is-black::after, .site-footer.is-black::after {
+      background: linear-gradient(to bottom,
+        rgba(255,255,255,0) 0%, rgba(255,255,255,0.03) 30%, rgba(255,255,255,0.09) 47%,
+        rgba(0,0,0,0.7) 53%, rgba(0,0,0,0.3) 72%, rgba(0,0,0,0) 100%);
+    }
+
     /* Primary button: raised orange that presses into the paper on hover, deeper on click */
     .btn-tactile {
       background: var(--t-grain), linear-gradient(145deg, #FF8540 0%, #FA6714 50%, #E85500 100%); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal; color: #fff;
@@ -861,7 +876,7 @@
   </section>
 
   <!-- Work Section -->
-  <section id="work" class="py-24 bg-[#F5EFE6] z-10 border-t border-[#262422]/10">
+  <section id="work" class="py-24 bg-[#F5EFE6] z-10">
     <div class="max-w-7xl mx-auto px-6">
       
       <!-- Section Header -->
