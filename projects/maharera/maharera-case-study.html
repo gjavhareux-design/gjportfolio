@@ -78,10 +78,9 @@
   ul, ol { margin: 0; padding-left: 1.2em; }
   li { margin-bottom: .4em; }
   strong { color: var(--title); font-weight: 600; }
-  /* Body text is justified, edge to edge */
-  main p, main li, .f-text { text-align: justify; text-justify: inter-word; hyphens: auto; -webkit-hyphens: auto; }
-  .card p, .card li, .win-txt p, .win-txt li, .pcard p { hyphens: manual; -webkit-hyphens: manual; }
-  .quote p { text-align: left; }   /* large quote text: justifying a narrow card leaves gaps */
+  /* Body text runs the full width of the column with normal word spacing: left-aligned (no
+     stretched gaps between words), and balanced line breaks so lines end close to the right edge */
+  main p, main li, .f-text { text-align: left; word-spacing: normal; text-wrap: pretty; }
   .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .skip { position: absolute; left: -999px; top: 8px; z-index: 300; background: #fff; padding: 8px 14px; border-radius: 8px; }
   .skip:focus { left: 8px; }

@@ -211,5 +211,5 @@ The case study should feel like part of the same portfolio as the homepage, not 
 **Follow-up, same day**
 - The page and its header use the homepage header's golden-ratio width: 61.8% of the screen (up to 1024px) on laptop, iPad landscape and desktop, and the full width minus 1rem each side on smaller screens. Header, content and footer line up on every screen.
 - The header shows only the logo and the chapter names, centred. Below 1200px it shows the current chapter's name in the middle instead. The back button and avatar menu are gone.
-- Body text is justified edge to edge. Text inside cards isn't hyphenated, and quotes stay left-aligned so narrow cards don't open wide gaps.
+- Body text runs the full width of the column with normal word spacing: left-aligned rather than strictly justified, so no extra space opens up between words, with balanced line breaks so lines end close to the right edge.
 - Image windows lost their raised paper frame. Each picture now sits in a frame cut straight into the page, so the paper reads as one continuous sheet.
