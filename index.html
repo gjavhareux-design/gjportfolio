@@ -490,12 +490,13 @@
     #work .glow-card.card-paper > div:first-child > img { border-radius: inherit; }
     #work .glow-card.card-paper > div:first-child::after {
       content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-      box-shadow: inset 6px 6px 14px rgba(110,88,55,0.24), inset 1.5px 1.5px 3px rgba(110,88,55,0.2);
+      box-shadow: inset 6px 6px 14px rgba(110,88,55,0.24), inset 1.5px 1.5px 3px rgba(110,88,55,0.2),
+                  inset -4px -4px 10px rgba(110,88,55,0.1), inset -1px -1px 2px rgba(110,88,55,0.08);
     }
     #work.is-black .glow-card.card-paper { background-image: var(--t-grain), var(--t-surface); background-size: 320px 320px, 100% 100%; background-blend-mode: soft-light, normal; border-color: transparent; box-shadow: var(--t-raise-lg); }
     #work.is-black .glow-card.card-paper > div:first-child { background: #060606; }
     #work.is-black .glow-card.card-paper > div:first-child::after {
-      box-shadow: inset 6px 6px 14px rgba(0,0,0,0.55), inset 1.5px 1.5px 3px rgba(0,0,0,0.5); }
+      box-shadow: inset 6px 6px 14px rgba(0,0,0,0.55), inset 1.5px 1.5px 3px rgba(0,0,0,0.5), inset -4px -4px 10px rgba(0,0,0,0.25), inset -1px -1px 2px rgba(0,0,0,0.2); }
     /* Email / LinkedIn cards: tactile paper on cream, tactile charcoal on black
        (#contact in the selector so it outranks the Contact theme's card rule) */
     #contact a.contact-card.btn-paper { background: var(--t-grain), var(--t-surface); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal; border-color: transparent;
