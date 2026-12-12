@@ -192,3 +192,19 @@ The first prototype layered animated colour shapes on top of each other. It read
 
 **Why**
 The hero should say "designer who also paints" before anyone reads a word. A landscape photo didn't connect to me; a watercolor surface does, and letting people paint on it gives the first seconds on the site a small moment of delight. The paint has to behave like real watercolor on paper, or the effect reads as a gimmick.
+
+---
+
+## Update — 12 December 2026: MahaRERA case study on the homepage's paper
+
+**What I did**
+- Rebuilt the MahaRERA case study as one calm reading column: a short intro with role, timeline, scope and platform, then Overview, Problem, Research, Define, Ideation, Designs, Impact and Lessons, then "Explore more".
+- Gave it the homepage's look: the same cream paper and grain, Google Sans, the light glass header, raised paper cards, paper folds between sections, the orange tactile button and the same footer.
+- Every picture now sits in an image window cut through raised paper, like the project cards on the homepage. Every chart, number, table and diagram sits in a paper card.
+- The header carries the section tabs, which follow you as you read. The circular chapter navigation stays, now with the eight new chapters.
+- Removed the images from the header, and replaced the application portal card with one line: "Application portal is not part of this case study".
+- Archived the previous version to `archive/maharera-v3/` (noindex, images linked from the project folder).
+
+**Why**
+The case study should feel like part of the same portfolio as the homepage, not a separate site. A single column with section tabs is easier to read and skim than wide chapters, and putting pictures in windows and data in cards makes it clear at a glance what is evidence and what is story.
+

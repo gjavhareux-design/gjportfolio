@@ -44,6 +44,7 @@ This repository is the source of my portfolio. I design and build it myself, and
 │   ├── pages/                  Previous homepages, coming-soon page, IYR draft
 │   ├── maharera-case1-old/     MahaRERA case study v1
 │   ├── maharera-v2/            MahaRERA case study v2
+│   ├── maharera-v3/            MahaRERA case study v3 (chaptered layout, live until Dec 2026)
 │   ├── unused-uploads/         Uploaded images not yet used by any page
 │   ├── styles/                 Saved UI styles to reuse later (e.g. clear fluted-glass header)
 │   └── assets/                 Retired icons, logos, media, resumes
