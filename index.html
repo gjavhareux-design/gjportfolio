@@ -1449,7 +1449,9 @@
         // The moment it turns black on the way down, glide on so Contact and the footer fill the screen.
         // Scrolling back up (it turns cream again) re-arms it; it never pulls you down on the way up.
         var y = window.scrollY, down = y > lastY; lastY = y;
-        if (black && !wasBlack && down && contact.getBoundingClientRect().top > 2) {
+        // Desktop and tablet only: on phones (under 768px) the page just scrolls normally
+        var mobile = window.matchMedia('(max-width: 767px)').matches;
+        if (!mobile && black && !wasBlack && down && contact.getBoundingClientRect().top > 2) {
           var target = contact.getBoundingClientRect().top + y;
           if (window.lenis) window.lenis.scrollTo(target, { duration: 1.4, easing: function (t) { return 1 - Math.pow(1 - t, 3); },
             lock: true, force: true });   // lock: wheel ticks still arriving can't cut the glide short
