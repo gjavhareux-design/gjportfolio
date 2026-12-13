@@ -407,12 +407,21 @@
     #work > div, .site-footer > div { position: relative; z-index: 1; }
     .site-footer { position: relative; }
 
-    /* Printed-ink grain on headings: a fine noise mask lets the paper show through the ink in
-       tiny specks, so the colour stays the same but the letters read as pressed into the paper */
-    :root { --ink-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 2.05'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E"); }
-    #hero h1, #work h2, #work h3, #contact h2, #contact h3, .site-footer h2, .site-footer h3, .site-footer h4 {
-      -webkit-mask-image: var(--ink-grain); mask-image: var(--ink-grain);
-      -webkit-mask-size: 180px 180px; mask-size: 180px 180px;
+    /* Printed ink on headings: the letters keep their colour (currentColor, so hover colours
+       still work) with fine, slightly darker ink grains on top, like ink pressed onto paper */
+    :root { --ink-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 3.2 -1.55'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    #hero h1, #hero h1 *, #work h2, #work h2 *, #work h3, #work h3 *, #contact h2, #contact h2 *, #contact h3, #contact h3 *, .site-footer h2, .site-footer h2 *, .site-footer h3, .site-footer h3 *, .site-footer h4, .site-footer h4 * {
+      background-image: var(--ink-grain), linear-gradient(currentColor, currentColor);
+      background-size: 180px 180px, 100% 100%;
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Light or bright ink (white on the black screen, orange on hover, the orange dots) shows dark
+       grains far more, so it gets a softer, sparser grain */
+    :root { --ink-grain-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.1 -0.5'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    #work.is-black h2, #work.is-black h2 *, #work.is-black h3, #work.is-black h3 *, #contact.is-black h2, #contact.is-black h2 *, #contact.is-black h3, #contact.is-black h3 *, .site-footer.is-black h2, .site-footer.is-black h2 *, .site-footer.is-black h3, .site-footer.is-black h3 *, .site-footer.is-black h4, .site-footer.is-black h4 *, #work .group:hover h3, #work .group:hover h3 *, #hero h1 .text-\[\#ff5f00\], #contact h2 .text-\[\#ff5f00\] {
+      background-image: var(--ink-grain-soft), linear-gradient(currentColor, currentColor);
     }
 
     /* Paper fold along each section border: the sheet is creased into a soft raised ridge,
