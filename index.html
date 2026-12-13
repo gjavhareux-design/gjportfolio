@@ -250,7 +250,7 @@
     .paper-texture {
       background-color: #F5EFE6;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23F5EFE6' surfaceScale='1.35'%3E%3CfeDistantLight azimuth='45' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23p%29' opacity='0.34'/%3E%3C/svg%3E");
-      background-size: 320px 320px;
+      background-size: 512px 400px;
       background-blend-mode: multiply;
     }
 
@@ -259,7 +259,7 @@
     #work .card-paper {
       background-color: #FFFFFF;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23F5EFE6' surfaceScale='1.35'%3E%3CfeDistantLight azimuth='45' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23p%29' opacity='0.34'/%3E%3C/svg%3E");
-      background-size: 320px 320px;
+      background-size: 512px 400px;
       background-blend-mode: multiply;
     }
 
@@ -367,7 +367,7 @@
        Colours are this site's own; only the treatment is borrowed.
        ===================================================================================== */
     :root { --t-hl: #FFFDF8; --t-sh: #CFC4AE; --t-sh-deep: #BCB099;
-      --t-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23FFFFFF' surfaceScale='1.35'%3E%3CfeDistantLight azimuth='45' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23p%29' opacity='0.34'/%3E%3C/svg%3E");
+      --t-grain: url("assets/home/paper-fibre.webp");   /* fibre paper sampled from the reference print: fibres up to 15% darker */
       /* Raised = the paper itself pushed up: same colour as the page, a soft curve from lit
          (top left) to shaded (bottom right), a rounded bevel along the edge, and a deep soft
          shadow on both sides so it lifts out of the surface. */
@@ -401,27 +401,21 @@
     #work::before, #contact::before, .site-footer::before {
       content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
       background-image: var(--t-grain);
-      background-size: 320px 320px; mix-blend-mode: multiply; opacity: 0.9; transition: opacity 1.2s ease;
+      background-size: 512px 400px; mix-blend-mode: multiply; opacity: 0.85; transition: opacity 1.2s ease;
     }
-    #work.is-black::before, #contact.is-black::before, .site-footer.is-black::before { mix-blend-mode: screen; opacity: 0.16; filter: brightness(0.55) contrast(4); }
+    #work.is-black::before, #contact.is-black::before, .site-footer.is-black::before { mix-blend-mode: screen; opacity: 0.55; filter: invert(1); }   /* on black the fibres show as faint lighter strands */
     #work > div, .site-footer > div { position: relative; z-index: 1; }
     .site-footer { position: relative; }
 
-    /* Printed ink on headings: the letters keep their colour (currentColor, so hover colours
-       still work) with fine, slightly darker ink grains on top, like ink pressed onto paper */
-    :root { --ink-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 3.2 -1.55'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E"); }
+    /* Printed ink on headings: the same fibre paper multiplied into the letter colour
+       (currentColor, so hover colours still work), so the ink picks up the paper's fibres,
+       up to 15% darker, like the reference print */
     #hero h1, #hero h1 *, #work h2, #work h2 *, #work h3, #work h3 *, #contact h2, #contact h2 *, #contact h3, #contact h3 *, .site-footer h2, .site-footer h2 *, .site-footer h3, .site-footer h3 *, .site-footer h4, .site-footer h4 * {
-      background-image: var(--ink-grain), linear-gradient(currentColor, currentColor);
-      background-size: 180px 180px, 100% 100%;
+      background-image: var(--t-grain), linear-gradient(currentColor, currentColor);
+      background-size: 512px 400px, 100% 100%;
+      background-blend-mode: multiply, normal;
       -webkit-background-clip: text; background-clip: text;
       -webkit-text-fill-color: transparent;
-    }
-
-    /* Light or bright ink (white on the black screen, orange on hover, the orange dots) shows dark
-       grains far more, so it gets a softer, sparser grain */
-    :root { --ink-grain-soft: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1.1 -0.5'/%3E%3C/filter%3E%3Crect width='100%' height='100%' filter='url(%23n)'/%3E%3C/svg%3E"); }
-    #work.is-black h2, #work.is-black h2 *, #work.is-black h3, #work.is-black h3 *, #contact.is-black h2, #contact.is-black h2 *, #contact.is-black h3, #contact.is-black h3 *, .site-footer.is-black h2, .site-footer.is-black h2 *, .site-footer.is-black h3, .site-footer.is-black h3 *, .site-footer.is-black h4, .site-footer.is-black h4 *, #work .group:hover h3, #work .group:hover h3 *, #hero h1 .text-\[\#ff5f00\], #contact h2 .text-\[\#ff5f00\] {
-      background-image: var(--ink-grain-soft), linear-gradient(currentColor, currentColor);
     }
 
     /* Paper fold along each section border: the sheet is creased into a soft raised ridge,
@@ -441,7 +435,7 @@
 
     /* Primary button: raised orange that presses into the paper on hover, deeper on click */
     .btn-tactile {
-      background: var(--t-grain), linear-gradient(145deg, #FF8540 0%, #FA6714 50%, #E85500 100%); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal; color: #fff;
+      background: var(--t-grain), linear-gradient(145deg, #FF8540 0%, #FA6714 50%, #E85500 100%); background-size: 512px 400px, 100% 100%; background-blend-mode: multiply, normal; color: #fff;
       border: 1px solid transparent;
       box-shadow: 4px 4px 9px rgba(176,160,134,0.3), 14px 14px 38px rgba(176,160,134,0.2),
                   -4px -4px 9px rgba(255,255,255,0.65), -14px -14px 38px rgba(255,255,255,0.4),
@@ -450,12 +444,12 @@
       transition: box-shadow .2s cubic-bezier(0.22, 1, 0.36, 1), background .2s ease, transform .18s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .btn-tactile:hover {
-      background: var(--t-grain), linear-gradient(145deg, #E04F00, #F26A1B); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal;
+      background: var(--t-grain), linear-gradient(145deg, #E04F00, #F26A1B); background-size: 512px 400px, 100% 100%; background-blend-mode: multiply, normal;
       box-shadow: 0 0 0 3px rgba(207,196,174,0.55), -2px -2px 6px var(--t-hl), 2px 2px 6px var(--t-sh),
                   inset 4px 4px 9px #A63D00, inset -3px -3px 7px #FF8F4D;
       transform: translateY(1px) scale(0.985);
     }
-    .btn-tactile:active { background: var(--t-grain), linear-gradient(145deg, #C94600, #E35F12); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal;
+    .btn-tactile:active { background: var(--t-grain), linear-gradient(145deg, #C94600, #E35F12); background-size: 512px 400px, 100% 100%; background-blend-mode: multiply, normal;
       box-shadow: 0 0 0 4px rgba(207,196,174,0.6), inset 5px 5px 11px #8A3300, inset -3px -3px 7px #F27A33; transform: translateY(2px) scale(0.972); }
 
     /* On the black screen: no light glow or cream ring around the orange button, only a dark shadow */
@@ -465,20 +459,20 @@
 
     /* Secondary button / interactive card: raised paper that recesses on hover */
     .btn-paper {
-      background: var(--t-grain), var(--t-surface); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal; color: #262422;
+      background: var(--t-grain), var(--t-surface); background-size: 512px 400px, 100% 100%; background-blend-mode: multiply, normal; color: #262422;
       border: 1px solid transparent;
       box-shadow: var(--t-raise);
       transition: box-shadow .2s cubic-bezier(0.22, 1, 0.36, 1), background .2s ease, transform .18s cubic-bezier(0.22, 1, 0.36, 1), color .2s ease, border-color .2s;
     }
     .btn-paper:hover {
-      background: var(--t-grain), linear-gradient(145deg, #EFE8DD, #F5EFE6); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal; color: #ff5f00;
+      background: var(--t-grain), linear-gradient(145deg, #EFE8DD, #F5EFE6); background-size: 512px 400px, 100% 100%; background-blend-mode: multiply, normal; color: #ff5f00;
       box-shadow: var(--t-press);
       transform: translateY(1px) scale(0.988);
     }
-    .btn-paper:active { background: var(--t-grain), linear-gradient(145deg, #EAE2D6, #F2EBE1); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal;
+    .btn-paper:active { background: var(--t-grain), linear-gradient(145deg, #EAE2D6, #F2EBE1); background-size: 512px 400px, 100% 100%; background-blend-mode: multiply, normal;
       box-shadow: var(--t-press-deep); transform: translateY(2px) scale(0.975); }
-    #work.is-black .btn-paper { background: var(--t-grain), var(--t-surface); background-size: 320px 320px, 100% 100%; background-blend-mode: soft-light, normal; color: #F4F1EC; border-color: transparent; box-shadow: var(--t-raise); }
-    #work.is-black .btn-paper:hover { background: var(--t-grain), linear-gradient(145deg, #121214, #18181A); background-size: 320px 320px, 100% 100%; background-blend-mode: soft-light, normal; color: #ff7a2e; box-shadow: var(--t-press); }
+    #work.is-black .btn-paper { background: var(--t-grain), var(--t-surface); background-size: 512px 400px, 100% 100%; background-blend-mode: soft-light, normal; color: #F4F1EC; border-color: transparent; box-shadow: var(--t-raise); }
+    #work.is-black .btn-paper:hover { background: var(--t-grain), linear-gradient(145deg, #121214, #18181A); background-size: 512px 400px, 100% 100%; background-blend-mode: soft-light, normal; color: #ff7a2e; box-shadow: var(--t-press); }
 
     /* Engraved pill (labels and tags) */
     .tag-engraved {
@@ -490,7 +484,7 @@
     /* Project cards: raised paper with contour shadows; the image sits in an engraved frame */
     #work .glow-card.card-paper {
       background-color: transparent; background-image: var(--t-grain), var(--t-surface);
-      background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal;
+      background-size: 512px 400px, 100% 100%; background-blend-mode: multiply, normal;
       border: 1px solid transparent;
       box-shadow: var(--t-raise-lg);
       transition: box-shadow .3s cubic-bezier(0.22, 1, 0.36, 1), transform .3s cubic-bezier(0.22, 1, 0.36, 1), border-color .3s;
@@ -522,19 +516,19 @@
       box-shadow: inset 6px 6px 14px rgba(110,88,55,0.24), inset 1.5px 1.5px 3px rgba(110,88,55,0.2),
                   inset -4px -4px 10px rgba(110,88,55,0.1), inset -1px -1px 2px rgba(110,88,55,0.08);
     }
-    #work.is-black .glow-card.card-paper { background-image: var(--t-grain), var(--t-surface); background-size: 320px 320px, 100% 100%; background-blend-mode: soft-light, normal; border-color: transparent; box-shadow: var(--t-raise-lg); }
+    #work.is-black .glow-card.card-paper { background-image: var(--t-grain), var(--t-surface); background-size: 512px 400px, 100% 100%; background-blend-mode: soft-light, normal; border-color: transparent; box-shadow: var(--t-raise-lg); }
     #work.is-black .glow-card.card-paper > div:first-child { background: #060606; }
     #work.is-black .glow-card.card-paper > div:first-child::after {
       box-shadow: inset 6px 6px 14px rgba(0,0,0,0.55), inset 1.5px 1.5px 3px rgba(0,0,0,0.5), inset -4px -4px 10px rgba(0,0,0,0.25), inset -1px -1px 2px rgba(0,0,0,0.2); }
     /* Email / LinkedIn cards: tactile paper on cream, tactile charcoal on black
        (#contact in the selector so it outranks the Contact theme's card rule) */
-    #contact a.contact-card.btn-paper { background: var(--t-grain), var(--t-surface); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal; border-color: transparent;
+    #contact a.contact-card.btn-paper { background: var(--t-grain), var(--t-surface); background-size: 512px 400px, 100% 100%; background-blend-mode: multiply, normal; border-color: transparent;
       box-shadow: var(--t-raise); }
-    #contact a.contact-card.btn-paper:hover { background: var(--t-grain), linear-gradient(145deg, #EFE8DD, #F5EFE6); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal; border-color: transparent;
+    #contact a.contact-card.btn-paper:hover { background: var(--t-grain), linear-gradient(145deg, #EFE8DD, #F5EFE6); background-size: 512px 400px, 100% 100%; background-blend-mode: multiply, normal; border-color: transparent;
       box-shadow: var(--t-press); }
-    #contact.is-black a.contact-card.btn-paper { background: var(--t-grain), var(--t-surface); background-size: 320px 320px, 100% 100%; background-blend-mode: soft-light, normal; border-color: transparent;
+    #contact.is-black a.contact-card.btn-paper { background: var(--t-grain), var(--t-surface); background-size: 512px 400px, 100% 100%; background-blend-mode: soft-light, normal; border-color: transparent;
       box-shadow: var(--t-raise); }
-    #contact.is-black a.contact-card.btn-paper:hover { background: var(--t-grain), linear-gradient(145deg, #121214, #18181A); background-size: 320px 320px, 100% 100%; background-blend-mode: soft-light, normal;
+    #contact.is-black a.contact-card.btn-paper:hover { background: var(--t-grain), linear-gradient(145deg, #121214, #18181A); background-size: 512px 400px, 100% 100%; background-blend-mode: soft-light, normal;
       box-shadow: var(--t-press); }
     #work.is-black .tag-engraved { background: linear-gradient(145deg, #0F0F11, #19191C) !important; border-color: rgba(255,255,255,0.06) !important; color: #B9B5AE; }
     /* The end of the Work section turns black together with Contact */
