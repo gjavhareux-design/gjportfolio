@@ -488,6 +488,14 @@
        right edges stay unlit. */
     #work .glow-card.card-paper > div:first-child { margin: 12px; border-radius: 1.5rem; padding: 0; background: #E9E2D6; }
     #work .glow-card.card-paper > div:first-child > img { border-radius: inherit; }
+    /* Image window sizing that every browser agrees on (Safari on phones was sizing the window
+       from the card's full width, ignoring the 12px gap, and the photo stopped short of its bottom):
+       the window gets an explicit width and 16:9 height, and the photo is pinned to fill it exactly */
+    #work .glow-card.card-paper > div:first-child { flex: 0 0 auto; align-self: auto; width: calc(100% - 24px); height: auto; aspect-ratio: 16 / 9; }
+    #work .glow-card.card-paper > div:first-child > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    @media (min-width: 768px) {
+      #work .glow-card.card-paper.md\:flex-row > div:first-child { width: calc(55% - 24px); aspect-ratio: 16 / 9; align-self: center; }
+    }
     /* Concentric corners: the window's radius is the card's radius minus the 12px gap and the
        card's 1px border, so the inner and outer edges run parallel all the way round */
     #work .glow-card.card-paper.rounded-3xl > div:first-child { border-radius: calc(1.5rem - 13px); }
