@@ -483,6 +483,10 @@
   .tile .ico--groove { width: 44px; height: 44px; margin: -2px 0 14px -4px; border-radius: 0; background: none; box-shadow: none; color: #D3C0A3; }
   .tile .ico--groove svg { width: 44px; height: 44px; stroke-width: 1.9; overflow: visible; filter: url(#groove); }
 
+  /* TRIAL: accent-coloured grooves. To go back to tan, remove the class groove-accent from the grid. */
+  .groove-accent .ico--groove { color: #FF7A29; }
+  .groove-accent .ico--groove svg { filter: url(#groove-orange); }
+
   /* old website link inside its window */
   .old-link { display: block; position: relative; text-decoration: none; }
   .old-link .bb { display: flex; gap: 6px; align-items: center; padding: 9px 14px; font-size: 12px; color: var(--muted); background: #EFE8DD; position: relative; z-index: 1; }
@@ -983,6 +987,14 @@
     <feOffset in="inv" dx=".7" dy="1.1" result="o"/><feGaussianBlur in="o" stdDeviation=".55" result="wallB"/>
     <feFlood flood-color="#7A5A34" flood-opacity=".85"/><feComposite in2="wallB" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="wall"/>
     <feMerge><feMergeNode in="lip"/><feMergeNode in="SourceGraphic"/><feMergeNode in="wall"/></feMerge>
+  </filter>
+  <filter id="groove-orange" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+    <feOffset in="SourceAlpha" dx=".3" dy="1.1" result="lipA"/><feGaussianBlur in="lipA" stdDeviation=".35" result="lipB"/>
+    <feFlood flood-color="#FFFDF7"/><feComposite in2="lipB" operator="in" result="lip"/>
+    <feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+    <feOffset in="inv" dx=".7" dy="1.1" result="o"/><feGaussianBlur in="o" stdDeviation=".55" result="wallB"/>
+    <feFlood flood-color="#9A3200" flood-opacity=".95"/><feComposite in2="wallB" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="wall"/>
+    <feMerge><feMergeNode in="lip"/><feMergeNode in="SourceGraphic"/><feMergeNode in="wall"/></feMerge>
   </filter></defs></svg>
 
 <main id="main">
@@ -1356,7 +1368,7 @@
   <div class="col sub" data-nav="Information architecture" data-nav-h="Six categories" data-nav-sub="Shaped around user needs" id="categories">
     <h3>Six categories, shaped around user needs</h3>
     <p>I grouped the services into six categories and asked users what they expected inside each. Most became the main navigation.</p>
-    <div class="grid3 mt">
+    <div class="grid3 mt groove-accent">
       <div class="card tile rv"><div class="ico ico--groove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></div><h4>Project Discovery</h4><p>Project, promoter and agent search.</p></div>
       <div class="card tile rv"><div class="ico ico--groove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l9-2v18M13 9h7v12M2.5 21h19M7.5 8.5h2M7.5 12.5h2M7.5 16.5h2"/></svg></div><h4>Project Information</h4><p>Buildings, apartments, availability, timelines.</p></div>
       <div class="card tile rv"><div class="ico ico--groove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="m9 14 2.2 2.2L15.5 12"/></svg></div><h4>Documents &amp; Approvals</h4><p>Records, certificates and approvals.</p></div>
