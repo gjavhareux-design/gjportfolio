@@ -73,6 +73,10 @@
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 120px; overflow-x: clip; }
   body { overflow-x: hidden; }
+  /* Smooth scrolling (Lenis), as on the homepage: plays whatever the device's reduce-motion setting */
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: hidden; }
   body {
     margin: 0; font-family: 'Google Sans', system-ui, sans-serif; font-size: var(--fs-body); line-height: 1.65;
     color: var(--text); -webkit-font-smoothing: antialiased;
@@ -139,7 +143,6 @@
   .glass-nav.nav-dark .nav-sep { background: rgba(255,255,255,0.16); }
   .glass-nav.nav-dark .fluid-nav-btn { color: #F4F1EC; background: #1E1E21; border-color: rgba(255,255,255,0.10); }
   .glass-nav.nav-dark .fluid-nav-btn:hover { color: #fff; background: var(--accent); border-color: var(--accent); }
-  @media (prefers-reduced-motion: reduce) { .glass-nav, .glass-nav.nav-hidden, .glass-nav::before, .glass-nav::after { transition: none; } }
   .brand { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 12px; text-decoration: none; z-index: 2; }
   .brand-icon { width: 32px; height: 32px; }
   .brand-icon svg { width: 100%; height: 100%; overflow: visible; }
@@ -1170,7 +1173,7 @@
       <div class="well">
         <a class="old-link" href="old-maharera-site/index.html" aria-label="Open the interactive prototype of the old MahaRERA website">
           <span class="bb"><i></i><i></i><i></i>&nbsp; maharera.mahaonline.gov.in</span>
-          <span class="scroller">
+          <span class="scroller" data-lenis-prevent>
           <img src="assets/maharera-old-website-opt.webp" alt="Full-page screenshot of the old MahaRERA website homepage" loading="lazy">
           </span>
           <span class="tip" aria-hidden="true">Click to open the interactive prototype ↗</span>
@@ -2179,6 +2182,7 @@
       function go(id) {
         const t = document.getElementById(id);
         if (!t) return;
+        if (window.glideTo) { window.glideTo(t); history.replaceState(null, '', '#' + id); return; }
         t.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
         // images that load on the way push the chapter down: once the page stops, correct the
         // landing (for up to 6s, and never after the visitor scrolls, taps or types)
@@ -2237,6 +2241,7 @@
       closeBtn.setAttribute('aria-label', 'Close chapters');
       closeBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
       const list = htmlEl('div', 'cnav-list', panel);
+      list.setAttribute('data-lenis-prevent', '');   // scrolls by itself, not the page
       const totalItems = chapters.reduce((n, c) => n + c.items.length, 0);
 
       chapters.forEach(c => {
@@ -2422,6 +2427,44 @@
   })();
   </script>
 
+
+<!-- Smooth scrolling: the same library, version and settings as the homepage -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script>
+(function () {
+  if (typeof Lenis === 'undefined') return;   // the browser's own scrolling takes over
+  var lenis = new Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true });
+  window.lenis = lenis;
+  function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+
+  // Glide to a chapter or section, stopping below the header. Images that load on the way can push
+  // it further down, so the landing is checked and corrected; scrolling by hand cancels the glide.
+  function spaceAbove(el) {
+    return (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) + (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+  }
+  window.glideTo = function (el, again) {
+    again = again || 0;
+    lenis.resize();
+    lenis.scrollTo(el, { offset: -spaceAbove(el), duration: again ? .8 : 1.4, easing: function (t) { return 1 - Math.pow(1 - t, 3); },
+      onComplete: function () {
+        setTimeout(function () {
+          var off = el.getBoundingClientRect().top - spaceAbove(el);
+          var atEnd = window.scrollY >= document.documentElement.scrollHeight - innerHeight - 2;
+          if (!lenis.isScrolling && again < 4 && Math.abs(off) > 4 && !(atEnd && off > 0)) window.glideTo(el, again + 1);
+        }, 120);
+      } });
+  };
+  // in-page links ("Read the full story"); the chapter navigation handles its own
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || a.classList.contains('skip') || a.closest('#cnav')) return;
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (!el) return;
+    e.preventDefault(); window.glideTo(el); history.replaceState(null, '', a.getAttribute('href'));
+  });
+})();
+</script>
 
 <script>
 /* Header behaviour, as on the homepage: hide on scroll down / show on scroll up,
