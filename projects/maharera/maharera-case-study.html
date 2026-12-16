@@ -538,7 +538,8 @@
        peeks in from the right edge and turns as you scroll, keeping the
        chapter being read at 9 o'clock. Only the current chapter and the ones
        still to come are shown (current highlighted, the rest dimmed). A thin
-       outer ring fills as you read. When you stop scrolling everything fades
+       outer ring fills as you read. It comes in as the short version ends and
+       turns dark over dark sections (data-dark-header). When you stop scrolling everything fades
        back except the current chapter; hovering unrolls the wheel into a
        vertical list.
        Mobile / touch: a small chapter button at the bottom-right opens a
@@ -830,7 +831,30 @@
   .cnav-cat .cnav-dot .bg { fill: #F7F2EA; filter: drop-shadow(1.5px 1.5px 1.5px rgba(150,128,96,.45)) drop-shadow(-1px -1px 1px rgba(255,255,255,.85)); }
   .cnav-cat.is-active .cnav-dot .bg { fill: var(--accent); }
 
-
+  /* The navigation takes the colour of the section behind it: over a dark section (any section
+     marked data-dark-header) the script adds .is-dark and the same recessed wheel turns to dark
+     paper. Two surfaces are stacked and cross-faded, in step with the header's .8s change. */
+  .cnav-glass::after { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease;
+    background: linear-gradient(145deg, #141210, #1b1917); }
+  .cnav-backdrop { transition: opacity .8s ease; }
+  .cnav-backdrop--dark { filter: url(#cn-cut-dark); opacity: 0; }
+  .cnav-cat .cnav-dot .bg { transition: fill .8s ease, stroke .3s ease, filter .8s ease; }
+  .cnav-cat .cnav-dot .ic { transition: stroke .8s ease; }
+  .cnav-name text { transition: opacity .35s ease, fill .8s ease; }
+  .cnav-wheel.is-dark .cnav-glass::after, .cnav-wheel.is-dark .cnav-backdrop--dark { opacity: 1; }
+  .cnav-wheel.is-dark .cnav-backdrop:not(.cnav-backdrop--dark) { opacity: 0; }
+  .cnav-wheel.is-dark .cnav-cat .cnav-dot .bg { filter: drop-shadow(1.5px 1.5px 1.5px rgba(0,0,0,.6)) drop-shadow(-1px -1px 1px rgba(255,255,255,.08)); }
+  .cnav-wheel.is-dark .cnav-cat:not(.is-active) .cnav-dot .bg { fill: #35322f; }
+  .cnav-wheel.is-dark .cnav-cat:not(.is-active) .cnav-dot .ic,
+  .cnav-fab.is-dark .cnav-fab-track { stroke: #F5EFE6; }
+  .cnav-wheel.is-dark .cnav-cat:not(.is-active) .cnav-name text { fill: #F5EFE6; }
+  .cnav-wheel.is-dark.is-idle:not(.is-open) .cnav-cat:not(.is-active) .cnav-dot { opacity: .5; }
+  .cnav-wheel.is-dark.is-idle:not(.is-open) .cnav-cat:not(.is-active) .cnav-name text { opacity: .55; }
+  .cnav-fab { transition: opacity .35s ease, transform .4s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .4s, background-color .8s ease, border-color .8s ease; }
+  .cnav-fab.is-shown { transition: opacity .35s ease, transform .4s cubic-bezier(.22, 1, .36, 1), background-color .8s ease, border-color .8s ease; }
+  .cnav-fab.is-dark { background: rgba(12,12,14,.84); border-color: rgba(255,255,255,.12); }
+  .cnav-fab .cnav-fab-track { transition: stroke .8s ease, stroke-opacity .8s ease; }
+  .cnav-fab.is-dark .cnav-fab-track { stroke-opacity: .16; }
 
   </style>
 </head>
@@ -1703,6 +1727,9 @@
         return { ys, maxY };
       }
 
+      const intro = document.getElementById('short-version') || document.getElementById('overview-top');
+      const darks = [...document.querySelectorAll('[data-dark-header]')];
+
       function compute() {
         const { ys, maxY } = measure();
         const y = scrollY;
@@ -1722,10 +1749,17 @@
         const chChanged = next.ch !== act.ch;
         act = next;
         if (changed) { paintState(chChanged); kick(); }
-        const hero = document.getElementById('overview-top');
-        const shown = scrollY > (hero ? hero.offsetHeight * .55 : 200);
+        // The navigation comes in as the short version ends: once the end of that section
+        // reaches the bottom of the wheel (or of the mobile button), and hides again above it.
+        const b = bounds();
+        const shown = intro ? intro.getBoundingClientRect().bottom <= b.bottom : scrollY > 200;
         wheel.classList.toggle('is-shown', shown);
         fab.classList.toggle('is-shown', shown);
+        // … and takes the colour of the section behind its centre
+        const mid = (b.top + b.bottom) / 2;
+        const dark = darks.some(d => { const r = d.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; });
+        wheel.classList.toggle('is-dark', dark);
+        fab.classList.toggle('is-dark', dark);
         if (!shown && open) setOpen(false);
         place();
       }
@@ -1744,6 +1778,13 @@
         + '<feGaussianBlur in="inv" stdDeviation="2" result="b2"/><feOffset in="b2" dx="-3" dy="-3" result="o2"/>'
         + '<feFlood flood-color="#fffdf8" flood-opacity=".9"/><feComposite in2="o2" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="lit"/>'
         + '<feMerge><feMergeNode in="dark"/><feMergeNode in="lit"/></feMerge></filter></defs>');
+      // the same cut edge for dark sections: deeper shadow, much fainter lit lip
+      const cutDark = svg.querySelector('#cn-cut').cloneNode(true);
+      cutDark.id = 'cn-cut-dark';
+      const [shade, lip] = cutDark.querySelectorAll('feFlood');
+      shade.setAttribute('flood-color', '#000'); shade.setAttribute('flood-opacity', '.7');
+      lip.setAttribute('flood-color', '#fff'); lip.setAttribute('flood-opacity', '.16');
+      svg.querySelector('defs').appendChild(cutDark);
       const R_ICON = 94, R_DOT = 16, R_RING = 140;    // icon ring, icon size, progress ring (vertical radii)
       const KX = 1;                                 // the wheel is an upright ellipse: width = KX × height
       const ROW = 42;                                 // vertical list: row height
@@ -1752,6 +1793,7 @@
       // backdrop = soft disc in the page colour; card = white card that fades in as it straightens;
       // track = the outline (the progress ring's track on the wheel, the list's border as a list)
       const backdrop = svgEl('path', { class: 'cnav-backdrop' }, svg);
+      const backdropDark = svgEl('path', { class: 'cnav-backdrop cnav-backdrop--dark' }, svg);
       const card = svgEl('path', { class: 'cnav-listbg' }, svg);
       const hit = svgEl('ellipse', { class: 'cnav-hit', rx: (R_RING + 16) * KX, ry: R_RING + 16 }, svg);
       const hitList = svgEl('rect', { class: 'cnav-hit cnav-hitlist' }, svg);
@@ -1848,7 +1890,9 @@
         card.setAttribute('d', outline);
         card.style.opacity = eS.toFixed(3);
         const bBox = { cx: box.cx, a: box.a + 2, b: box.b + 2 };
-        backdrop.setAttribute('d', shapePath(R_RING + 12, bBox, eS));
+        const bPath = shapePath(R_RING + 12, bBox, eS);
+        backdrop.setAttribute('d', bPath);
+        backdropDark.setAttribute('d', bPath);
         glass.style.clipPath = `path('${shapePath(R_RING + 12, bBox, eS, 0, 360, true, 300)}')`;
         // reading progress runs along the same shape and fades as it becomes the list border
         const pa = ang(0) + r;   // where the progress starts, on screen
@@ -1904,11 +1948,20 @@
 
       /* position: half the wheel peeks in from the right edge; on hover it turns into a list in place */
       let open = false, hoverT = 0, leaveT = 0;
-      function place() {
+      function geom() {
         const W = innerWidth, H = innerHeight, top = 84;
         const d = Math.max(CFG.sizeMin, Math.min(CFG.sizeMax, W * CFG.size, (H - top) * .6));
         const s = d / (2 * (R_RING + 2));
-        let cx = W - EDGE * s, cy = top + (H - top) / 2;
+        return { s, cx: W - EDGE * s, cy: top + (H - top) / 2 };
+      }
+      // top and bottom, on screen, of whichever version is in use (wheel or mobile button)
+      function bounds() {
+        if (mode === 'sheet') return { top: innerHeight - 72, bottom: innerHeight - 16 };
+        const { s, cy } = geom(), r = (R_RING + 12) * s;
+        return { top: cy - r, bottom: cy + r };
+      }
+      function place() {
+        let { s, cx, cy } = geom();
         if (!wheel.classList.contains('is-shown')) cx += 80;
         wheel.style.transform = `translate(${(cx - 300).toFixed(1)}px, ${(cy - 300).toFixed(1)}px) scale(${s.toFixed(4)})`;
       }
