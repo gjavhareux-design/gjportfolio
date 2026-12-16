@@ -284,6 +284,14 @@
   .quote cite { font-style: normal; display: block; font-size: 14px; color: var(--muted); margin-top: 6px; }
   .quote cite b { color: var(--title); font-weight: 600; display: block; }
 
+  /* quote on the open page: no card, large marks on both sides */
+  .quote--open { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 16px; margin: 48px 0 0; }
+  .grid2 .quote--open { margin-top: 0; } .grid2:has(.quote--open) { margin-top: 44px; gap: 44px 40px; }
+  .quote--open blockquote { margin: 0; padding-top: 8px; }
+  .quote--open p { margin: 0 0 12px; }
+  .quote--open .qm { font-size: 96px; line-height: 1; height: 44px; margin: 0; }
+  .quote--open .qm--end { align-self: end; }
+
   /* affinity */
   .affinity { gap: 40px 36px; }
   .aff .card-h { justify-content: flex-start; margin-bottom: 18px; }
@@ -309,7 +317,7 @@
   .prio { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
   .prio.h { background: var(--accent-soft); color: #B84300; }
   .prio.m { background: #F3E7C6; color: #7A5B12; }
-  .prio.l { background: #E7E1D7; color: #6B655E; }
+  .prio.l { background: #D9D0C1; color: #575149; }
 
   /* how might we */
   .hmw details { border-bottom: 1px solid var(--rule); padding: 16px 0; }
@@ -328,8 +336,10 @@
   .rings { position: relative; aspect-ratio: 1; border-radius: 50%; border: 2px dashed #CFC4AE; }
   .rings div { position: absolute; border-radius: 50%; display: flex; justify-content: center; padding-top: 6px; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; }
   .r1 { inset: 8%; background: linear-gradient(145deg, #E9E1D3, #F4EEE4); box-shadow: inset 2px 2px 6px var(--t-sh), inset -2px -2px 6px var(--t-hl); color: var(--muted); }
-  .r2 { inset: 24%; background: #FFD9C2; color: #B84300; box-shadow: inset 2px 2px 6px rgba(184,67,0,.2); }
-  .r3 { inset: 40%; background: linear-gradient(145deg, #FF8540, #E85500); color: #fff; box-shadow: 3px 3px 8px rgba(176,160,134,.4); }
+  .r2 { inset: 24%; background: #FFD9C2; color: #B84300; box-shadow: inset 3px 3px 8px rgba(184,67,0,.3), inset -2px -2px 6px rgba(255,250,244,.9); }
+  /* centre: carved into the paper like LOW and MID, one level deeper */
+  .rings .r3 { inset: 35%; align-items: center; padding: 0; color: #fff; background: linear-gradient(145deg, #EE5A00, #FF8A45);
+        box-shadow: inset 4px 4px 9px rgba(140,48,0,.6), inset -3px -3px 7px rgba(255,200,160,.65), 1px 1px 1px rgba(255,253,248,.8), -1px -1px 2px rgba(176,110,70,.28); }
   .rings > span { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); font-size: 10.5px; font-weight: 700; letter-spacing: .12em; color: var(--muted); background: #F4EEE4; padding: 0 6px; }
   .tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 28px; font-size: 14.5px; }
   .tiers h4 { font-size: 14.5px; display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
@@ -1185,10 +1195,10 @@
       <div class="aff rv"><div class="card-h">Can't trust it <span class="count">71 notes</span></div><ul><li>"Is this data up to date?"</li><li>Fake agents use real names</li><li>No clear "delayed" signal</li></ul></div>
       <div class="aff rv"><div class="card-h">Can't use it on a phone <span class="count">54 notes</span></div><ul><li>Pinch-zoom on every page</li><li>PDFs won't open</li><li>No Marathi option</li></ul></div>
     </div>
-    <div class="card quote rv"><span class="qm">“</span><p>I almost paid a booking amount before I knew the project was delayed by two years.</p><cite><b>Interview participant</b>Homebuyer, 34 · Pune</cite></div>
+    <figure class="quote quote--open rv"><span class="qm" aria-hidden="true">“</span><blockquote><p>I almost paid a booking amount before I knew the project was delayed by two years.</p><cite><b>Interview participant</b>Homebuyer, 34 · Pune</cite></blockquote><span class="qm qm--end" aria-hidden="true">”</span></figure>
     <div class="grid2 mt">
-      <div class="card quote rv"><span class="qm">“</span><p>Clients ask me for proof I'm registered. I just send them a screenshot.</p><cite><b>Interview participant</b>Agent, 29 · Thane</cite></div>
-      <div class="card quote rv"><span class="qm">“</span><p>Buyers judge my project from that page, and it looks like a spreadsheet.</p><cite><b>Interview participant</b>Promoter, 47 · Mumbai</cite></div>
+      <figure class="quote quote--open rv"><span class="qm" aria-hidden="true">“</span><blockquote><p>Clients ask me for proof I'm registered. I just send them a screenshot.</p><cite><b>Interview participant</b>Agent, 29 · Thane</cite></blockquote><span class="qm qm--end" aria-hidden="true">”</span></figure>
+      <figure class="quote quote--open rv"><span class="qm" aria-hidden="true">“</span><blockquote><p>Buyers judge my project from that page, and it looks like a spreadsheet.</p><cite><b>Interview participant</b>Promoter, 47 · Mumbai</cite></blockquote><span class="qm qm--end" aria-hidden="true">”</span></figure>
     </div>
   </div>
   <div class="col"><hr class="fold"></div>
@@ -1225,7 +1235,7 @@
   <div class="col sub" data-nav="Assumptions" data-nav-h="What we know, and what we're guessing" data-nav-sub="12 assumptions, validated" id="assumptions">
     <h3>What we know, and what we're guessing</h3>
     <p>Interviews, emails and letters gave me 15+ assumptions, reviewed with leadership and refined to 12. Most users were first-time buyers validating one shortlisted project, so comparison and a glossary ranked low.</p>
-    <div class="card rv">
+    <div class="mt rv">
       <div class="tbl-wrap">
         <table class="tbl">
           <thead><tr><th>Assumption</th><th>What users told us</th><th>Priority</th></tr></thead>
@@ -1308,12 +1318,12 @@
     <h3>Six categories, shaped around user needs</h3>
     <p>I grouped the services into six categories and asked users what they expected inside each. Most became the main navigation.</p>
     <div class="grid3 mt">
-      <div class="card tile rv"><h4>Project Discovery</h4><p>Project, promoter and agent search.</p></div>
-      <div class="card tile rv"><h4>Project Information</h4><p>Buildings, apartments, availability, timelines.</p></div>
-      <div class="card tile rv"><h4>Documents &amp; Approvals</h4><p>Records, certificates and approvals.</p></div>
-      <div class="card tile rv"><h4>Grievance Redressal</h4><p>Complaints, conciliation, appeals, orders.</p></div>
-      <div class="card tile rv"><h4>Stakeholder Services</h4><p>Promoter and agent registration.</p></div>
-      <div class="card tile rv"><h4>Knowledge &amp; Resources</h4><p>FAQs, acts, rules, circulars, reports.</p></div>
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></div><h4>Project Discovery</h4><p>Project, promoter and agent search.</p></div>
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l9-2v18M13 9h7v12M2.5 21h19M7.5 8.5h2M7.5 12.5h2M7.5 16.5h2"/></svg></div><h4>Project Information</h4><p>Buildings, apartments, availability, timelines.</p></div>
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="m9 14 2.2 2.2L15.5 12"/></svg></div><h4>Documents &amp; Approvals</h4><p>Records, certificates and approvals.</p></div>
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M8 20h8M5 7h14M5 7l-2.5 6h5zM19 7l-2.5 6h5z"/></svg></div><h4>Grievance Redressal</h4><p>Complaints, conciliation, appeals, orders.</p></div>
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.7 3-5.8 6.5-5.8s6 2.1 6.5 5.8M16 4.900a3.500 3.500 0 0 1 0 6.200M18 14.800c2 .8 3.200 2.600 3.500 5.200"/></svg></div><h4>Stakeholder Services</h4><p>Promoter and agent registration.</p></div>
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></div><h4>Knowledge &amp; Resources</h4><p>FAQs, acts, rules, circulars, reports.</p></div>
     </div>
   </div>
 
