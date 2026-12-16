@@ -455,6 +455,30 @@
   .steps h4 { font-size: 16px; margin-bottom: 4px; }
   .steps p { font-size: 15px; margin: 0; }
 
+  /* Creased rows: rows straight on the page, divided by small paper folds like the ones between
+     chapters. Each row's lower edge catches the light and ends in a bright crest; the next row
+     starts in its shade. The side ends of the crease fade out. */
+  .rows { margin-top: 32px; }
+  .rows details, .rows .steps > div, .rows-tbl :is(td, th) { border: 0;
+    --crest: linear-gradient(90deg, rgba(255,254,250,0), #FFFEFA 5%, #FFFEFA 95%, rgba(255,254,250,0));
+    --line: linear-gradient(90deg, rgba(150,126,92,0), rgba(150,126,92,.5) 5%, rgba(150,126,92,.5) 95%, rgba(150,126,92,0));
+    --lit: linear-gradient(to top, rgba(255,253,248,.75), rgba(255,253,248,0));
+    --shade: linear-gradient(to bottom, rgba(140,116,82,.24), rgba(140,116,82,.08) 45%, rgba(140,116,82,0)); background-repeat: no-repeat; }
+  .rows .steps > div, .rows details { padding: 22px 0; }
+  .rows .steps > div:first-child, .rows details:first-child { padding-top: 0; }
+  .rows-tbl td, .rows-tbl th { padding-block: 17px; }
+  .rows-tbl thead th { padding-top: 0; }
+  /* tables: drawn on the cells (some browsers paint row backgrounds per cell), so no side fade */
+  .rows-tbl :is(td, th) { --crest: linear-gradient(#FFFEFA, #FFFEFA); --line: linear-gradient(rgba(150,126,92,.5), rgba(150,126,92,.5)); }
+  /* first row: lit lower edge only · middle rows: shade above and lit edge below · last row: shade only */
+  .rows details, .rows .steps > div, .rows-tbl tbody td {
+    background-image: var(--line), var(--shade), var(--crest), var(--lit);
+    background-size: 100% 1px, 100% 12px, 100% 2px, 100% 16px; background-position: 0 0, 0 1px, 0 100%, 0 100%; }
+  .rows details:first-child, .rows .steps > div:first-child, .rows-tbl thead th {
+    background-image: var(--crest), var(--lit); background-size: 100% 2px, 100% 16px; background-position: 0 100%, 0 100%; }
+  .rows details:last-child, .rows .steps > div:last-child, .rows-tbl tbody tr:last-child td {
+    background-image: var(--line), var(--shade); background-size: 100% 1px, 100% 12px; background-position: 0 0, 0 1px; }
+
   /* old website link inside its window */
   .old-link { display: block; position: relative; text-decoration: none; }
   .old-link .bb { display: flex; gap: 6px; align-items: center; padding: 9px 14px; font-size: 12px; color: var(--muted); background: #EFE8DD; position: relative; z-index: 1; }
@@ -1237,7 +1261,7 @@
     <p>Interviews, emails and letters gave me 15+ assumptions, reviewed with leadership and refined to 12. Most users were first-time buyers validating one shortlisted project, so comparison and a glossary ranked low.</p>
     <div class="mt rv">
       <div class="tbl-wrap">
-        <table class="tbl">
+        <table class="tbl rows-tbl">
           <thead><tr><th>Assumption</th><th>What users told us</th><th>Priority</th></tr></thead>
           <tbody>
             <tr><td>Complex legal information</td><td>Citizens struggle with legal and regulatory content.</td><td><span class="prio h">High</span></td></tr>
@@ -1262,7 +1286,7 @@
   <div class="col sub" data-nav="How might we" data-nav-h="How might we…" data-nav-sub="25 questions, six themes" id="hmw">
     <h3>How might we…</h3>
     <p>I turned the key pain points into 25 questions across six themes, each one a design opportunity.</p>
-    <div class="card hmw rv">
+    <div class="hmw rows rv">
       <details open><summary>Search and discovery · 5</summary><ol>
         <li>reduce the steps to find a registered project? <span class="who">Homebuyer</span></li>
         <li>help homebuyers discover projects by location or area? <span class="who">Homebuyer</span></li>
@@ -1363,7 +1387,7 @@
 
   <div class="col sub" data-nav="Wireframes" data-nav-h="Testing directions early" data-nav-sub="Mid-fi to hi-fi" id="prototypes">
     <h3>Testing directions early</h3>
-    <div class="card rv">
+    <div class="rows rv">
       <div class="steps">
         <div><span class="n">1.x</span><div><h4>Mid-fidelity wireframes</h4><p>Officers couldn't read three greyscale options. Sessions turned into explaining layouts instead of discussing decisions.</p></div></div>
         <div><span class="n">2.x</span><div><h4>Three high-fidelity concepts</h4><p>Switching to hi-fi let officers navigate, find the services they expected and give useful feedback.</p></div></div>
