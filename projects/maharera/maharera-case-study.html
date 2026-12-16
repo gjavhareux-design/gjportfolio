@@ -336,20 +336,18 @@
   /* small paper cards (categories, features) */
   .tile h4 { font-size: 16px; margin-bottom: 6px; }
   .tile p { font-size: 14.5px; margin: 0; }
-  .tile .ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 14px; color: var(--accent);
+  .tile .ico, .users-tbl .ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 14px; color: var(--accent);
                background: linear-gradient(145deg, #E9E1D3, #F4EEE4); box-shadow: inset 2px 2px 5px var(--t-sh), inset -2px -2px 5px var(--t-hl); }
   .nowrap { white-space: nowrap; }
-  /* User avatars: face kept in focus (--k = zoom, --ox/--oy place the face at the centre) */
-  .avatars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px 16px; text-align: center; }
-  .who-av { --av: 104px; }
-  .who-av .av { display: block; width: var(--av); height: var(--av); margin: 0 auto 14px; border-radius: 50%;
-                background-size: calc(var(--av) * var(--k, 2.2)) auto; background-repeat: no-repeat;
-                background-position: calc(var(--av) * var(--ox)) calc(var(--av) * var(--oy));
-                box-shadow: 0 0 0 4px var(--paper), 0 0 0 5px var(--rule), 0 10px 22px -12px rgba(0,0,0,.35); }
-  .who-av h4 { font-size: var(--fs-body); margin-bottom: 4px; }
-  .who-av p { font-size: 14px; color: var(--muted); margin: 0; line-height: 1.5; }
-  @media (max-width: 900px) { .avatars { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-  @media (max-width: 560px) { .avatars { grid-template-columns: repeat(2, minmax(0, 1fr)); } .who-av { --av: 88px; } }
+  /* Users table: icon + name, and what they need */
+  .users-tbl { font-size: var(--fs-body); }
+  .users-tbl tbody th { width: 34%; padding: 14px 14px 14px 0; font-size: var(--fs-body); font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--title); vertical-align: middle; }
+  .users-tbl tbody td { vertical-align: middle; }
+  .users-tbl tbody td:last-child { width: auto; font-weight: 400; color: inherit; }
+  .users-tbl tbody tr:last-child th { border-bottom: 0; padding-bottom: 0; } .users-tbl tbody tr:last-child td { padding-bottom: 0; }
+  .users-tbl .u-name { display: flex; align-items: center; gap: 14px; }
+  .users-tbl .ico { margin: 0; flex: none; }
+  @media (max-width: 560px) { .users-tbl tbody th { width: 40%; } .users-tbl .u-name { flex-direction: column; align-items: flex-start; gap: 8px; } }
   /* The short version: 30-second summary after the hero */
   .short { margin-top: 72px; padding: 64px 0 56px; background: #1f1d1b; color: #CFC8BF; }
   .short h2, .short h3, .short .stat b { color: #F5EFE6; }
@@ -372,14 +370,17 @@
   .s-ico--problem { background: linear-gradient(145deg, #3a3d44, #1f2126); }
   .s-ico--did { background: linear-gradient(145deg, #6863c4, var(--mr-indigo)); }
   .s-ico--changed { background: linear-gradient(145deg, #ff8a3d, var(--accent)); }
+  /* metric cards: big number, rule, bold key words, then the detail on its own line */
+  .short .short-impact { font-size: var(--fs-chapter); margin: 48px 0 0; }
   .short .stats { margin-top: 22px; }
-  .short .stat { padding: 20px 24px; }
-  .short .stat b { font-size: clamp(24px, 1.4vw + 18px, 30px); margin-bottom: 4px; }
-  .short .stat span { font-size: 14px; line-height: 1.5; display: block; }
+  .short .stat { padding: 24px; }
+  .short .stat strong { display: block; font-size: var(--fs-sub); font-weight: 700; line-height: 1.35; color: #F5EFE6; margin-bottom: 4px; }
+  .short .stat b { font-size: clamp(36px, 2vw + 22px, 48px); line-height: 1; padding-bottom: 18px; margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .short .stat span { font-size: var(--fs-body); line-height: 1.5; display: block; }
   .short-more { display: inline-flex; gap: 6px; margin-top: 26px; font-size: var(--fs-body); font-weight: 600; text-decoration: none; }
   .short-more:hover { text-decoration: underline; }
   @media (max-width: 720px) { .short-grid { grid-template-columns: 1fr; } }
-  .tile .ico svg { width: 20px; height: 20px; }
+  .tile .ico svg, .users-tbl .ico svg { width: 20px; height: 20px; }
   .tile .for { display: inline-block; margin-top: 12px; font-size: 12px; font-weight: 600; color: var(--accent); }
   .status { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
   .status span { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 99px; }
@@ -910,7 +911,7 @@
 <!-- ================= INTRO (no header images) ================= -->
 <section class="intro" id="overview-top">
   <div class="col">
-    <h1 class="rv">Redesigning MahaRERA: Simplifying Project Discovery and Regulatory Services <span class="dot nowrap">for 6 Million Users</span></h1>
+    <h1 class="rv">Redesigning MahaRERA: Simplifying Project Discovery and Regulatory Services <span class="dot nowrap">for 125+ Million Citizens</span></h1>
     <p class="lede rv">Improved usability and streamlined key user journeys, reducing task completion time by 80% for a better, more efficient user experience.</p>
     <figure class="win rv"><div class="well"><img src="assets/maharera-mockup-devices.webp" alt="The redesigned MahaRERA homepage on a laptop and a phone: a purple search panel for projects, promoters, agents and complaints over a city skyline, with Homebuyers, Promoters and Real Estate Agent corners below" width="1672" height="941" fetchpriority="high"></div></figure>
     <dl class="meta rv">
@@ -934,10 +935,11 @@
       <div class="card short-card rv"><span class="s-ico s-ico--did"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span><h3>What I did</h3><p>I redesigned the homepage around project discovery, bringing search filters, project categories and key user services into one place.</p></div>
       <div class="card short-card rv"><span class="s-ico s-ico--changed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 17 5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg></span><h3>What changed</h3><p>Project search became more visible and easier to access, reducing registered project discovery time by 80%. Information was also made more user-specific, accessible and easier to navigate.</p></div>
     </div>
+    <h3 class="short-impact rv" id="short-impact">Impact</h3>
     <div class="stats">
-      <div class="card stat rv"><b>80<em>%</em></b><span>less time to complete key tasks</span></div>
-      <div class="card stat rv"><b>46 <em>→</em> 82</b><span>System Usability Scale, "Poor" to "Excellent"</span></div>
-      <div class="card stat rv"><b>90<em>%</em></b><span>fewer office visits. Reduced in-person visits through digital service accessibility.</span></div>
+      <div class="card stat rv"><b>80<em>%</em></b><strong>Less time</strong><span>to complete key tasks</span></div>
+      <div class="card stat rv"><b>46 <em>→</em> 82</b><strong>System Usability Scale</strong><span>From “Poor” to “Excellent”</span></div>
+      <div class="card stat rv"><b>90<em>%</em></b><strong>Fewer office visits</strong><span>Reduced in-person visits through digital service accessibility</span></div>
     </div>
     <a class="short-more rv" href="#overview">Read the full story <span aria-hidden="true">↓</span></a>
   </div>
@@ -963,12 +965,17 @@
     <p>Five groups, with different needs, all relying on accurate, accessible and trustworthy information from MahaRERA.</p>
   </div>
   <div class="wide">
-    <div class="avatars mt">
-      <div class="who-av rv"><span class="av" role="img" aria-label="Homebuyer relaxing at home with a cup of coffee" style="background-image:url(assets/U1.jpg);--ox:-1.17;--oy:-0.99"></span><h4>Homebuyers</h4><p>Verify a project · Track progress · Verify agents · Raise a dispute</p></div>
-      <div class="who-av rv"><span class="av" role="img" aria-label="Promoter holding building plans at a construction site" style="background-image:url(assets/U2.jpg);--ox:-0.25;--oy:-1.08"></span><h4>Promoters</h4><p>Register projects · Stay compliant · Update progress · Answer disputes</p></div>
-      <div class="who-av rv"><span class="av" role="img" aria-label="Real estate agent at a laptop beside her MahaRERA certificate" style="background-image:url(assets/U3.jpg);--ox:-1.2;--oy:-1.48"></span><h4>Agents</h4><p>Agent registration · Check projects · Support settlements</p></div>
-      <div class="who-av rv"><span class="av" role="img" aria-label="Complainant reviewing her case on a laptop" style="background-image:url(assets/U4.webp);--k:1.4;--ox:-0.12;--oy:-0.32"></span><h4>Complainants</h4><p>File a complaint · Track status · Hearings &amp; orders</p></div>
-      <div class="who-av rv"><span class="av" role="img" aria-label="Vendor working on a laptop with building models and plans" style="background-image:url(assets/U5.webp);--k:1.5;--ox:-0.24;--oy:-0.65"></span><h4>Vendors</h4><p>Notices &amp; tenders · Submission updates</p></div>
+    <div class="card mt rv">
+      <table class="tbl users-tbl">
+        <thead><tr><th scope="col">Users</th><th scope="col">Needs</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="u-name"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-7 9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-6h4v6"/></svg></span>Homebuyers</span></th><td>Verify a project · Track progress · Verify agents · Raise a dispute</td></tr>
+          <tr><th scope="row"><span class="u-name"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l9-2v18"/><path d="M13 9h7v12"/><path d="M2.5 21h19M7.5 8.5h2M7.5 12.5h2M7.5 16.5h2M16.5 13h.5M16.5 17h.5"/></svg></span>Promoters</span></th><td>Register projects · Stay compliant · Update progress · Answer disputes</td></tr>
+          <tr><th scope="row"><span class="u-name"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2.5 20c.6-3.8 3-6 6.5-6 1.5 0 2.800.4 3.900 1.200"/><path d="m14.500 18 2.200 2.200 4.300-4.400"/></svg></span>Agents</span></th><td>Agent registration · Check projects · Support settlements</td></tr>
+          <tr><th scope="row"><span class="u-name"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12h-8.500L7 20v-4H4z"/><path d="M12 7.500v3.500M12 13.200v.1"/></svg></span>Complainants</span></th><td>File a complaint · Track status · Hearings &amp; orders</td></tr>
+          <tr><th scope="row"><span class="u-name"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8.500L19 7.500V21H6z"/><path d="M14 3v5h5M9 12.500h7M9 16.500h5"/></svg></span>Vendors</span></th><td>Notices &amp; tenders · Submission updates</td></tr>
+        </tbody>
+      </table>
     </div>
   </div>
 
