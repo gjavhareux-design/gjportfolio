@@ -478,14 +478,17 @@
   .rows-tbl thead th + th::after { top: 2px; }
   @media (max-width: 719px) { .rows-tbl :is(td, th) { padding-right: 8px; } .rows-tbl :is(td, th) + :is(td, th) { padding-left: 12px; } }
 
-  /* Grooved icons: the same moulded channel as the row lines, following the icon's strokes.
-     Carved straight into the card (no tile behind); the shading is the #groove filter. */
-  .tile .ico--groove { width: 44px; height: 44px; margin: -2px 0 14px -4px; border-radius: 0; background: none; box-shadow: none; color: #D3C0A3; }
-  .tile .ico--groove svg { width: 44px; height: 44px; stroke-width: 1.9; overflow: visible; filter: url(#groove); }
-
-  /* TRIAL: accent-coloured grooves. To go back to tan, remove the class groove-accent from the grid. */
-  .groove-accent .ico--groove { color: #FF7A29; }
-  .groove-accent .ico--groove svg { filter: url(#groove-orange); }
+  /* Grooved icons: the same moulded channel as the row lines, following the icon's strokes, in the
+     accent colour. Carved straight into the surface (no tile behind). The shading comes from the
+     #groove-* filters at the top of <main>: -l large icons, -s small icons, -d on dark surfaces. */
+  .tile .ico, .users-tbl .ico, .s-ico { width: 44px; height: 44px; border-radius: 0; background: none !important; box-shadow: none; color: #FF7A29; }
+  .tile .ico { margin: -2px 0 14px -4px; }
+  .short-card { grid-template-columns: 40px minmax(0, 1fr); } .s-ico { margin-left: -5px; }
+  .tile .ico svg, .s-ico svg { width: 44px; height: 44px; stroke-width: 1.9; overflow: visible; filter: url(#groove-l); }
+  .s-ico svg { filter: url(#groove-d); }
+  .users-tbl .ico, .users-tbl .ico svg { width: 34px; height: 34px; }
+  .users-tbl .ico svg { stroke-width: 2; overflow: visible; filter: url(#groove-l); }
+  .lbl--ico svg { width: 24px; height: 24px; stroke-width: 2.2; overflow: visible; color: #FF7A29; filter: url(#groove-s); }
 
   /* old website link inside its window */
   .old-link { display: block; position: relative; text-decoration: none; }
@@ -929,6 +932,19 @@
   .cnav-fab.is-shown.is-idle:not([aria-expanded="true"]) { opacity: 1; transform: translateX(26px); }
   .cnav-fab.is-dark .cnav-fab-track { stroke-opacity: .16; }
 
+  /* Chapter navigation: its icons and the reading-progress line are grooves too */
+  .cnav-cat .cnav-dot .ic { stroke: #C6AE8A; stroke-width: 2.4; filter: url(#groove-tan); }
+  .cnav-cat.is-active .cnav-dot .ic { stroke: #FFF4E9; filter: url(#groove-on); }
+  .cnav-wheel.is-dark .cnav-cat:not(.is-active) .cnav-dot .ic { stroke: #A79B8A; filter: url(#groove-d); }
+  .cnav-progress { stroke: #FF7A29; stroke-width: 5; filter: url(#groove-ring); }
+  .cnav-wheel.is-dark .cnav-progress { filter: url(#groove-ring-d); }
+  .cnav-wheel.is-idle:not(.is-open) .cnav-progress { filter: url(#groove-ring) opacity(.7); }
+  .cnav-wheel.is-dark.is-idle:not(.is-open) .cnav-progress { filter: url(#groove-ring-d) opacity(.7); }
+  .cnav-fab .cnav-fab-ic { width: 26px; height: 26px; stroke: #FF7A29; stroke-width: 2.2; filter: url(#groove-s); }
+  .cnav-fab .cnav-fab-prog { stroke: #FF7A29; stroke-width: 4; filter: url(#groove-ring); }
+  .cnav-fab.is-dark .cnav-fab-ic { filter: url(#groove-d); }
+  .cnav-fab.is-dark .cnav-fab-prog { filter: url(#groove-ring-d); }
+
   </style>
 </head>
 <body>
@@ -978,24 +994,65 @@
 
 <nav class="cnav" id="cnav" aria-label="Chapter navigation"></nav>
 
-<!-- groove filter for .ico--groove: lit lip under each stroke, dark top-left inner wall -->
+<!-- groove filters for the icons: lit lip under each stroke, dark top-left inner wall -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-  <filter id="groove" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
-    <feOffset in="SourceAlpha" dx=".3" dy="1.1" result="lipA"/><feGaussianBlur in="lipA" stdDeviation=".35" result="lipB"/>
-    <feFlood flood-color="#FFFDF7"/><feComposite in2="lipB" operator="in" result="lip"/>
+  <filter id="groove-l" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+    <feOffset in="SourceAlpha" dx="0.33" dy="1.1" result="lipA"/><feGaussianBlur in="lipA" stdDeviation=".35" result="lipB"/>
+    <feFlood flood-color="#FFFDF7" flood-opacity="1"/><feComposite in2="lipB" operator="in" result="lip"/>
     <feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
-    <feOffset in="inv" dx=".7" dy="1.1" result="o"/><feGaussianBlur in="o" stdDeviation=".55" result="wallB"/>
-    <feFlood flood-color="#7A5A34" flood-opacity=".85"/><feComposite in2="wallB" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="wall"/>
+    <feOffset in="inv" dx="0.7" dy="1.1" result="o"/><feGaussianBlur in="o" stdDeviation="0.55" result="wallB"/>
+    <feFlood flood-color="#9A3200" flood-opacity="0.95"/><feComposite in2="wallB" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="wall"/>
     <feMerge><feMergeNode in="lip"/><feMergeNode in="SourceGraphic"/><feMergeNode in="wall"/></feMerge>
   </filter>
-  <filter id="groove-orange" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
-    <feOffset in="SourceAlpha" dx=".3" dy="1.1" result="lipA"/><feGaussianBlur in="lipA" stdDeviation=".35" result="lipB"/>
-    <feFlood flood-color="#FFFDF7"/><feComposite in2="lipB" operator="in" result="lip"/>
+  <filter id="groove-s" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+    <feOffset in="SourceAlpha" dx="0.27" dy="0.9" result="lipA"/><feGaussianBlur in="lipA" stdDeviation=".35" result="lipB"/>
+    <feFlood flood-color="#FFFDF7" flood-opacity="1"/><feComposite in2="lipB" operator="in" result="lip"/>
     <feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
-    <feOffset in="inv" dx=".7" dy="1.1" result="o"/><feGaussianBlur in="o" stdDeviation=".55" result="wallB"/>
-    <feFlood flood-color="#9A3200" flood-opacity=".95"/><feComposite in2="wallB" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="wall"/>
+    <feOffset in="inv" dx="0.4" dy="0.8" result="o"/><feGaussianBlur in="o" stdDeviation="0.4" result="wallB"/>
+    <feFlood flood-color="#9A3200" flood-opacity="0.9"/><feComposite in2="wallB" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="wall"/>
     <feMerge><feMergeNode in="lip"/><feMergeNode in="SourceGraphic"/><feMergeNode in="wall"/></feMerge>
-  </filter></defs></svg>
+  </filter>
+  <filter id="groove-d" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+    <feOffset in="SourceAlpha" dx="0.30" dy="1" result="lipA"/><feGaussianBlur in="lipA" stdDeviation=".35" result="lipB"/>
+    <feFlood flood-color="#FFFFFF" flood-opacity="0.2"/><feComposite in2="lipB" operator="in" result="lip"/>
+    <feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+    <feOffset in="inv" dx="0.6" dy="1" result="o"/><feGaussianBlur in="o" stdDeviation="0.5" result="wallB"/>
+    <feFlood flood-color="#5A1B00" flood-opacity="0.95"/><feComposite in2="wallB" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="wall"/>
+    <feMerge><feMergeNode in="lip"/><feMergeNode in="SourceGraphic"/><feMergeNode in="wall"/></feMerge>
+  </filter>
+  <filter id="groove-tan" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+    <feOffset in="SourceAlpha" dx="0.36" dy="1.2" result="lipA"/><feGaussianBlur in="lipA" stdDeviation=".35" result="lipB"/>
+    <feFlood flood-color="#FFFDF7" flood-opacity="1"/><feComposite in2="lipB" operator="in" result="lip"/>
+    <feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+    <feOffset in="inv" dx="0.6" dy="1.1" result="o"/><feGaussianBlur in="o" stdDeviation="0.5" result="wallB"/>
+    <feFlood flood-color="#5C4122" flood-opacity="0.9"/><feComposite in2="wallB" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="wall"/>
+    <feMerge><feMergeNode in="lip"/><feMergeNode in="SourceGraphic"/><feMergeNode in="wall"/></feMerge>
+  </filter>
+  <filter id="groove-on" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+    <feOffset in="SourceAlpha" dx="0.33" dy="1.1" result="lipA"/><feGaussianBlur in="lipA" stdDeviation=".35" result="lipB"/>
+    <feFlood flood-color="#FFB887" flood-opacity="0.9"/><feComposite in2="lipB" operator="in" result="lip"/>
+    <feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+    <feOffset in="inv" dx="0.5" dy="1" result="o"/><feGaussianBlur in="o" stdDeviation="0.5" result="wallB"/>
+    <feFlood flood-color="#7A2600" flood-opacity="0.75"/><feComposite in2="wallB" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="wall"/>
+    <feMerge><feMergeNode in="lip"/><feMergeNode in="SourceGraphic"/><feMergeNode in="wall"/></feMerge>
+  </filter>
+  <filter id="groove-ring" filterUnits="userSpaceOnUse" x="-156" y="-156" width="312" height="312" color-interpolation-filters="sRGB">
+    <feOffset in="SourceAlpha" dx="0.33" dy="1.1" result="lipA"/><feGaussianBlur in="lipA" stdDeviation=".35" result="lipB"/>
+    <feFlood flood-color="#FFFDF7" flood-opacity="1"/><feComposite in2="lipB" operator="in" result="lip"/>
+    <feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+    <feOffset in="inv" dx="0.5" dy="1" result="o"/><feGaussianBlur in="o" stdDeviation="0.6" result="wallB"/>
+    <feFlood flood-color="#9A3200" flood-opacity="0.9"/><feComposite in2="wallB" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="wall"/>
+    <feMerge><feMergeNode in="lip"/><feMergeNode in="SourceGraphic"/><feMergeNode in="wall"/></feMerge>
+  </filter>
+  <filter id="groove-ring-d" filterUnits="userSpaceOnUse" x="-156" y="-156" width="312" height="312" color-interpolation-filters="sRGB">
+    <feOffset in="SourceAlpha" dx="0.33" dy="1.1" result="lipA"/><feGaussianBlur in="lipA" stdDeviation=".35" result="lipB"/>
+    <feFlood flood-color="#FFFFFF" flood-opacity="0.2"/><feComposite in2="lipB" operator="in" result="lip"/>
+    <feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+    <feOffset in="inv" dx="0.5" dy="1" result="o"/><feGaussianBlur in="o" stdDeviation="0.6" result="wallB"/>
+    <feFlood flood-color="#5A1B00" flood-opacity="0.95"/><feComposite in2="wallB" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="wall"/>
+    <feMerge><feMergeNode in="lip"/><feMergeNode in="SourceGraphic"/><feMergeNode in="wall"/></feMerge>
+  </filter>
+</defs></svg>
 
 <main id="main">
 
@@ -1368,13 +1425,13 @@
   <div class="col sub" data-nav="Information architecture" data-nav-h="Six categories" data-nav-sub="Shaped around user needs" id="categories">
     <h3>Six categories, shaped around user needs</h3>
     <p>I grouped the services into six categories and asked users what they expected inside each. Most became the main navigation.</p>
-    <div class="grid3 mt groove-accent">
-      <div class="card tile rv"><div class="ico ico--groove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></div><h4>Project Discovery</h4><p>Project, promoter and agent search.</p></div>
-      <div class="card tile rv"><div class="ico ico--groove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l9-2v18M13 9h7v12M2.5 21h19M7.5 8.5h2M7.5 12.5h2M7.5 16.5h2"/></svg></div><h4>Project Information</h4><p>Buildings, apartments, availability, timelines.</p></div>
-      <div class="card tile rv"><div class="ico ico--groove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="m9 14 2.2 2.2L15.5 12"/></svg></div><h4>Documents &amp; Approvals</h4><p>Records, certificates and approvals.</p></div>
-      <div class="card tile rv"><div class="ico ico--groove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M8 20h8M5 7h14M5 7l-2.5 6h5zM19 7l-2.5 6h5z"/></svg></div><h4>Grievance Redressal</h4><p>Complaints, conciliation, appeals, orders.</p></div>
-      <div class="card tile rv"><div class="ico ico--groove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.7 3-5.8 6.5-5.8s6 2.1 6.5 5.8M16 4.900a3.500 3.500 0 0 1 0 6.200M18 14.800c2 .8 3.200 2.600 3.500 5.200"/></svg></div><h4>Stakeholder Services</h4><p>Promoter and agent registration.</p></div>
-      <div class="card tile rv"><div class="ico ico--groove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></div><h4>Knowledge &amp; Resources</h4><p>FAQs, acts, rules, circulars, reports.</p></div>
+    <div class="grid3 mt">
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></div><h4>Project Discovery</h4><p>Project, promoter and agent search.</p></div>
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l9-2v18M13 9h7v12M2.5 21h19M7.5 8.5h2M7.5 12.5h2M7.5 16.5h2"/></svg></div><h4>Project Information</h4><p>Buildings, apartments, availability, timelines.</p></div>
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="m9 14 2.2 2.2L15.5 12"/></svg></div><h4>Documents &amp; Approvals</h4><p>Records, certificates and approvals.</p></div>
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M8 20h8M5 7h14M5 7l-2.5 6h5zM19 7l-2.5 6h5z"/></svg></div><h4>Grievance Redressal</h4><p>Complaints, conciliation, appeals, orders.</p></div>
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.7 3-5.8 6.5-5.8s6 2.1 6.5 5.8M16 4.900a3.500 3.500 0 0 1 0 6.200M18 14.800c2 .8 3.200 2.600 3.500 5.200"/></svg></div><h4>Stakeholder Services</h4><p>Promoter and agent registration.</p></div>
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></div><h4>Knowledge &amp; Resources</h4><p>FAQs, acts, rules, circulars, reports.</p></div>
     </div>
   </div>
 
@@ -1910,7 +1967,7 @@
         const at = svgEl('g', {}, a);                       // position (attribute) …
         const dot = svgEl('g', { class: 'cnav-dot' }, at);  // … kept apart from the CSS hover scale
         svgEl('circle', { class: 'bg', r: R_DOT }, dot);
-        const ic = svgEl('g', { class: 'ic', transform: 'translate(-9 -9) scale(.75)' }, dot);
+        const ic = svgEl('g', { class: 'ic', transform: 'translate(-10 -10) scale(.8333)' }, dot);
         ic.innerHTML = c.icon;
         Object.assign(c, { cat: a, at, nameG: name, text, th: ang(c.index + .5), w: 0, ly: null, hid: null });
       });
