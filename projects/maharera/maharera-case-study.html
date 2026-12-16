@@ -54,6 +54,8 @@
        on laptop, iPad landscape and desktop; the full width minus 1rem each side below that */
     --frame: calc(100% - 2rem);
     --t-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23FFFFFF' surfaceScale='1.35'%3E%3CfeDistantLight azimuth='45' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23p%29' opacity='0.34'/%3E%3C/svg%3E");
+    /* the same grain and light on charcoal paper, for dark sections */
+    --t-grain-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23252221' surfaceScale='0.85'%3E%3CfeDistantLight azimuth='45' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23p%29'/%3E%3C/svg%3E");
     --t-surface: linear-gradient(145deg, #FAF6F0 0%, #F5EFE6 60%, #F1EBE1 100%);
     --t-hl: #FFFDF8; --t-sh: #CFC4AE;
     --t-raise: 4px 4px 9px rgba(176,160,134,0.24), 14px 14px 38px rgba(176,160,134,0.16),
@@ -375,10 +377,13 @@
   .users-tbl .ico { margin: 0; flex: none; }
   @media (max-width: 560px) { .users-tbl tbody th { width: 40%; } .users-tbl .u-name { flex-direction: column; align-items: flex-start; gap: 8px; } }
   /* The short version: 30-second summary after the hero */
-  .short { margin-top: 72px; padding: 64px 0 56px; background: #1f1d1b; color: #CFC8BF; }
+  .short { margin-top: 72px; padding: 64px 0 56px; background: #1f1d1b var(--t-grain-dark) 0 0 / 320px 320px; color: #CFC8BF; }
   .short h2, .short h3, .short .stat b { color: #F5EFE6; }
   .short .short-time { color: #A39B91; }
-  .short .card { background: #2a2826; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.07), 0 18px 30px -22px rgba(0,0,0,.8); }
+  /* raised dark paper: lit top-left edge, shade to the bottom right */
+  .short .card { background: linear-gradient(145deg, rgba(255,248,240,.085), rgba(255,248,240,.04)) 0 0 / 100% 100%, #2a2826 var(--t-grain-dark) 0 0 / 320px 320px; background-blend-mode: normal;
+    box-shadow: 4px 4px 10px rgba(0,0,0,.34), 14px 14px 34px rgba(0,0,0,.26), -3px -3px 9px rgba(255,248,238,.03),
+                inset 1px 1px 0 rgba(255,248,238,.13), inset -1px -1px 0 rgba(0,0,0,.3); }
   .short .card p, .short .stat span { color: #CFC8BF; }
   .short .short-more { color: #ff8a3d; }
   .short .s-ico--problem { background: linear-gradient(145deg, #5a5d65, #3a3c42); }
@@ -898,7 +903,7 @@
      marked data-dark-header) the script adds .is-dark and the same recessed wheel turns to dark
      paper. Two surfaces are stacked and cross-faded, in step with the header's .8s change. */
   .cnav-glass::after { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease;
-    background: linear-gradient(145deg, #141210, #1b1917); }
+    background: linear-gradient(145deg, rgba(10,9,8,.5), rgba(10,9,8,.22)) 0 0 / 100% 100%, #171513 var(--t-grain-dark) 0 0 / 320px 320px; }
   .cnav-backdrop { transition: opacity .8s ease; }
   .cnav-backdrop--dark { filter: url(#cn-cut-dark); opacity: 0; }
   .cnav-cat .cnav-dot .bg { transition: fill .8s ease, stroke .3s ease, filter .8s ease; }
