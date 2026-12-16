@@ -536,6 +536,11 @@
       box-shadow: var(--t-raise); }
     #contact.is-black a.contact-card.btn-paper:hover { background: var(--t-grain), linear-gradient(145deg, #121214, #18181A); background-size: 320px 320px, 100% 100%; background-blend-mode: soft-light, normal;
       box-shadow: var(--t-press); }
+    /* Contact form card: the same raised paper as the project cards */
+    #contact form.contact-card { background: var(--t-grain), var(--t-surface); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal; border-color: transparent;
+      box-shadow: var(--t-raise-lg); }
+    #contact.is-black form.contact-card { background: var(--t-grain), var(--t-surface); background-size: 320px 320px, 100% 100%; background-blend-mode: soft-light, normal; border-color: transparent;
+      box-shadow: var(--t-raise-lg); }
     #work.is-black .tag-engraved { background: linear-gradient(145deg, #0F0F11, #19191C) !important; border-color: rgba(255,255,255,0.06) !important; color: #B9B5AE; }
     /* The end of the Work section turns black together with Contact */
     #work { transition: background-color 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
