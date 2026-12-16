@@ -540,8 +540,8 @@
        chapter being read at 9 o'clock. Only the current chapter and the ones
        still to come are shown (current highlighted, the rest dimmed). A thin
        outer ring fills as you read. It comes in as the short version ends and
-       turns dark over dark sections (data-dark-header). When you stop scrolling everything fades
-       back except the current chapter; hovering unrolls the wheel into a
+       turns dark over dark sections (data-dark-header). It slides in from the right while you
+       scroll; 1.5s after you stop it slides back, leaving the current chapter's icon; hovering unrolls the wheel into a
        vertical list.
        Mobile / touch: a small chapter button at the bottom-right opens a
        bottom sheet.
@@ -855,6 +855,19 @@
   .cnav-fab.is-shown { transition: opacity .35s ease, transform .4s cubic-bezier(.22, 1, .36, 1), background-color .8s ease, border-color .8s ease; }
   .cnav-fab.is-dark { background: rgba(12,12,14,.84); border-color: rgba(255,255,255,.12); }
   .cnav-fab .cnav-fab-track { transition: stroke .8s ease, stroke-opacity .8s ease; }
+
+  /* Slide, don't fade: the navigation slides in from the right edge while the visitor scrolls, and
+     1.5s after they stop it slides back (.is-idle), leaving a slice with the current chapter's icon.
+     The wheel's positions are set in place(); the icon settles into the slice in render(). */
+  .cnav-wheel { opacity: 1; transition: transform .75s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .75s; }
+  .cnav-wheel.is-shown { transition: transform .75s cubic-bezier(.22, 1, .36, 1), visibility 0s; }
+  .cnav-wheel.is-idle:not(.is-open) .cnav-cat:not(.is-cur) { opacity: 0; pointer-events: none; }
+  .cnav-wheel.is-idle:not(.is-open) .cnav-cat.is-cur .cnav-dot { opacity: 1 !important; }
+  .cnav-wheel.is-idle:not(.is-open) .cnav-cat .cnav-name text { opacity: 0 !important; }
+  .cnav-fab { opacity: 1; transform: translateX(80px);
+    transition: opacity .35s ease, transform .6s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .6s, background-color .8s ease, border-color .8s ease; }
+  .cnav-fab.is-shown { transition: opacity .35s ease, transform .6s cubic-bezier(.22, 1, .36, 1), visibility 0s, background-color .8s ease, border-color .8s ease; }
+  .cnav-fab.is-shown.is-idle:not([aria-expanded="true"]) { opacity: 1; transform: translateX(26px); }
   .cnav-fab.is-dark .cnav-fab-track { stroke-opacity: .16; }
 
   </style>
@@ -1624,7 +1637,7 @@
   (() => {
     const CFG = {
       readLine: .38,       // a section counts as "being read" once its top passes 38% of the screen
-      idleAfter: 1100,     // ms without scrolling before the wheel dims
+      idleAfter: 1500,     // ms without scrolling before the navigation slides back to the edge
       hoverDelay: 110,     // ms the pointer must rest on the wheel before it opens
       closeDelay: 260,     // ms after the pointer leaves before it closes
       size: .20,           // menu diameter as a share of the window width (desktop)
@@ -1795,6 +1808,7 @@
       const R_ICON = 94, R_DOT = 16, R_RING = 140;    // icon ring, icon size, progress ring (vertical radii)
       const KX = 1;                                 // the wheel is an upright ellipse: width = KX × height
       const ROW = 42;                                 // vertical list: row height
+      const TUCK_EDGE = 80, TUCK_ICON = -109;         // tucked: where the window edge cuts the wheel, and where the icon sits
       const EDGE = 14;                                // the window's right edge, measured from the wheel's centre
       // one shape that is a circle on the wheel and a rounded rectangle around the list.
       // backdrop = soft disc in the page colour; card = white card that fades in as it straightens;
@@ -1836,6 +1850,12 @@
       // wheel ↔ list morph runs on a clock (not per frame) so it looks the same on every screen
       const MORPH_MS = 820;
       let mShown = 0, mFrom = 0, mTo = 0, mT0 = 0;   // 0 = wheel, 1 = list
+      let tk = 0, tkFrom = 0, tkTo = 0, tkT0 = 0;    // 0 = slid out, 1 = tucked at the edge
+      function setTucked(v) {
+        wheel.classList.toggle('is-idle', v);
+        if (tkTo !== +v) { tkFrom = tk; tkTo = +v; tkT0 = performance.now(); }
+        place(); kick();
+      }
       function morphTo(v) {
         mFrom = mShown; mTo = v; mT0 = performance.now();
       }
@@ -1878,7 +1898,9 @@
         if (Math.abs(p - pShown) < .0008) pShown = p;
         const mt = Math.min(1, (performance.now() - mT0) / ((fast ? 480 : MORPH_MS) * Math.max(.35, Math.abs(mTo - mFrom))));
         mShown = mFrom + (mTo - mFrom) * mt;
-        let busy = pShown !== p || mt < 1;
+        const tt = Math.min(1, (performance.now() - tkT0) / 600);
+        tk = tkFrom + (tkTo - tkFrom) * (1 - Math.pow(1 - tt, 3));
+        let busy = pShown !== p || mt < 1 || tt < 1;
 
         const q = qOf(pShown), n = chapters.length, r = rotFor(q);
         const eS = ease(mShown);
@@ -1914,7 +1936,10 @@
         chapters.forEach(c => {
           // wheel position
           const a = rad(c.th + r), ca = Math.cos(a), sa = Math.sin(a);
-          const wx = R_ICON * KX * ca, wy = R_ICON * sa;
+          // (tucked: the current chapter's icon moves to the middle of the visible slice)
+          const tuck = c.index === cur ? tk : 0;
+          const wx = lerp(R_ICON * KX * ca, TUCK_ICON, tuck), wy = lerp(R_ICON * sa, 0, tuck);
+          c.cat.classList.toggle('is-cur', c.index === cur);
           // list position: every chapter, in page order
           const ty = (c.index - (n - 1) / 2) * ROW;
           // stagger radiates out from the current chapter, so it stays put while the rest gather round it
@@ -1969,24 +1994,30 @@
       }
       function place() {
         let { s, cx, cy } = geom();
-        if (!wheel.classList.contains('is-shown')) cx += 80;
+        if (!wheel.classList.contains('is-shown')) cx = innerWidth + (R_RING + 30) * s;          // off-screen
+        else if (wheel.classList.contains('is-idle') && !open) cx = innerWidth + TUCK_EDGE * s;   // tucked
         wheel.style.transform = `translate(${(cx - 300).toFixed(1)}px, ${(cy - 300).toFixed(1)}px) scale(${s.toFixed(4)})`;
       }
       function setOpen(v) {
         if (open === v) return;
         open = v;
         wheel.classList.toggle('is-open', v);
-        if (v) wheel.classList.remove('is-idle'); else scheduleIdle();
+        if (v) { clearTimeout(idleT); setTucked(false); } else scheduleIdle();
         morphTo(v ? 1 : 0);
         kick();
       }
 
-      wheel.addEventListener('pointerenter', () => {
+      wheel.addEventListener('pointerenter', e => {
         clearTimeout(leaveT);
         if (!wheel.classList.contains('is-shown')) return;
-        wheel.classList.remove('is-idle');
-        hoverT = setTimeout(() => setOpen(true), CFG.hoverDelay);
+        if (moved(e)) openSoon();
       });
+      // only a pointer that really moves opens the list, not the wheel sliding in under a resting one
+      let px = -1, py = -1;
+      const moved = e => e.clientX !== px || e.clientY !== py;
+      const openSoon = () => { clearTimeout(hoverT); hoverT = setTimeout(() => setOpen(true), CFG.hoverDelay); };
+      wheel.addEventListener('pointermove', e => { if (!open && moved(e)) openSoon(); });
+      addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; }, { passive: true });
       wheel.addEventListener('pointerleave', () => {
         clearTimeout(hoverT);
         leaveT = setTimeout(() => setOpen(false), CFG.closeDelay);
@@ -2006,19 +2037,34 @@
         a.blur();
       });
 
+      let goT = 0;
       function go(id) {
         const t = document.getElementById(id);
         if (!t) return;
         t.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
+        // images that load on the way push the chapter down: once the page stops, correct the
+        // landing (for up to 6s, and never after the visitor scrolls, taps or types)
+        clearInterval(goT);
+        const t0 = performance.now(), stop = () => clearInterval(goT);
+        let lastY = -1, lastTop = null;
+        ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(n => addEventListener(n, stop, { once: true, passive: true }));
+        goT = setInterval(() => {
+          if (performance.now() - t0 > 6000) return stop();
+          const still = Math.abs(scrollY - lastY) < 1, top = t.getBoundingClientRect().top;
+          lastY = scrollY;
+          if (!still || top === lastTop) return;
+          lastTop = top;
+          t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 150);
         history.replaceState(null, '', '#' + id);
       }
 
       function scheduleIdle() {
-        wheel.classList.remove('is-idle');
+        setTucked(false);
         fab.classList.remove('is-idle');
         clearTimeout(idleT);
         idleT = setTimeout(() => {
-          if (!open) wheel.classList.add('is-idle');
+          if (!open) setTucked(true);
           fab.classList.add('is-idle');
         }, CFG.idleAfter);
       }
@@ -2128,6 +2174,7 @@
         sheetOpen = false;
         clipToFab();                     // shrink back into the button
         sheet.classList.remove('is-open');
+        scheduleIdle();
         panel.style.setProperty('--drag', '0px');
         fab.setAttribute('aria-expanded', 'false');
         if (then) then(); else fab.focus({ preventScroll: true });
