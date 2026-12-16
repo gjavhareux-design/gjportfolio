@@ -455,30 +455,28 @@
   .steps h4 { font-size: 16px; margin-bottom: 4px; }
   .steps p { font-size: 15px; margin: 0; }
 
-  /* Scored rows: rows straight on the page, divided by a thin line pressed into the paper.
-     Across the line: the paper lifts to a soft highlight, drops into a fine tan groove, and comes
-     up again in a lit lip. --above closes a row, --below opens the next one.
-     Tables also get faint vertical scores between columns, which stop short of the lines. */
+  /* Grooved rows: rows straight on the page, divided by lines moulded into the surface, like the
+     grooves on an old radio or a 90s interface. Each line is a real shape, not a stroke: a thin
+     channel with rounded ends, dark along its top inner wall, with a lit lip along its lower edge
+     only. Tables also get shorter, shallower grooves between columns. */
   .rows { margin-top: 32px; }
-  .rows details, .rows .steps > div, .rows-tbl :is(td, th) { border: 0; background-repeat: no-repeat;
-    --above: linear-gradient(to top, rgba(160,122,78,.72) 0 1px, rgba(196,165,128,.42) 1px 2px, rgba(255,252,245,.8) 2px, rgba(255,252,245,.28) 6px, rgba(255,252,245,0) 11px);
-    --below: linear-gradient(to bottom, rgba(255,253,248,.95) 0 1px, rgba(255,253,248,.5) 2px, rgba(170,140,100,.07) 4px, rgba(170,140,100,.05) 9px, rgba(170,140,100,0) 15px);
-    --side: linear-gradient(90deg, rgba(160,122,78,.2) 0 1px, rgba(160,122,78,.1) 1px 2px, rgba(255,253,248,.45) 2px 3px); }
-  .rows .steps > div, .rows details { padding: 22px 0; }
+  .rows details, .rows .steps > div, .rows-tbl :is(td, th) { border: 0; position: relative; }
+  .rows .steps > div, .rows details { padding: 24px 0; }
   .rows .steps > div:first-child, .rows details:first-child { padding-top: 0; }
-  .rows details, .rows .steps > div { background-image: var(--below), var(--above); background-size: 100% 15px, 100% 11px; background-position: 0 0, 0 100%; }
-  .rows details:first-child, .rows .steps > div:first-child { background-image: var(--above); background-size: 100% 11px; background-position: 0 100%; }
-  .rows details:last-child, .rows .steps > div:last-child { background-image: var(--below); background-size: 100% 15px; background-position: 0 0; }
-  .rows-tbl td, .rows-tbl th { padding-block: 17px; }
+  .rows details + details::before, .rows .steps > div + div::before, .rows-tbl tbody td:first-child::before, .rows-tbl :is(td, th) + :is(td, th)::after {
+    content: ""; position: absolute; border-radius: 99px; pointer-events: none; background: #DDCDB4;
+    box-shadow: inset 0 1px 1px rgba(122,90,52,.5), inset 1px 0 1px rgba(122,90,52,.35), 0 1px 0 #FFFDF7, 0 2px 1.5px rgba(255,253,247,.7); }
+  .rows details + details::before, .rows .steps > div + div::before { left: 0; right: 0; top: -1px; height: 3px; }
+  .rows-tbl td, .rows-tbl th { padding-block: 18px; }
   .rows-tbl thead th { padding-top: 4px; }
-  .rows-tbl :is(td, th) + :is(td, th) { padding-left: 18px; }
-  /* drawn on the cells, so every browser paints them alike; --s is the column score (none before the first) */
-  .rows-tbl :is(td, th) { --s: none; --g: 8px; background-size: 100% 15px, 100% 11px, 3px calc(100% - 2 * var(--g)); background-position: 0 0, 0 100%, 0 var(--g); }
-  .rows-tbl :is(td, th) + :is(td, th) { --s: var(--side); }
-  .rows-tbl tbody td { background-image: var(--below), var(--above), var(--s); }
-  .rows-tbl thead th { background-image: none, var(--above), var(--s); }
-  .rows-tbl tbody tr:last-child td { background-image: var(--below), none, var(--s); }
-  @media (max-width: 719px) { .rows-tbl :is(td, th) { padding-right: 8px; } .rows-tbl :is(td, th) + :is(td, th) { padding-left: 10px; } }
+  .rows-tbl :is(td, th) + :is(td, th) { padding-left: 20px; }
+  /* one unbroken groove per row: drawn from the first cell, as wide as the table's wrapper */
+  .tbl-wrap:has(.rows-tbl) { container-type: inline-size; }
+  .rows-tbl tbody td:first-child::before { left: 1px; width: calc(100cqw - 2px); top: -1px; height: 3px; }
+  .rows-tbl :is(td, th) + :is(td, th)::after { left: 0; width: 2px; top: 10px; bottom: 10px; background: #E3D8C6;
+    box-shadow: inset 1px 0 1px rgba(122,90,52,.16), inset 0 1px 1px rgba(122,90,52,.25), 1px 0 0 rgba(255,253,247,.7), 0 1px 0 rgba(255,253,247,.8); }
+  .rows-tbl thead th + th::after { top: 2px; }
+  @media (max-width: 719px) { .rows-tbl :is(td, th) { padding-right: 8px; } .rows-tbl :is(td, th) + :is(td, th) { padding-left: 12px; } }
 
   /* old website link inside its window */
   .old-link { display: block; position: relative; text-decoration: none; }
