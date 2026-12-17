@@ -1,0 +1,2502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>MahaRERA Website Case Study | Ganesh Javhare</title>
+  <meta name="description" content="Redesigning the MahaRERA public website: simpler project discovery and regulatory services for 6 million homebuyers, promoters and agents. A UX case study by Ganesh Javhare.">
+  <meta property="og:title" content="MahaRERA Website — Case Study by Ganesh Javhare">
+  <meta property="og:description" content="Making real estate regulation easy to understand for 6 million users.">
+  <meta property="og:image" content="https://www.gjuxdesign.in/assets/home/maharera-hero.webp">
+  <meta property="og:type" content="article">
+  <link rel="preload" href="../../assets/fonts/google-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/fonts/google-sans.css">
+  <style>
+  /* handwriting, for the sticky notes only */
+  @font-face { font-family: 'Caveat'; font-weight: 600; font-display: swap; src: url('../../assets/fonts/caveat-latin.woff2') format('woff2'); }
+  /* =====================================================================================
+     MahaRERA case study
+     ─ Layout: a single reading column (Tabfolio-style case study): intro → meta row →
+       Overview → Problem → Research → Define → Ideation → Designs → Impact → Lessons →
+       Explore more → footer. The section tabs in the header follow the reader.
+     ─ Look: the portfolio homepage's own paper. Same cream paper and grain, raised paper
+       cards (--t-raise), image windows cut through the paper (.win), paper folds between
+       sections, the light glass header, the orange tactile button and the same footer.
+     ─ Rules: every picture sits in an image window (.win); every chart, number, table or
+       diagram sits in a paper card (.card). Text sits on the page.
+     ─ Chapters: each <section class="chap" data-chapter="NN · Name"> is a header tab and a
+       stop on the circular chapter navigation; each <div data-nav="…"> inside is a sub-stop.
+     ===================================================================================== */
+
+  :root {
+    /* Type scale: grows with the viewport, never above the max */
+    --fs-hero: clamp(30px, 4.2vw + 12px, 48px);     /* hero heading, max 48 */
+    --fs-chapter: clamp(22px, 1.6vw + 16px, 28px);  /* chapter heading, max 28 */
+    --fs-sub: clamp(16px, 0.6vw + 13px, 18px);      /* subheading, max 18 */
+    --fs-body: clamp(15px, 0.3vw + 13.5px, 16px);   /* body text, max 16 */
+    --fs-label: clamp(13px, 0.2vw + 12px, 14px);    /* orange section label, max 14 */
+    --page: #F5EFE6;                 /* homepage paper colour */
+    --paper: #F5EFE6;
+    --title: #262422;                /* headings */
+    --text: #484440;                 /* body */
+    --muted: #7A746D;                /* labels, captions */
+    --rule: rgba(38,36,34,0.10);
+    --accent: #ff5f00;               /* site accent (orange) */
+    --accent-soft: #FFE6D6;
+    --ink: #36383d;
+    --set-heading-color: #262422;
+    --mr-indigo: #4B469C;            /* MahaRERA brand, used only for MahaRERA content */
+    --mr-coral: #FE5858;
+    --good: #2F7D4F; --bad: #C2410C;
+    /* Golden-ratio width, the same as the homepage header: 61.8% of the viewport (max 1024px)
+       on laptop, iPad landscape and desktop; the full width minus 1rem each side below that */
+    --frame: calc(100% - 2rem);
+    --t-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23FFFFFF' surfaceScale='1.35'%3E%3CfeDistantLight azimuth='45' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23p%29' opacity='0.34'/%3E%3C/svg%3E");
+    /* the same grain and light on charcoal paper, for dark sections */
+    --t-grain-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23252221' surfaceScale='0.85'%3E%3CfeDistantLight azimuth='45' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23p%29'/%3E%3C/svg%3E");
+    --t-surface: linear-gradient(145deg, #FAF6F0 0%, #F5EFE6 60%, #F1EBE1 100%);
+    --t-hl: #FFFDF8; --t-sh: #CFC4AE;
+    --t-raise: 4px 4px 9px rgba(176,160,134,0.24), 14px 14px 38px rgba(176,160,134,0.16),
+               -4px -4px 9px rgba(255,255,255,0.65), -14px -14px 38px rgba(255,255,255,0.4),
+               inset 1px 1px 0 rgba(255,255,255,0.9), inset -1px -1px 0 rgba(176,160,134,0.18);
+    --t-raise-lg: 6px 6px 14px rgba(176,160,134,0.22), 24px 24px 64px rgba(176,160,134,0.15),
+                  -6px -6px 14px rgba(255,255,255,0.65), -22px -22px 58px rgba(255,255,255,0.4),
+                  inset 1.5px 1.5px 0 rgba(255,255,255,0.9), inset -1.5px -1.5px 0 rgba(176,160,134,0.16);
+    --t-press: inset 4px 4px 10px rgba(176,160,134,0.42), inset -4px -4px 10px rgba(255,255,255,0.85);
+    --t-press-deep: inset 6px 6px 13px rgba(176,160,134,0.5), inset -4px -4px 10px rgba(255,255,255,0.85);
+    --well: inset 6px 6px 14px rgba(110,88,55,0.24), inset 1.5px 1.5px 3px rgba(110,88,55,0.2),
+            inset -4px -4px 10px rgba(110,88,55,0.1), inset -1px -1px 2px rgba(110,88,55,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 120px; overflow-x: clip; }
+  body { overflow-x: hidden; }
+  /* Smooth scrolling (Lenis), as on the homepage: plays whatever the device's reduce-motion setting */
+  html.lenis, html.lenis body { height: auto; }
+  .lenis.lenis-smooth { scroll-behavior: auto !important; }
+  .lenis.lenis-stopped { overflow: hidden; }
+  body {
+    margin: 0; font-family: 'Google Sans', system-ui, sans-serif; font-size: var(--fs-body); line-height: 1.65;
+    color: var(--text); -webkit-font-smoothing: antialiased;
+    /* Paper: the homepage's cold-press grain multiplied into the cream */
+    background-color: var(--page);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='4' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' lighting-color='%23F5EFE6' surfaceScale='1.35'%3E%3CfeDistantLight azimuth='45' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23p%29' opacity='0.34'/%3E%3C/svg%3E");
+    background-size: 320px 320px; background-blend-mode: multiply;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: var(--accent); }
+  h1, h2, h3, h4 { color: var(--title); margin: 0; letter-spacing: -0.02em; line-height: 1.2; font-weight: 600; }
+  p { margin: 0 0 1em; }
+  ul, ol { margin: 0; padding-left: 1.2em; }
+  li { margin-bottom: .4em; }
+  strong { color: var(--title); font-weight: 600; }
+  /* Body text runs the full width of the column with normal word spacing: left-aligned (no
+     stretched gaps between words), and balanced line breaks so lines end close to the right edge */
+  main p, main li, .f-text { text-align: left; word-spacing: normal; text-wrap: pretty; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .skip { position: absolute; left: -999px; top: 8px; z-index: 300; background: #fff; padding: 8px 14px; border-radius: 8px; }
+  .skip:focus { left: 8px; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+  .col, .wide { width: var(--frame); max-width: 1024px; margin: 0 auto; padding: 0; }
+  @media (min-width: 1024px) { :root { --frame: 61.8vw; } }
+
+  /* ---------- Header: the homepage's light glass pill, with the case-study tabs in the middle ---------- */
+  .glass-nav {
+    position: fixed; top: 24px; left: 0; right: 0; margin: 0 auto; z-index: 90;
+    width: var(--frame); max-width: 1024px; height: 64px; border-radius: 999px;
+    display: flex; align-items: center; justify-content: center; padding: 0 16px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-color: rgba(255,255,255,0.55);
+    -webkit-backdrop-filter: blur(22px) saturate(120%); backdrop-filter: blur(22px) saturate(120%);
+    border: 1px solid rgba(255,255,255,0.75);
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.25), inset 0 1px 0 rgba(255,255,255,0.95),
+                inset 0 -4px 6px -4px rgba(38,36,34,0.08), 0 14px 34px -14px rgba(38,36,34,0.28), 0 2px 6px rgba(38,36,34,0.06);
+  }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .glass-nav { background-color: rgba(250,248,245,0.96); } }
+  /* Header behaviour, as on the homepage:
+     1. hides while scrolling down, slides back on any scroll up (always shown near the top)
+     2. golden glow follows the cursor inside the pill
+     3. switches to matte black glass over dark sections (the short version) */
+  .glass-nav { --mx: 50%; --my: 50%; --glow-size: 240px; isolation: isolate; will-change: transform;
+    transition: transform .6s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s, background-color .8s ease, border-color .8s ease, box-shadow .8s ease; }
+  .glass-nav.nav-hidden { transform: translateY(calc(-100% - 3rem)); visibility: hidden; pointer-events: none;
+    transition: transform .5s cubic-bezier(0.55, 0, 0.45, 1), visibility 0s linear .5s, background-color .8s ease, border-color .8s ease, box-shadow .8s ease; }
+  .glass-nav::before, .glass-nav::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s ease; }
+  .glass-nav::after { z-index: 0; background: radial-gradient(circle var(--glow-size) at var(--mx) var(--my), rgba(255,193,54,0.40), rgba(230,165,40,0.16) 40%, transparent 70%); }
+  .glass-nav::before { z-index: 1; padding: 1.5px;
+    background: radial-gradient(circle calc(var(--glow-size) * 0.75) at var(--mx) var(--my), rgba(235,175,45,0.95), rgba(235,175,45,0.35) 45%, transparent 75%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; }
+  @media (hover: hover) { .glass-nav:hover::before, .glass-nav:hover::after { opacity: 1; } }
+  .glass-nav .nav-now { position: relative; z-index: 2; }
+  .brand-text b, .brand-text span, .nav-now, .nav-sep, .fluid-nav-btn { transition: color .8s ease, background-color .8s ease, border-color .8s ease, width .5s cubic-bezier(0.34,1.56,0.64,1); }
+  .glass-nav.nav-dark { background-color: rgba(12,12,14,0.84); border-color: rgba(255,255,255,0.12);
+    box-shadow: inset 0 0 0 2px rgba(255,255,255,0.03), inset 0 1px 0 rgba(255,255,255,0.14), inset 0 3px 5px -3px rgba(255,255,255,0.07),
+                inset 0 -4px 6px -4px rgba(0,0,0,0.4), 0 14px 34px -14px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.16); }
+  .glass-nav.nav-dark .brand-text { border-left-color: rgba(255,255,255,0.16); }
+  .glass-nav.nav-dark .brand-text b { color: #F4F1EC; }
+  .glass-nav.nav-dark .brand-text span { color: rgba(244,241,236,0.6); }
+  .glass-nav.nav-dark .nav-now { color: rgba(244,241,236,0.72); }
+  .glass-nav.nav-dark .nav-sep { background: rgba(255,255,255,0.16); }
+  .glass-nav.nav-dark .fluid-nav-btn { color: #F4F1EC; background: #1E1E21; border-color: rgba(255,255,255,0.10); }
+  .glass-nav.nav-dark .fluid-nav-btn:hover { color: #fff; background: var(--accent); border-color: var(--accent); }
+  .brand { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 12px; text-decoration: none; z-index: 2; }
+  .brand-icon { width: 32px; height: 32px; }
+  .brand-icon svg { width: 100%; height: 100%; overflow: visible; }
+  .brand-text { display: flex; flex-direction: column; border-left: 2px solid rgba(38,36,34,0.12); padding-left: 12px; }
+  .brand-text b { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; line-height: 1; color: var(--title); transition: color .2s; }
+  .brand-text span { font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+  .brand:hover b { color: var(--accent); }
+
+  .nav-now { display: block; font-size: 15px; font-weight: 500; color: rgba(38,36,34,0.75); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: calc(100% - 440px); }
+  @media (max-width: 719px) { .nav-now { max-width: calc(100% - 140px); } }
+
+  .nav-right { position: absolute; right: 12px; top: 50%; transform: translateY(-50%); display: flex; align-items: center; gap: 8px; z-index: 2; }
+  .fluid-nav-btn { position: relative; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 20px;
+    background: rgba(255,255,255,0.7); border: 1px solid rgba(38,36,34,0.10); color: #262422; overflow: hidden; text-decoration: none;
+    transition: width .5s cubic-bezier(0.34,1.56,0.64,1), background .3s, color .3s, border-color .3s; }
+  .fluid-nav-btn .nav-icon { position: absolute; width: 16px; height: 16px; transition: all .5s cubic-bezier(0.34,1.56,0.64,1); }
+  .fluid-nav-btn .nav-text { position: absolute; opacity: 0; transform: translateY(20px) scale(.8); white-space: nowrap; font-size: .85rem; font-weight: 600; transition: all .5s cubic-bezier(0.34,1.56,0.64,1); }
+  .fluid-nav-btn:hover { width: 108px; background: var(--accent); color: #fff; border-color: var(--accent); }
+  .fluid-nav-btn:hover .nav-icon { opacity: 0; transform: translateY(-20px) scale(.8); }
+  .fluid-nav-btn:hover .nav-text { opacity: 1; transform: none; }
+  .nav-sep { width: 1px; height: 24px; background: rgba(38,36,34,0.12); margin: 0 4px; }
+  .me { position: relative; }
+  .me > button { border: 2px solid transparent; border-radius: 999px; padding: 2px; background: none; cursor: pointer; display: block; transition: border-color .2s; }
+  .me > button img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+  .me:hover > button, .me.open > button { border-color: var(--accent); }
+  .nav-menu { position: absolute; right: 0; top: calc(100% + 12px); width: 192px; padding: 8px 0; border-radius: 14px; opacity: 0; visibility: hidden; transform: translateY(8px);
+    background-color: rgba(255,255,255,0.82); border: 1px solid rgba(255,255,255,0.8);
+    -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 18px 36px -12px rgba(38,36,34,0.28), 0 2px 6px rgba(38,36,34,0.06); transition: all .3s; }
+  .me:hover .nav-menu, .me.open .nav-menu, .me:focus-within .nav-menu { opacity: 1; visibility: visible; transform: none; }
+  .nav-menu a { display: block; padding: 12px 20px; font-size: 14px; font-weight: 600; color: #262422; text-decoration: none; }
+  .nav-menu a:hover { color: var(--accent); background: rgba(38,36,34,0.05); }
+  .progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--accent); z-index: 95; }
+
+  /* ---------- Intro (no images in the header) ---------- */
+  .intro { padding: 176px 0 0; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 500; color: var(--muted); margin-bottom: 18px; }
+  .eyebrow i { width: 4px; height: 4px; border-radius: 50%; background: var(--muted); }
+  .intro h1 { font-size: var(--fs-hero); font-weight: 600; line-height: 1.08; letter-spacing: -0.03em; margin-bottom: 22px; }
+  .intro h1 .dot { color: var(--accent); }
+  .intro .lede { font-size: var(--fs-body); color: var(--text); }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .pill { font-size: 13px; font-weight: 600; color: #5C5650; padding: 6px 14px; border-radius: 999px;
+          background: linear-gradient(145deg, #E9E1D3, #F4EEE4); border: 1px solid rgba(255,253,248,0.7);
+          box-shadow: inset 2px 2px 5px var(--t-sh), inset -2px -2px 5px var(--t-hl); }
+  .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 56px; padding-bottom: 8px; }
+  .meta dt { font-size: 15px; font-weight: 600; color: var(--title); }
+  .meta dd { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
+
+  /* ---------- Sections ---------- */
+  .chap { padding: 72px 0 24px; }
+  .label { display: block; font-size: var(--fs-label); font-weight: 600; color: var(--accent); margin-bottom: 10px; }
+  .chap h2 { font-size: var(--fs-chapter); margin-bottom: 18px; }
+  .sub { margin-top: 48px; }
+  .sub > h3, h3.h3 { font-size: var(--fs-sub); margin-bottom: 12px; }
+  .chap h4 { font-size: var(--fs-body); margin-bottom: 6px; }
+  .mt { margin-top: 28px; }
+  .note { font-size: 14px; color: var(--muted); }
+  .caption { font-size: 14px; color: var(--muted); margin-top: 14px; }
+
+  /* Paper fold between sections (the homepage's crease: lit upper face, bright crest, soft shade) */
+  /* full-bleed: the crease runs across the whole screen, not just the column */
+  .fold { height: 36px; margin: 48px 0 0 calc(50% - 50vw); width: 100vw; border: 0;
+          background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.22) 30%, rgba(255,255,255,0.5) 47%,
+            rgba(176,160,134,0.18) 53%, rgba(176,160,134,0.07) 72%, rgba(176,160,134,0) 100%); }
+
+  /* ---------- Image window: a frame cut straight into the page paper, the picture lying beneath it.
+     No raised border: the page stays one continuous sheet, only the cut edge shows (shadow cast
+     along the top and left, a lit lip along the bottom and right). ---------- */
+  .win { position: relative; margin: 32px 0 0; padding: 0; background: none; box-shadow: none; }
+  .win .well { position: relative; border-radius: 18px; overflow: hidden; background: #E9E2D6;
+               box-shadow: 1px 1px 0 rgba(255,253,248,0.9), -1px -1px 0 rgba(176,160,134,0.25); }
+  .win .well::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: var(--well); }
+  .win .well img { width: 100%; cursor: zoom-in; }
+  .win.white .well { background: #fff; }
+  .win.white .well img { mix-blend-mode: multiply; }
+  .win .mark { position: absolute; z-index: 2; width: 30px; height: 30px; border-radius: 8px; background: #262422; color: #F4F1EC;
+               font-size: 13px; font-weight: 600; display: grid; place-items: center; box-shadow: 0 6px 14px -6px rgba(0,0,0,.5); }
+  .win figcaption { font-size: 14px; color: var(--muted); padding: 12px 2px 0; }
+  .grid2, .grid3, .grid5 { display: grid; gap: 22px; }
+  .grid2 { grid-template-columns: 1fr 1fr; }
+  .grid3 { grid-template-columns: repeat(3, 1fr); }
+  .grid5 { grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .grid2 .win, .grid3 .win, .grid5 .win { margin-top: 0; }
+  .win.sm .well { border-radius: 14px; }
+  .win-txt { padding: 14px 2px 0; }
+  .win-txt h4 { font-size: 16px; margin-bottom: 6px; }
+  .win-txt p, .win-txt ul { font-size: 14.5px; margin: 0; }
+  .win-txt .n { font-size: 13px; font-weight: 600; color: var(--accent); display: block; margin-bottom: 4px; }
+  .win.sq .well img { aspect-ratio: 1/1; object-fit: cover; }
+  .win.ph .well img { aspect-ratio: 4/3; object-fit: cover; }
+
+  /* ---------- Paper card: every chart, number, table and diagram ---------- */
+  .card { position: relative; margin: 32px 0 0; padding: 28px; border-radius: 24px;
+          background-image: var(--t-grain), var(--t-surface); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal;
+          box-shadow: var(--t-raise); }
+  .grid2 .card, .grid3 .card { margin-top: 0; }
+  .card > h4:first-child, .card-h { font-size: 16px; font-weight: 600; color: var(--title); margin-bottom: 16px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .card-h small { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .card p:last-child, .card ul:last-child { margin-bottom: 0; }
+  .card.flat { box-shadow: var(--t-press); background-image: var(--t-grain), linear-gradient(145deg, #EFE8DD, #F5EFE6); }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 32px; }
+  .stats .card { margin: 0; }
+  .stat b { display: block; font-size: 38px; font-weight: 600; letter-spacing: -0.03em; color: var(--title); line-height: 1.05; }
+  .stat b em { font-style: normal; color: var(--accent); }
+  .stat span { font-size: 14px; color: var(--muted); }
+  .metrics { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .metric { text-align: left; padding: 6px 4px; }
+  .metric img { width: 56px; height: 40px; object-fit: contain; margin-bottom: 8px; mix-blend-mode: multiply; }
+  .metric b { font-size: 30px; font-weight: 600; color: var(--title); display: block; line-height: 1.1; letter-spacing: -0.02em; }
+  .metric span { font-size: 13px; color: var(--muted); }
+  .metrics--open { margin-top: 32px; } .metrics--open .metric { padding-inline: 0; }   /* straight on the page, no card */
+
+  /* bars (engraved track, raised fill) */
+  .bars { display: grid; gap: 12px; }
+  .bar { display: grid; grid-template-columns: 190px 1fr 56px; gap: 14px; align-items: center; font-size: 14.5px; }
+  .bar .t { height: 12px; border-radius: 99px; position: relative; overflow: hidden;
+            background: linear-gradient(145deg, #E6DDCD, #F1EADF); box-shadow: inset 2px 2px 4px var(--t-sh), inset -2px -2px 4px var(--t-hl); }
+  .bar .t i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 99px; background: linear-gradient(90deg, #FF8540, #FA6714);
+              transition: width 1.1s cubic-bezier(.2,.7,.2,1); }
+  .bar .t.bad i { background: linear-gradient(90deg, #8A847C, #6B655E); }
+  .bar .t i.old { background: #C9BFAE; z-index: 1; }
+  .bar b { font-weight: 600; color: var(--title); text-align: right; }
+  .in .bar .t i { width: var(--w); }
+  .compare .bar { grid-template-columns: 190px 1fr 110px; }
+  .grid2.uneven { grid-template-columns: 1.5fr 1fr; }
+  .grid2 .bar { grid-template-columns: 96px 1fr 44px; }
+  .grid2.mid { align-items: center; }
+  .win.illus .well img { cursor: default; }
+  .bar.tight { grid-template-columns: 150px 1fr 44px; }
+  .lbl--ico { display: flex; align-items: center; gap: 10px; }
+  .lbl--ico svg { width: 20px; height: 20px; flex: none; color: var(--accent); }
+  .grid2 .bar:has(.lbl--ico) { grid-template-columns: 116px 1fr 44px; }
+  .bar:has(.lbl--ico) { grid-template-columns: 210px 1fr 56px; }
+  .legend { display: flex; gap: 18px; font-size: 13px; color: var(--muted); margin-top: 16px; flex-wrap: wrap; }
+  .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .sus { display: flex; align-items: baseline; gap: 10px; }
+  .sus b { font-size: 60px; font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
+
+  /* quote card */
+  .quote .qm { font-size: 40px; line-height: .6; color: var(--accent); font-weight: 700; display: block; margin-bottom: 14px; }
+  .quote p { font-size: var(--fs-sub); color: var(--title); line-height: 1.55; }
+  .quote cite { font-style: normal; display: block; font-size: 14px; color: var(--muted); margin-top: 6px; }
+  .quote cite b { color: var(--title); font-weight: 600; display: block; }
+
+  /* quote on the open page: no card, large marks on both sides */
+  .quote--open { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 16px; margin: 48px 0 0; }
+  .grid2 .quote--open { margin-top: 0; } .grid2:has(.quote--open) { margin-top: 44px; gap: 44px 40px; }
+  .quote--open blockquote { margin: 0; padding-top: 8px; }
+  .quote--open p { margin: 0 0 12px; }
+  .quote--open .qm { font-size: 96px; line-height: 1; height: 44px; margin: 0; }
+  .quote--open .qm--end { align-self: end; }
+
+  /* affinity */
+  .affinity { gap: 40px 36px; }
+  .aff .card-h { justify-content: flex-start; margin-bottom: 18px; }
+  .aff ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .aff li { --r: -2deg; margin: 0; min-height: 132px; padding: 20px 12px 14px; transform: rotate(var(--r));
+            font-family: 'Caveat', 'Segoe Print', 'Bradley Hand', cursive; font-weight: 600; font-size: 22px; line-height: 1.08; color: #3B352A;
+            background: linear-gradient(180deg, rgba(90,70,30,.07), rgba(255,255,255,0) 22%), var(--note, #FFE98F);
+            border-radius: 1px 1px 14px 1px / 1px 1px 5px 1px;   /* bottom corner lifts a little */
+            box-shadow: 0 1px 1px rgba(90,70,40,.12), 3px 9px 12px -7px rgba(90,70,40,.5); }
+  .aff li:nth-child(2) { --r: 1.4deg; margin-top: 6px; } .aff li:nth-child(3) { --r: -1deg; margin-top: 2px; }
+  .aff:nth-child(2) { --note: #FFD0B5; } .aff:nth-child(3) { --note: #CFE3F2; } .aff:nth-child(4) { --note: #D5E8C4; }
+  .aff:nth-child(even) li:nth-child(1) { --r: 1.8deg; } .aff:nth-child(even) li:nth-child(2) { --r: -1.4deg; } .aff:nth-child(even) li:nth-child(3) { --r: 1deg; }
+  .count { font-size: 12px; font-weight: 600; color: var(--muted); }
+
+  /* tables */
+  .tbl-wrap { overflow-x: auto; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  .tbl th { text-align: left; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 14px 12px 0; border-bottom: 1px solid var(--rule); }
+  .tbl td { padding: 14px 14px 14px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  .tbl tr:last-child td { border-bottom: 0; }
+  .tbl td:first-child { font-weight: 600; color: var(--title); width: 28%; }
+  .tbl td.ref { font-size: 13px; color: var(--muted); width: 22%; }
+  .prio { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
+  .prio.h { background: var(--accent-soft); color: #B84300; }
+  .prio.m { background: #F3E7C6; color: #7A5B12; }
+  .prio.l { background: #D9D0C1; color: #575149; }
+
+  /* how might we */
+  .hmw details { border-bottom: 1px solid var(--rule); padding: 16px 0; }
+  .hmw details:last-child { border-bottom: 0; padding-bottom: 0; }
+  .hmw details:first-child { padding-top: 0; }
+  .hmw summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; font-size: 16px; font-weight: 600; color: var(--title); }
+  .hmw summary::-webkit-details-marker { display: none; }
+  .hmw summary::after { content: "+"; color: var(--accent); font-size: 20px; line-height: 1; }
+  .hmw details[open] summary::after { content: "–"; }
+  .hmw ol { margin-top: 12px; padding-left: 1.5em; font-size: 15px; }
+  .who { font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 99px; margin-left: 6px; background: var(--accent-soft); color: #B84300; white-space: nowrap; }
+  .who.pr { background: #E2ECE6; color: #2F6B4A; } .who.ag { background: #E6E4F3; color: #4B469C; }
+
+  /* bull's-eye */
+  .bull { display: grid; grid-template-columns: 260px 1fr; gap: 36px; align-items: center; }
+  .rings { position: relative; aspect-ratio: 1; border-radius: 50%; border: 2px dashed #CFC4AE; }
+  .rings div { position: absolute; border-radius: 50%; display: flex; justify-content: center; padding-top: 6px; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; }
+  .r1 { inset: 8%; background: linear-gradient(145deg, #E9E1D3, #F4EEE4); box-shadow: inset 2px 2px 6px var(--t-sh), inset -2px -2px 6px var(--t-hl); color: var(--muted); }
+  .r2 { inset: 24%; background: #FFD9C2; color: #B84300; box-shadow: inset 3px 3px 8px rgba(184,67,0,.3), inset -2px -2px 6px rgba(255,250,244,.9); }
+  /* centre: carved into the paper like LOW and MID, one level deeper */
+  .rings .r3 { inset: 35%; align-items: center; padding: 0; color: #fff; background: linear-gradient(145deg, #EE5A00, #FF8A45);
+        box-shadow: inset 4px 4px 9px rgba(140,48,0,.6), inset -3px -3px 7px rgba(255,200,160,.65), 1px 1px 1px rgba(255,253,248,.8), -1px -1px 2px rgba(176,110,70,.28); }
+  .rings > span { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); font-size: 10.5px; font-weight: 700; letter-spacing: .12em; color: var(--muted); background: #F4EEE4; padding: 0 6px; }
+  .tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 28px; font-size: 14.5px; }
+  .tiers h4 { font-size: 14.5px; display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .tiers h4 i { width: 10px; height: 10px; border-radius: 50%; }
+  .tiers ul { padding-left: 1.1em; }
+  .tiers .x li { text-decoration: line-through; color: var(--muted); }
+
+  /* flows */
+  .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 4px; }
+  .flow span { font-size: 13.5px; padding: 6px 11px; border-radius: 8px; background: rgba(255,255,255,.55); box-shadow: 1px 1px 3px rgba(176,160,134,.35), -1px -1px 2px #fff; }
+  .flow span.x { background: #FBE7DA; color: #8A3A12; }
+  .flow span.ok { background: #DCEFE2; color: var(--good); font-weight: 600; }
+  .flow em { font-style: normal; color: #B5AB9B; font-size: 11px; }
+  .flow-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; }
+  .flow-h:first-of-type { margin-top: 0; }
+  .flow-h h4 { font-size: 15px; margin: 0; }
+  .badge { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 99px; white-space: nowrap; }
+  .badge.r { background: #FBE7DA; color: var(--bad); } .badge.g { background: #DCEFE2; color: var(--good); }
+
+  /* small paper cards (categories, features) */
+  .tile h4 { font-size: 16px; margin-bottom: 6px; }
+  .tile p { font-size: 14.5px; margin: 0; }
+  .tile .ico, .users-tbl .ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 14px; color: var(--accent);
+               background: linear-gradient(145deg, #E9E1D3, #F4EEE4); box-shadow: inset 2px 2px 5px var(--t-sh), inset -2px -2px 5px var(--t-hl); }
+  .nowrap { white-space: nowrap; }
+  /* Users table: icon + name, and what they need */
+  .users-tbl { font-size: var(--fs-body); }
+  .users-tbl tbody th { width: 34%; padding: 14px 14px 14px 0; font-size: var(--fs-body); font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--title); vertical-align: middle; }
+  .users-tbl tbody td { vertical-align: middle; }
+  .users-tbl tbody td:last-child { width: auto; font-weight: 400; color: inherit; }
+  .users-tbl tbody tr:last-child th { border-bottom: 0; padding-bottom: 0; } .users-tbl tbody tr:last-child td { padding-bottom: 0; }
+  .users-tbl .u-name { display: flex; align-items: center; gap: 14px; }
+  .users-tbl .ico { margin: 0; flex: none; }
+  @media (max-width: 560px) { .users-tbl tbody th { width: 40%; } .users-tbl .u-name { flex-direction: column; align-items: flex-start; gap: 8px; } }
+  /* The short version: 30-second summary after the hero */
+  .short { margin-top: 72px; padding: 64px 0 56px; background: #1f1d1b var(--t-grain-dark) 0 0 / 320px 320px; color: #CFC8BF; }
+  .short h2, .short h3, .short .stat b { color: #F5EFE6; }
+  .short .short-time { color: #A39B91; }
+  /* raised dark paper: lit top-left edge, shade to the bottom right */
+  .short .card { background: linear-gradient(145deg, rgba(255,248,240,.085), rgba(255,248,240,.04)) 0 0 / 100% 100%, #2a2826 var(--t-grain-dark) 0 0 / 320px 320px; background-blend-mode: normal;
+    box-shadow: 4px 4px 10px rgba(0,0,0,.34), 14px 14px 34px rgba(0,0,0,.26), -3px -3px 9px rgba(255,248,238,.03),
+                inset 1px 1px 0 rgba(255,248,238,.13), inset -1px -1px 0 rgba(0,0,0,.3); }
+  .short .card p, .short .stat span { color: #CFC8BF; }
+  .short .short-more { color: #ff8a3d; }
+  .short .s-ico--problem { background: linear-gradient(145deg, #5a5d65, #3a3c42); }
+  .short-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+  .short-head h2 { font-size: var(--fs-chapter); }
+  .short-time { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+  .short-time svg { width: 16px; height: 16px; }
+  .short-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .short-grid .card { margin: 0; }
+  .short-card { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; align-items: center; align-content: start; }
+  .short-card h3 { font-size: var(--fs-sub); margin: 0; }
+  .short-card p { grid-column: 1 / -1; font-size: 16px; margin: 16px 0 0; }
+  .s-ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: #fff; box-shadow: 0 8px 16px -10px rgba(0,0,0,.5); }
+  .s-ico svg { width: 22px; height: 22px; }
+  .s-ico--problem { background: linear-gradient(145deg, #3a3d44, #1f2126); }
+  .s-ico--did { background: linear-gradient(145deg, #6863c4, var(--mr-indigo)); }
+  .s-ico--changed { background: linear-gradient(145deg, #ff8a3d, var(--accent)); }
+  /* metric cards: big number, rule, bold key words, then the detail on its own line */
+  .short .short-impact { font-size: var(--fs-chapter); margin: 48px 0 0; }
+  .short .stats { margin-top: 22px; }
+  .short .stat { padding: 24px; }
+  .short .stat strong { display: block; font-size: 16px; font-weight: 700; line-height: 1.35; color: #F5EFE6; margin-bottom: 4px; }
+  .short .stat b { font-size: 28px; line-height: 1.1; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .short .stat span { font-size: 16px; line-height: 1.5; display: block; }
+  .short-more { display: inline-flex; gap: 6px; margin-top: 26px; font-size: var(--fs-body); font-weight: 600; text-decoration: none; }
+  .short-more:hover { text-decoration: underline; }
+  @media (max-width: 720px) { .short-grid { grid-template-columns: 1fr; } }
+  .tile .ico svg, .users-tbl .ico svg { width: 20px; height: 20px; }
+  .tile .for { display: inline-block; margin-top: 12px; font-size: 12px; font-weight: 600; color: var(--accent); }
+  .status { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+  .status span { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 99px; }
+
+  /* content sources diagram */
+  .srcs { display: grid; grid-template-columns: 1fr 34px 1fr 34px 1fr; align-items: center; }
+  .srcs .c { display: grid; gap: 12px; }
+  .node { padding: 12px 14px; border-radius: 12px; font-size: 13.5px; background: rgba(255,255,255,.6); box-shadow: 2px 2px 6px rgba(176,160,134,.35), -2px -2px 5px #fff; }
+  .node b { display: block; font-size: 15px; color: var(--title); font-weight: 600; }
+  .node.s { border-left: 4px solid #9D97D6; } .node.d { border-left: 4px solid var(--mr-coral); }
+  .node.out { background: linear-gradient(145deg, #FF8540, #E85500); color: #FFE9DC; } .node.out b { color: #fff; }
+  .arrow { text-align: center; color: #B5AB9B; font-size: 18px; }
+  .sync { text-align: center; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+  /* design system */
+  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .sw i { display: block; height: 72px; border-radius: 12px; margin-bottom: 10px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+  .sw b { display: block; font-size: 15px; color: var(--title); font-weight: 600; }
+  .sw span { font-size: 12.5px; color: var(--muted); line-height: 1.45; display: block; }
+  .aa { font-family: Poppins, 'Google Sans', sans-serif; font-size: 72px; font-weight: 600; color: var(--mr-indigo); line-height: 1; }
+  .mr { font-size: var(--fs-sub); color: var(--title); }
+  .grid12 { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; margin: 8px 0 10px; }
+  .grid12 i { height: 46px; border-radius: 3px; background: #DCD9F2; }
+  .btn-demo { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0 10px; }
+  .btn-demo span { font: 500 14px Poppins, 'Google Sans', sans-serif; padding: 8px 18px; border-radius: 5px; transition: .2s; }
+  .btn-demo .s { background: var(--mr-indigo); color: #fff; } .btn-demo .s:hover { background: var(--mr-coral); }
+  .btn-demo .o { border: 1.5px solid var(--mr-indigo); color: var(--mr-indigo); } .btn-demo .o:hover { border-color: var(--mr-coral); color: var(--mr-coral); }
+  .btn-demo .tx { color: var(--mr-indigo); text-decoration: underline; } .btn-demo .tx:hover { color: var(--mr-coral); }
+  .checks { list-style: none; padding: 0; font-size: 14.5px; }
+  .checks li { padding-left: 24px; position: relative; }
+  .checks li::before { content: "✓"; position: absolute; left: 0; color: var(--good); font-weight: 700; }
+  .checks li.no::before { content: "✕"; color: var(--bad); }
+  .process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: p; }
+  .process div { counter-increment: p; }
+  .process div::before { content: counter(p, decimal-leading-zero); display: block; font-weight: 600; color: var(--accent); margin-bottom: 4px; font-size: 14px; }
+  .process h4 { font-size: 15px; margin-bottom: 4px; }
+  .process p { font-size: 14px; margin: 0; }
+  .swap { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 13px; margin-top: 4px; }
+  .swap span { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 99px; background: rgba(255,255,255,.6); box-shadow: 1px 1px 3px rgba(176,160,134,.35), -1px -1px 2px #fff; }
+  .swap span i { width: 12px; height: 12px; border-radius: 50%; }
+
+  /* steps (iteration) */
+  .steps > div { display: grid; grid-template-columns: 52px 1fr; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
+  .steps > div:first-child { padding-top: 0; } .steps > div:last-child { border-bottom: 0; padding-bottom: 0; }
+  .steps .n { font-size: 22px; font-weight: 600; color: var(--accent); }
+  .steps h4 { font-size: 16px; margin-bottom: 4px; }
+  .steps p { font-size: 15px; margin: 0; }
+
+  /* Grooved rows: rows straight on the page, divided by lines moulded into the surface, like the
+     grooves on an old radio or a 90s interface. Each line is a real shape, not a stroke: a thin
+     channel with rounded ends, dark along its top inner wall, with a lit lip along its lower edge
+     only. Tables also get shorter, shallower grooves between columns. */
+  .rows { margin-top: 32px; }
+  .rows details, .rows .steps > div, .rows-tbl :is(td, th) { border: 0; position: relative; }
+  .rows .steps > div, .rows details { padding: 24px 0; }
+  .rows .steps > div:first-child, .rows details:first-child { padding-top: 0; }
+  .rows details + details::before, .rows .steps > div + div::before, .rows-tbl tbody td:first-child::before, .rows-tbl :is(td, th) + :is(td, th)::after {
+    content: ""; position: absolute; border-radius: 99px; pointer-events: none; background: #DDCDB4;
+    box-shadow: inset 0 1px 1px rgba(122,90,52,.5), inset 1px 0 1px rgba(122,90,52,.35), 0 1px 0 #FFFDF7, 0 2px 1.5px rgba(255,253,247,.7); }
+  .rows details + details::before, .rows .steps > div + div::before { left: 0; right: 0; top: -1px; height: 3px; }
+  .rows-tbl td, .rows-tbl th { padding-block: 18px; }
+  .rows-tbl thead th { padding-top: 4px; }
+  .rows-tbl :is(td, th) + :is(td, th) { padding-left: 20px; }
+  /* one unbroken groove per row: drawn from the first cell, as wide as the table's wrapper */
+  .tbl-wrap:has(.rows-tbl) { container-type: inline-size; }
+  .rows-tbl tbody td:first-child::before { left: 1px; width: calc(100cqw - 2px); top: -1px; height: 3px; }
+  .rows-tbl :is(td, th) + :is(td, th)::after { left: 0; width: 2px; top: 10px; bottom: 10px; background: #E3D8C6;
+    box-shadow: inset 1px 0 1px rgba(122,90,52,.16), inset 0 1px 1px rgba(122,90,52,.25), 1px 0 0 rgba(255,253,247,.7), 0 1px 0 rgba(255,253,247,.8); }
+  .rows-tbl thead th + th::after { top: 2px; }
+  @media (max-width: 719px) { .rows-tbl :is(td, th) { padding-right: 8px; } .rows-tbl :is(td, th) + :is(td, th) { padding-left: 12px; } }
+
+  /* Grooved icons: the same moulded channel as the row lines, following the icon's strokes, in the
+     accent colour. Carved straight into the surface (no tile behind). The shading comes from the
+     #groove-* filters at the top of <main>: -l large icons, -s small icons, -d on dark surfaces. */
+  .tile .ico, .users-tbl .ico, .s-ico { width: 44px; height: 44px; border-radius: 0; background: none !important; box-shadow: none; color: #FF7A29; }
+  .tile .ico { margin: -2px 0 14px -4px; }
+  .short-card { grid-template-columns: 40px minmax(0, 1fr); } .s-ico { margin-left: -5px; }
+  .tile .ico svg, .s-ico svg { width: 44px; height: 44px; stroke-width: 1.9; overflow: visible; filter: url(#groove-l); }
+  .s-ico svg { filter: url(#groove-d); }
+  .users-tbl .ico, .users-tbl .ico svg { width: 34px; height: 34px; }
+  .users-tbl .ico svg { stroke-width: 2; overflow: visible; filter: url(#groove-l); }
+  .lbl--ico svg { width: 24px; height: 24px; stroke-width: 2.2; overflow: visible; color: #FF7A29; filter: url(#groove-s); }
+
+  /* old website link inside its window */
+  .old-link { display: block; position: relative; text-decoration: none; }
+  .old-link .bb { display: flex; gap: 6px; align-items: center; padding: 9px 14px; font-size: 12px; color: var(--muted); background: #EFE8DD; position: relative; z-index: 1; }
+  .old-link .bb i { width: 9px; height: 9px; border-radius: 50%; background: #D3C9B8; }
+  .old-link .scroller { display: block; max-height: 620px; overflow-y: auto; overflow-x: hidden; background: #EFE8DD; }
+  .old-link .scroller img { cursor: pointer !important; }
+  /* paper scrollbar: an engraved groove with a raised paper thumb */
+  .old-link .scroller::-webkit-scrollbar { width: 16px; }
+  .old-link .scroller::-webkit-scrollbar-track { background: linear-gradient(145deg, #E6DDCD, #F1EADF); border: 4px solid #EFE8DD; border-radius: 99px;
+    box-shadow: inset 2px 2px 4px var(--t-sh), inset -2px -2px 4px var(--t-hl); }
+  .old-link .scroller::-webkit-scrollbar-thumb { background: linear-gradient(145deg, #FAF6F0, #EDE5D8); border: 4px solid transparent; background-clip: padding-box; border-radius: 99px;
+    box-shadow: inset 1px 1px 0 rgba(255,255,255,0.95), inset -1px -1px 0 rgba(176,160,134,0.4), inset 0 0 0 4px #EFE8DD, 2px 2px 4px rgba(176,160,134,0.35); }
+  .old-link .scroller::-webkit-scrollbar-thumb:hover { background: linear-gradient(145deg, #F1EADF, #E6DDCD); background-clip: padding-box; }
+  @supports not selector(::-webkit-scrollbar) { .old-link .scroller { scrollbar-width: thin; scrollbar-color: #D6CCBB #E9E1D3; } }
+  .old-link .tip { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; padding: 8px 12px; border-radius: 8px;
+                   background-color: rgba(255,255,255,0.5); color: var(--title); font-size: 13px; font-weight: 600; white-space: nowrap;
+                   -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); border: 1px solid rgba(255,255,255,0.75);
+                   box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 12px 28px -12px rgba(38,36,34,0.35), 0 2px 6px rgba(38,36,34,0.08); opacity: 0; transform: translate(16px, 52px); transition: opacity .2s ease; }
+  .old-link:hover .tip, .old-link:focus-visible .tip { opacity: 1; }
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .old-link .tip { background-color: rgba(250,248,245,0.94); } }
+  @media (hover: none) { .old-link .tip { opacity: 1; top: auto; left: 50%; bottom: 18px; transform: translateX(-50%) !important; } }
+
+  /* buttons */
+  .btn-tactile { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap; color: #fff;
+    background: var(--t-grain), linear-gradient(145deg, #FF8540 0%, #FA6714 50%, #E85500 100%); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal;
+    box-shadow: 4px 4px 9px rgba(176,160,134,0.3), 14px 14px 38px rgba(176,160,134,0.2), -4px -4px 9px rgba(255,255,255,0.65), -14px -14px 38px rgba(255,255,255,0.4),
+                inset 1px 1px 0 rgba(255,200,160,0.75), inset -1px -1px 0 rgba(150,50,0,0.3), inset 0 0 14px rgba(255,170,110,0.18);
+    transition: box-shadow .2s cubic-bezier(0.22,1,0.36,1), background .2s ease, transform .18s cubic-bezier(0.22,1,0.36,1); }
+  .btn-tactile:hover { background: var(--t-grain), linear-gradient(145deg, #E04F00, #F26A1B); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal;
+    box-shadow: 0 0 0 3px rgba(207,196,174,0.55), -2px -2px 6px var(--t-hl), 2px 2px 6px var(--t-sh), inset 4px 4px 9px #A63D00, inset -3px -3px 7px #FF8F4D; transform: translateY(1px) scale(0.985); }
+  .btn-paper { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; color: #262422;
+    background: var(--t-grain), var(--t-surface); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal; box-shadow: var(--t-raise);
+    transition: box-shadow .2s cubic-bezier(0.22,1,0.36,1), transform .18s cubic-bezier(0.22,1,0.36,1), color .2s; }
+  .btn-paper:hover { color: var(--accent); box-shadow: var(--t-press); transform: translateY(1px) scale(0.988); }
+
+  /* explore more: the homepage project cards */
+  .more { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .pcard { display: block; text-decoration: none; padding: 0 0 18px; border-radius: 24px;
+           background-image: var(--t-grain), var(--t-surface); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal;
+           box-shadow: var(--t-raise-lg); transition: box-shadow .3s cubic-bezier(0.22,1,0.36,1); }
+  .pcard:hover { box-shadow: 8px 8px 18px rgba(176,160,134,0.24), 30px 30px 76px rgba(176,160,134,0.17), -8px -8px 18px rgba(255,255,255,0.7), -26px -26px 66px rgba(255,255,255,0.45),
+                 inset 1.5px 1.5px 0 rgba(255,255,255,0.9), inset -1.5px -1.5px 0 rgba(176,160,134,0.16); }
+  .pcard .well { margin: 12px; border-radius: calc(24px - 12px); position: relative; overflow: hidden; background: #E9E2D6; }
+  .pcard .well::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--well); }
+  .pcard .well img { aspect-ratio: 16/10; object-fit: cover; width: 100%; transition: transform .7s; }
+  .pcard:hover .well img { transform: scale(1.04); }
+  .pcard h3 { font-size: var(--fs-sub); margin: 6px 24px 4px; transition: color .2s; }
+  .pcard p { font-size: 14.5px; color: var(--muted); margin: 0 24px; }
+  .pcard:hover h3 { color: var(--accent); }
+
+  /* footer: same strip as the homepage */
+  .site-footer { margin-top: 96px; }
+  .site-footer .in-f { width: var(--frame); max-width: 1024px; margin: 0 auto; }
+  .f-rule { border-top: 1px solid var(--rule); }
+  .f-grid { display: grid; grid-template-columns: 6fr 3fr 3fr; gap: 24px; padding: 26px 0; }
+  .f-title { color: var(--title); }
+  .f-name { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+  .f-name img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+  .f-text { color: #6B655E; font-size: 14px; margin: 10px 0 0; max-width: 640px; }
+  .f-muted { color: #8A847C; font-size: 12px; font-weight: 500; margin-top: 8px; }
+  .f-h { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--title); }
+  .f-list { list-style: none; padding: 0; margin: 10px 0 0; }
+  .f-list li { margin-bottom: 6px; }
+  .f-link { color: #6B655E; font-size: 14px; text-decoration: none; }
+  .f-link:hover { color: var(--accent); }
+  .f-icons { display: flex; gap: 8px; margin-top: 10px; }
+  .f-icon { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; border: 1.5px solid rgba(38,36,34,0.35); color: #6B655E; font-size: 12px; }
+  .f-icon:hover { color: var(--accent); border-color: var(--accent); }
+  .svg-icon { display: inline-block; height: 1em; width: auto; overflow: visible; vertical-align: -0.125em; }
+
+  /* lightbox */
+  .lb { position: fixed; inset: 0; z-index: 400; display: none; place-items: center; padding: 4vh 4vw; background: rgba(38,36,34,.88); cursor: zoom-out; }
+  .lb.open { display: grid; }
+  .lb img { max-height: 92vh; width: auto; border-radius: 10px; }
+
+  /* reveal */
+  .rv { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
+  .rv.in { opacity: 1; transform: none; }
+  /* Animations always play, whatever the device's reduce-motion setting (owner's choice). */
+
+  /* responsive */
+  /* Header: logo and name, the current chapter's name in the middle, back button and avatar
+     (as on the homepage). Phones: logo, chapter name, avatar. */
+  @media (max-width: 719px) { .brand-text, .fluid-nav-btn, .nav-sep { display: none; } }   /* phones: logo, chapter, avatar (as on the homepage) */
+  @media (max-width: 900px) { .grid5 { grid-template-columns: repeat(3, 1fr); } .metrics { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 720px) {
+    .glass-nav { top: 16px; }
+
+    .intro { padding-top: 128px; }
+    .meta { grid-template-columns: 1fr 1fr; }
+    .grid2, .grid2.uneven, .grid3, .more, .tiers, .stats { grid-template-columns: 1fr; }
+    .grid5 { grid-template-columns: 1fr 1fr; }
+    .metrics { grid-template-columns: 1fr 1fr; }
+    .swatches, .process { grid-template-columns: 1fr 1fr; }
+    .bull { grid-template-columns: 1fr; } .rings { max-width: 240px; margin: 0 auto; width: 100%; }
+    .aff ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .bar, .bar.tight, .compare .bar, .bar:has(.lbl--ico), .grid2 .bar:has(.lbl--ico) { grid-template-columns: 1fr 56px; } .bar .lbl { grid-column: 1 / -1; } .compare .bar { grid-template-columns: 1fr 104px; }
+    .srcs { grid-template-columns: 1fr; gap: 10px; } .srcs .arrow { transform: rotate(90deg); }
+    .tbl td.ref, .tbl th.ref { display: none; }
+    .f-grid { grid-template-columns: 1fr 1fr; } .f-grid > div:first-child { grid-column: 1 / -1; }
+    .card { padding: 22px; }
+    .old-link .tip { white-space: normal; text-align: center; width: max-content; max-width: 86%; }
+  }
+
+      /* =====================================================================
+       CIRCULAR CHAPTER NAVIGATION
+       ---------------------------------------------------------------------
+       Desktop (≥1024px with a mouse): half of a small wheel of chapter icons
+       peeks in from the right edge and turns as you scroll, keeping the
+       chapter being read at 9 o'clock. Only the current chapter and the ones
+       still to come are shown (current highlighted, the rest dimmed). A thin
+       outer ring fills as you read. It comes in as the short version ends and
+       turns dark over dark sections (data-dark-header). It slides in from the right while you
+       scroll; 1.5s after you stop it slides back, leaving the current chapter's icon; hovering unrolls the wheel into a
+       vertical list.
+       Mobile / touch: a small chapter button at the bottom-right opens a
+       bottom sheet.
+       Built by the "CIRCULAR CHAPTER NAV" script at the end of <body>.
+       ===================================================================== */
+    :root {
+      --cn-upcoming: #e9e5e0;      /* chapters not reached yet */
+      --cn-done:     #ffd8c1;      /* chapters already read */
+      --cn-active:   var(--accent);/* chapter being read */
+      --cn-track:    #e7e3de;      /* outer progress track */
+    }
+
+    [data-nav], .break[data-chapter] { scroll-margin-top: 96px; }
+
+    .cnav { display: contents; }
+
+    /* ---------- Desktop radial menu ---------- */
+    .cnav-wheel {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 600px;
+      height: 600px;
+      transform-origin: 300px 300px;
+      z-index: 85;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: transform .6s cubic-bezier(.22, 1, .36, 1), opacity .45s ease, visibility 0s linear .6s;
+    }
+    .cnav-wheel.is-shown { opacity: 1; visibility: visible; transition: transform .6s cubic-bezier(.22, 1, .36, 1), opacity .45s ease; }
+    .cnav-wheel svg { position: relative; width: 100%; height: 100%; overflow: visible; display: block; }   /* above the glass layer */
+    .cnav-hit { fill: transparent; pointer-events: all; }
+    .cnav-wheel:not(.is-shown) .cnav-hit { pointer-events: none; }
+    /* a soft disc in the page colour keeps names readable where the wheel overlaps content */
+    /* glass: blur + tint on the HTML layer, a light rim and soft shadow from the SVG outline */
+    .cnav-glass {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(160deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .34));
+      -webkit-backdrop-filter: blur(16px) saturate(1.6);
+      backdrop-filter: blur(16px) saturate(1.6);
+    }
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .cnav-glass { background: rgba(249, 247, 245, .92); }
+    }
+    .cnav-backdrop { fill: none; stroke: rgba(255, 255, 255, .9); stroke-width: 1.5; filter: drop-shadow(0 14px 30px rgba(24, 24, 27, .14)); pointer-events: none; }
+    .cnav-listbg { fill: rgba(255, 255, 255, .28); opacity: 0; pointer-events: none; }
+    .cnav-wheel:not(.is-open) .cnav-hitlist { pointer-events: none; }
+    /* chapters already read leave the menu: it only shows where you are and what's next */
+    .cnav-cat { transition: opacity .45s ease; }
+    .cnav-cat.is-past, .cnav-cat.is-far { opacity: 0; pointer-events: none !important; }
+
+    /* outer ring: reading progress */
+    .cnav-track, .cnav-progress { fill: none; stroke-width: 3; stroke-linecap: round; }
+    .cnav-track { stroke: var(--cn-track); }
+    .cnav-progress { stroke: var(--accent); }
+    .cnav-head { fill: var(--accent); }
+    .cnav-head-halo { fill: var(--accent); }
+
+    /* inner ring: one icon + name per chapter */
+    .cnav-cat { cursor: pointer; outline: none; pointer-events: auto; }
+    .cnav-wheel:not(.is-shown) .cnav-cat { pointer-events: none; }
+    .cnav-cat .cnav-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform .35s cubic-bezier(.22, 1, .36, 1), opacity .3s ease;
+      opacity: .42;
+    }
+    .cnav-cat .cnav-dot .bg { fill: var(--paper); stroke: transparent; stroke-width: 1.25; transition: fill .3s ease, stroke .3s ease; }
+    .cnav-cat .cnav-dot .ic { fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: stroke .3s ease; }
+    .cnav-cat.is-active .cnav-dot { opacity: 1; transform: scale(1.18); }
+    .cnav-cat.is-active .cnav-dot .bg { fill: var(--accent); stroke: var(--accent); }
+    .cnav-cat.is-active .cnav-dot .ic { stroke: #fff; }
+
+    /* chapter names: between each icon and the centre */
+    /* names fade in/out at the screen edge */
+    .cnav-name { transition: opacity .3s ease; }
+    .cnav-name text {
+      font: 600 11px/1 'Google Sans', system-ui, sans-serif;
+      letter-spacing: .01em;
+      fill: var(--ink);
+      dominant-baseline: central;
+      opacity: .5;
+      transition: opacity .35s ease, fill .35s ease;
+    }
+    .cnav-cat.is-active .cnav-name text { font-weight: 700; font-size: 12px; fill: var(--accent); opacity: 1; }
+
+    /* idle (scrolling stopped): everything fades back except the current chapter */
+    .cnav-track { transition: opacity .45s ease; }
+    .cnav-progress, .cnav-head, .cnav-head-halo { transition: filter .45s ease; }
+    .cnav-wheel.is-idle:not(.is-open) .cnav-track { opacity: .4; }
+    .cnav-wheel.is-idle:not(.is-open) :is(.cnav-progress, .cnav-head, .cnav-head-halo) { filter: opacity(.45); }
+    .cnav-wheel.is-idle:not(.is-open) .cnav-cat:not(.is-active) .cnav-dot { opacity: .22; }
+    .cnav-wheel.is-idle:not(.is-open) .cnav-cat:not(.is-active) .cnav-name text { opacity: .3; }
+    .cnav-wheel.is-idle:not(.is-open) .cnav-cat.is-active .cnav-dot { opacity: .9; }
+
+    /* open (hover / keyboard focus): dimmed chapters lift a little */
+    .cnav-wheel.is-open .cnav-dot { opacity: .7; }
+    .cnav-wheel.is-open .cnav-name text { opacity: .7; }
+    .cnav-wheel.is-open .cnav-cat.is-active .cnav-dot, .cnav-wheel.is-open .cnav-cat.is-active .cnav-name text { opacity: 1; }
+    .cnav-cat:hover .cnav-dot, .cnav-cat:focus-visible .cnav-dot { opacity: 1; transform: scale(1.12); }
+    .cnav-cat.is-active:hover .cnav-dot, .cnav-cat.is-active:focus-visible .cnav-dot { transform: scale(1.24); }
+    .cnav-cat:hover .cnav-name text, .cnav-cat:focus-visible .cnav-name text { opacity: 1; }
+    .cnav-cat:hover .cnav-dot .bg, .cnav-cat:focus-visible .cnav-dot .bg { stroke: var(--accent); }
+    .cnav-cat:focus-visible .cnav-name text { text-decoration: underline; }
+
+    /* ---------- Mobile button ---------- */
+    .cnav-fab {
+      position: fixed;
+      right: 16px;
+      bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+      z-index: 90;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, .06);
+      background: rgba(255, 255, 255, .88);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 8px 24px -10px rgba(0, 0, 0, .25);
+      padding: 0;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      transform: translateY(12px) scale(.9);
+      visibility: hidden;
+      transition: opacity .35s ease, transform .4s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .4s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .cnav-fab.is-shown { opacity: 1; transform: none; visibility: visible; transition: opacity .35s ease, transform .4s cubic-bezier(.22, 1, .36, 1); }
+    .cnav-fab.is-shown.is-idle { opacity: .82; }
+    .cnav-fab svg { position: absolute; inset: 3px; width: 48px; height: 48px; overflow: visible; }
+    .cnav-fab .cnav-fab-track, .cnav-fab .cnav-fab-prog { fill: none; stroke-width: 3; stroke-linecap: round; }
+    .cnav-fab .cnav-fab-track { stroke: var(--cn-track); }
+    .cnav-fab .cnav-fab-prog { stroke: var(--accent); }
+    .cnav-fab .cnav-fab-ic { position: relative; width: 22px; height: 22px; fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; inset: auto; }
+    .cnav-fab:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    .cnav-toast {
+      position: fixed;
+      right: 80px;
+      bottom: calc(29px + env(safe-area-inset-bottom, 0px));
+      z-index: 90;
+      padding: 7px 12px;
+      border-radius: 5px;
+      background: var(--ink);
+      color: #fff;
+      font: 600 12px/1 'Google Sans', system-ui, sans-serif;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translateX(8px);
+      transition: opacity .3s ease, transform .3s ease;
+      pointer-events: none;
+    }
+    .cnav-toast.is-on { opacity: .92; transform: none; }
+
+    /* ---------- Mobile menu: the button grows into the full list ----------
+       The panel is always full size; a clip (circle → rounded rectangle) makes it
+       start as the 56px button and spring open to fill the screen. */
+    :root {
+      --cn-spring: linear(0, 0.028, 0.097, 0.192, 0.3, 0.41, 0.518, 0.617, 0.705, 0.781, 0.845, 0.898, 0.939, 0.971, 0.994, 1.011, 1.022, 1.028, 1.031, 1.031, 1.03, 1.028, 1.024, 1.021, 1.018, 1.014, 1.011, 1.009, 1.006, 1.004, 1.003, 1.002, 1.001, 1, 1, 0.999, 0.999, 0.999, 0.999, 0.999, 1);   /* gentle spring, ~3% overshoot */
+      --cn-bounce: linear(0, 0.04, 0.141, 0.276, 0.427, 0.576, 0.714, 0.833, 0.929, 1.003, 1.054, 1.087, 1.103, 1.107, 1.101, 1.09, 1.075, 1.059, 1.043, 1.029, 1.016, 1.006, 0.999, 0.994, 0.99, 0.989, 0.989, 0.989, 0.991, 0.992, 0.994, 0.996, 0.997, 0.998, 0.999, 1, 1.001, 1.001, 1.001, 1.001, 1); /* livelier spring for small moves */
+    }
+    @supports not (transition-timing-function: linear(0, 1)) {
+      :root { --cn-spring: cubic-bezier(.2, .9, .3, 1.04); --cn-bounce: cubic-bezier(.34, 1.45, .64, 1); }
+    }
+    .cnav-sheet { position: fixed; inset: 0; z-index: 120; pointer-events: none; visibility: hidden; transition: visibility 0s linear .5s; }
+    .cnav-sheet.is-open { visibility: visible; transition: none; }
+    .cnav-sheet-bg { position: absolute; inset: 0; pointer-events: none; background: rgba(24, 24, 27, .12); opacity: 0; transition: opacity .35s ease; }
+    .cnav-sheet.is-open .cnav-sheet-bg { opacity: 1; }
+    .cnav-panel {
+      position: absolute;
+      pointer-events: auto;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 50vh;
+      height: 50dvh;   /* half the screen, edge to edge, page stays visible above */
+      display: flex;
+      flex-direction: column;
+      background: var(--paper);
+      border-radius: 5px 5px 0 0;
+      box-shadow: 0 -14px 40px -18px rgba(0, 0, 0, .35);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      padding-left: env(safe-area-inset-left, 0px);
+      padding-right: env(safe-area-inset-right, 0px);
+      /* closed: clipped down to the round button (insets set by the script) */
+      clip-path: inset(var(--ct, 50%) var(--cr, 50%) var(--cb, 50%) var(--cl, 50%) round 28px);
+      transform: translateY(var(--drag, 0px));
+      transition: clip-path .42s cubic-bezier(.45, 0, .25, 1), transform .3s ease;
+      will-change: clip-path;
+    }
+    .cnav-sheet.is-open .cnav-panel { clip-path: inset(0 0 0 0 round 28px 28px 0 0); transition: clip-path .66s var(--cn-spring), transform .3s ease; }
+    .cnav-panel.is-dragging { transition: none !important; }
+    /* contents settle in once the shape has opened, and leave first when it closes */
+    .cnav-panel :is(.cnav-grab, .cnav-head, .cnav-ch) {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .14s ease, transform .2s ease;
+    }
+    .cnav-sheet.is-open .cnav-panel :is(.cnav-grab, .cnav-head, .cnav-ch) {
+      opacity: 1;
+      transform: none;
+      transition: opacity .3s ease calc(140ms + var(--i, 0) * 32ms), transform .6s var(--cn-bounce) calc(140ms + var(--i, 0) * 32ms);
+    }
+    .cnav-fab.is-shown[aria-expanded="true"] { opacity: 0; transform: scale(.7); transition: opacity .18s ease, transform .3s ease; }
+    .cnav-grab { padding: 10px 0 2px; touch-action: none; }
+    .cnav-grab i { display: block; width: 40px; height: 5px; border-radius: 3px; background: #d4d4d8; margin: 0 auto; }
+    .cnav-head { display: flex; align-items: center; gap: 12px; padding: 6px 12px 12px 20px; border-bottom: 1px solid var(--line); touch-action: none; }
+    .cnav-head div { flex: 1; min-width: 0; }
+    .cnav-head h2 { font: 700 18px/1.2 'Google Sans', system-ui, sans-serif; color: var(--ink); }
+    .cnav-head p { font: 500 13px/1.3 'Google Sans', system-ui, sans-serif; color: var(--muted); margin-top: 3px; }
+    .cnav-close {
+      width: 44px; height: 44px; border-radius: 50%; border: 0;
+      background: #f4f4f5; color: var(--ink); cursor: pointer;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .cnav-close svg { width: 18px; height: 18px; }
+    .cnav-close:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .cnav-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 6px 12px 16px; -webkit-overflow-scrolling: touch; }
+    .cnav-ch + .cnav-ch { border-top: 1px solid #f1f1f3; }
+    .cnav-ch-btn {
+      width: 100%; min-height: 60px; display: flex; align-items: center; gap: 14px;
+      padding: 10px 8px; border: 0; background: none; cursor: pointer; text-align: left;
+      border-radius: 5px; color: var(--ink); -webkit-tap-highlight-color: transparent;
+    }
+    .cnav-ch-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+    .cnav-num {
+      width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0;
+      font: 700 13px/1 'Google Sans', system-ui, sans-serif; background: var(--cn-upcoming); color: var(--ink);
+    }
+    .cnav-ch.is-done .cnav-num { background: var(--cn-done); }
+    .cnav-ch.is-active .cnav-num { background: var(--accent); color: #fff; }
+    .cnav-ch-txt { flex: 1; min-width: 0; }
+    .cnav-ch-txt b { display: block; font: 700 16px/1.25 'Google Sans', system-ui, sans-serif; }
+    .cnav-ch-txt small { display: block; font: 400 13px/1.35 'Google Sans', system-ui, sans-serif; color: var(--muted); margin-top: 2px; }
+    .cnav-badge { font: 700 10px/1 'Google Sans', system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); padding: 5px 7px; border-radius: 5px; }
+    .cnav-chev { width: 20px; height: 20px; color: #a1a1aa; transition: transform .5s var(--cn-bounce); flex-shrink: 0; }
+    .cnav-ch.is-expanded .cnav-chev { transform: rotate(180deg); }
+    /* chapter drop-down: height eases open, rows drop in one after another with a small bounce */
+    .cnav-ch-items { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s cubic-bezier(.4, 0, .2, 1); }
+    .cnav-ch.is-expanded .cnav-ch-items { transition: grid-template-rows .55s var(--cn-spring); }
+    .cnav-ch-items li { opacity: 0; transform: translateY(-10px); transition: opacity .15s ease, transform .2s ease; }
+    .cnav-ch.is-expanded .cnav-ch-items li {
+      opacity: 1;
+      transform: none;
+      transition: opacity .28s ease calc(var(--j, 0) * 34ms), transform .55s var(--cn-bounce) calc(var(--j, 0) * 34ms);
+    }
+    .cnav-ch.is-expanded .cnav-ch-items { grid-template-rows: 1fr; }
+    .cnav-ch-items > ul { overflow: hidden; list-style: none; margin: 0 0 0 26px; padding: 0 0 0 0; border-left: 2px solid #f1f1f3; }
+    .cnav-ch.is-expanded .cnav-ch-items > ul { padding-bottom: 10px; }
+    .cnav-ch-items a {
+      display: block; min-height: 48px; padding: 10px 12px 10px 20px; margin-left: -2px;
+      border-left: 2px solid transparent; text-decoration: none; color: var(--ink);
+      border-radius: 0 5px 5px 0; -webkit-tap-highlight-color: transparent;
+    }
+    .cnav-ch-items a b { display: block; font: 600 15px/1.3 'Google Sans', system-ui, sans-serif; }
+    .cnav-ch-items a span { display: block; font: 400 13px/1.4 'Google Sans', system-ui, sans-serif; color: var(--muted); margin-top: 2px; }
+    .cnav-ch-items a small { display: block; font: 700 10px/1 'Google Sans', system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #a1a1aa; margin-bottom: 5px; }
+    .cnav-ch-items a.is-active { border-left-color: var(--accent); background: var(--accent-soft); }
+    .cnav-ch-items a.is-active b, .cnav-ch-items a.is-active small { color: var(--accent); }
+    .cnav-ch-items a:active { background: #f4f4f5; }
+    .cnav-ch-items a:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+
+    /* ---------- Which version shows ---------- */
+    .cnav[data-mode="wheel"] .cnav-fab,
+    .cnav[data-mode="wheel"] .cnav-toast,
+    .cnav[data-mode="wheel"] .cnav-sheet { display: none; }
+    .cnav[data-mode="sheet"] .cnav-wheel { display: none; }
+    @media (max-width: 1023px) {
+      footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+    }
+
+
+  /* ---------- Chapter wheel: new look only (same behaviour, names, icons and animation) ----------
+     The wheel lies behind the page and is seen through a round hole cut in the paper, like the
+     image frames: the hole is a recessed sheet of the same paper, with the cut edge casting a soft
+     shadow along its top-left and a lit lip along its bottom-right (#cn-cut in the wheel's SVG).
+     No inner circle: the ring's track is hidden and only the orange reading-progress line shows.
+     The icons sit on the recessed paper as small raised paper buttons. */
+  .cnav-glass { background-image: var(--t-grain), linear-gradient(145deg, #E7DED0, #EFE8DD) !important;
+    background-size: 320px 320px, 100% 100% !important; background-blend-mode: multiply, normal;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .cnav-backdrop { fill: #000; stroke: none; filter: url(#cn-cut); }
+  .cnav-listbg { fill: none; }
+  .cnav-track { stroke: none; }
+  .cnav-cat .cnav-dot .bg { fill: #F7F2EA; filter: drop-shadow(1.5px 1.5px 1.5px rgba(150,128,96,.45)) drop-shadow(-1px -1px 1px rgba(255,255,255,.85)); }
+  .cnav-cat.is-active .cnav-dot .bg { fill: var(--accent); }
+
+  /* The navigation takes the colour of the section behind it: over a dark section (any section
+     marked data-dark-header) the script adds .is-dark and the same recessed wheel turns to dark
+     paper. Two surfaces are stacked and cross-faded, in step with the header's .8s change. */
+  .cnav-glass::after { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .8s ease;
+    background: linear-gradient(145deg, rgba(10,9,8,.5), rgba(10,9,8,.22)) 0 0 / 100% 100%, #171513 var(--t-grain-dark) 0 0 / 320px 320px; }
+  .cnav-backdrop { transition: opacity .8s ease; }
+  .cnav-backdrop--dark { filter: url(#cn-cut-dark); opacity: 0; }
+  .cnav-cat .cnav-dot .bg { transition: fill .8s ease, stroke .3s ease, filter .8s ease; }
+  .cnav-cat .cnav-dot .ic { transition: stroke .8s ease; }
+  .cnav-name text { transition: opacity .35s ease, fill .8s ease; }
+  .cnav-wheel.is-dark .cnav-glass::after, .cnav-wheel.is-dark .cnav-backdrop--dark { opacity: 1; }
+  .cnav-wheel.is-dark .cnav-backdrop:not(.cnav-backdrop--dark) { opacity: 0; }
+  .cnav-wheel.is-dark .cnav-cat .cnav-dot .bg { filter: drop-shadow(1.5px 1.5px 1.5px rgba(0,0,0,.6)) drop-shadow(-1px -1px 1px rgba(255,255,255,.08)); }
+  .cnav-wheel.is-dark .cnav-cat:not(.is-active) .cnav-dot .bg { fill: #35322f; }
+  .cnav-wheel.is-dark .cnav-cat:not(.is-active) .cnav-dot .ic,
+  .cnav-fab.is-dark .cnav-fab-track { stroke: #F5EFE6; }
+  .cnav-wheel.is-dark .cnav-cat:not(.is-active) .cnav-name text { fill: #F5EFE6; }
+  .cnav-wheel.is-dark.is-idle:not(.is-open) .cnav-cat:not(.is-active) .cnav-dot { opacity: .5; }
+  .cnav-wheel.is-dark.is-idle:not(.is-open) .cnav-cat:not(.is-active) .cnav-name text { opacity: .55; }
+  .cnav-fab { transition: opacity .35s ease, transform .4s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .4s, background-color .8s ease, border-color .8s ease; }
+  .cnav-fab.is-shown { transition: opacity .35s ease, transform .4s cubic-bezier(.22, 1, .36, 1), background-color .8s ease, border-color .8s ease; }
+  .cnav-fab.is-dark { background: rgba(12,12,14,.84); border-color: rgba(255,255,255,.12); }
+  .cnav-fab .cnav-fab-track { transition: stroke .8s ease, stroke-opacity .8s ease; }
+
+  /* Slide, don't fade: the navigation slides in from the right edge while the visitor scrolls, and
+     1.5s after they stop it slides back (.is-idle), leaving a slice with the current chapter's icon.
+     The wheel's positions are set in place(); the icon settles into the slice in render(). */
+  .cnav-wheel { opacity: 1; transition: transform .75s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .75s; }
+  .cnav-wheel.is-shown { transition: transform .75s cubic-bezier(.22, 1, .36, 1), visibility 0s; }
+  .cnav-wheel.is-idle:not(.is-open) .cnav-cat:not(.is-cur) { opacity: 0; pointer-events: none; }
+  .cnav-wheel.is-idle:not(.is-open) .cnav-cat.is-cur .cnav-dot { opacity: 1 !important; }
+  .cnav-wheel.is-idle:not(.is-open) .cnav-cat .cnav-name text { opacity: 0 !important; }
+  .cnav-fab { opacity: 1; transform: translateX(80px);
+    transition: opacity .35s ease, transform .6s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .6s, background-color .8s ease, border-color .8s ease; }
+  .cnav-fab.is-shown { transition: opacity .35s ease, transform .6s cubic-bezier(.22, 1, .36, 1), visibility 0s, background-color .8s ease, border-color .8s ease; }
+  .cnav-fab.is-shown.is-idle:not([aria-expanded="true"]) { opacity: 1; transform: translateX(26px); }
+  .cnav-fab.is-dark .cnav-fab-track { stroke-opacity: .16; }
+
+  /* Chapter navigation: its icons and the reading-progress line are grooves too */
+  .cnav-cat .cnav-dot .ic { stroke: #C6AE8A; stroke-width: 2.4; filter: url(#groove-tan); }
+  .cnav-cat.is-active .cnav-dot .ic { stroke: #FFF4E9; filter: url(#groove-on); }
+  .cnav-wheel.is-dark .cnav-cat:not(.is-active) .cnav-dot .ic { stroke: #A79B8A; filter: url(#groove-d); }
+  .cnav-progress { stroke: #FF7A29; stroke-width: 5; filter: url(#groove-ring); }
+  .cnav-wheel.is-dark .cnav-progress { filter: url(#groove-ring-d); }
+  .cnav-wheel.is-idle:not(.is-open) .cnav-progress { filter: url(#groove-ring) opacity(.7); }
+  .cnav-wheel.is-dark.is-idle:not(.is-open) .cnav-progress { filter: url(#groove-ring-d) opacity(.7); }
+  .cnav-fab .cnav-fab-ic { width: 26px; height: 26px; stroke: #FF7A29; stroke-width: 2.2; filter: url(#groove-s); }
+  .cnav-fab .cnav-fab-prog { stroke: #FF7A29; stroke-width: 4; filter: url(#groove-ring); }
+  .cnav-fab.is-dark .cnav-fab-ic { filter: url(#groove-d); }
+  .cnav-fab.is-dark .cnav-fab-prog { filter: url(#groove-ring-d); }
+
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ================= HEADER ================= -->
+<header class="glass-nav" role="banner">
+  <a class="brand" href="../../index.html" aria-label="Ganesh Javhare, home">
+    <span class="brand-icon"><svg id="Layer_2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 317.37 376.83" class="w-full h-full overflow-visible">
+            <defs>
+              <style>
+                .cls-1, .cls-2, .cls-3 { 
+                  fill: #ff5f00; 
+                  stroke: #ff5f00;
+                  stroke-width: 8px; /* Increased thickness */
+                  stroke-linejoin: round;
+                }
+              </style>
+            </defs>
+            <g id="Layer_1-2" data-name="Layer_1">
+              <g>
+                <path class="cls-2" d="M192.9,12.47c-21.83-.35-43.56,5.7-63.41,14.31C69.29,52.25,24.39,108.18,20.17,174.3c-7.76,100.38,77.21,188.92,178.28,181.83,30.27-2.43,62.93-14.17,80.75-39.77,17.74-25.77,15.18-67.35-11.29-86.29-32.01-22.07-75.72.34-78.56,38.69-2.44,20.53,16.97,41.66,38.12,35.79,14.89-3.59,25.12-18.82,23.24-34.01-1.08-10.46-7.3-19.94-16.31-25.45-4.58-2.83-9.88-4.59-15.47-5.23v-.83c10.22-1.19,21.07,2.95,28.35,10.31,15.01,14.77,14.24,40.22-.8,54.78-9.12,9.17-22.87,13.59-35.62,10.98-12.97-2.69-23.63-11.87-29.77-23.34-3.04-5.74-4.96-12.2-5.3-18.95-1.44-25.64,13.8-51.11,37.19-62.06,38.67-18.29,81.29,2.81,92.99,43.3,3.57,12.21,4.27,24.93,2.7,37.56-4.73,39.26-37.24,66.52-73.12,77.69-22.99,7.53-47.58,9.16-71.47,5.99C37,359.32-38.06,218.6,19.85,104.3,41.27,62.01,78.66,27.29,123.61,11.66c16.76-5.74,34.21-8.82,51.8-9.91,5.84-.31,11.66-.45,17.49-.68,0,0,0,11.4,0,11.4h0Z"/>
+                <path class="cls-1" d="M18.69,310.17c17.93-1.04,23.41-19.33,29.15-33.67,14.63-38.69,27.52-93.26,73.27-106.16,6.4-1.71,12.9-2.38,19.44-2.24,2.45.11,5.52.1,8.02.04,12.72-.16,38.28-.54,50.99-.84,0,0,50.74-1.25,50.74-1.25,7.11-.38,14.04-2.34,20.21-5.74,12.41-6.77,21.51-19.12,24.64-32.89,1.71-6.26,1.28-16.53,1.4-23.04.13-8.52.33-17.03.67-25.55.7-17.62,1.79-36.62,2.38-54.28,0,0,.05-1.6.05-1.6.31-3.94-2.24-7.98-6-9.15-1.3-.55-3.05-.4-4.44-.47-21.03-.54-49.09-.67-70.25-.92-5.84.01-16.46-.3-22.18-.11-4.84.44-9.71,1.26-14.34,2.71-18.31,6.03-33.34,20.31-42.03,37.31-5.4,10.6-7.26,22.75-7.4,34.58-1.31,29.84-2.93,59.62-5.5,89.41-2.21-25.54-3.62-51.06-4.87-76.64-.31-8.55-1.03-17.46-.79-26.03.79-18.44,8.22-36.99,21.06-50.43,13-13.46,31.55-21.13,50.07-21.97,16.88-.14,60.74-.58,77.07-.82,6.19-.13,12.94-.18,19.16-.35,9.25-.74,17.73,3.81,22.13,11.96,2.12,3.8,2.94,8.21,2.91,12.52,0,0,.1,3.19.1,3.19,0,0,.51,12.77.51,12.77,1.1,23.3,2.41,46.95,2.49,70.25.15,7.16-.22,14.43-1.95,21.41-6.74,29.68-33.92,52.65-64.64,52.47-14.56-.22-36.68-.87-51.44-1.18-16.52-.5-42.67-.55-59.14-1.05-27.39-1.35-43.63,18.61-54.56,41.43-7.38,15-12.97,30.87-19.67,46.34-3.46,8.08-7.26,16.06-12.23,23.46-7.37,11.38-20.76,23.07-35.03,16.52h0Z"/>
+                <path class="cls-3" d="M93.48,135.7c.18,9.29-8.53,17.06-17.69,15.57-17.86-3.11-17.86-28.03,0-31.14,9.16-1.48,17.87,6.28,17.69,15.57h0ZM80.4,135.7c.19-5.25-5.77-9.16-10.45-5.85-3.95,2.59-3.95,9.11,0,11.69,4.68,3.32,10.65-.6,10.45-5.85h0Z"/>
+              </g>
+            </g>
+          </svg></span>
+    <span class="brand-text"><b>Ganesh Javhare</b><span>UX Designer</span></span>
+  </a>
+  <span class="nav-now" id="navNow" aria-live="polite">MahaRERA</span>
+  <div class="nav-right">
+    <a class="fluid-nav-btn" href="../../index.html#work" aria-label="Back to projects">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      <span class="nav-text">Projects</span>
+    </a>
+    <span class="nav-sep" aria-hidden="true"></span>
+    <div class="me">
+      <button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Open menu"><img src="../../assets/home/avatar-96.webp" alt="Ganesh Javhare"></button>
+      <div class="nav-menu" role="menu">
+        <a href="../../about.html" role="menuitem">About Me</a>
+        <a href="../../projects/otherworks-gallery/" role="menuitem">Other Work</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="cnav" id="cnav" aria-label="Chapter navigation"></nav>
+
+<!-- groove filters for the icons: lit lip under each stroke, dark top-left inner wall -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <filter id="groove-l" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+    <feOffset in="SourceAlpha" dx="0.33" dy="1.1" result="lipA"/><feGaussianBlur in="lipA" stdDeviation=".35" result="lipB"/>
+    <feFlood flood-color="#FFFDF7" flood-opacity="1"/><feComposite in2="lipB" operator="in" result="lip"/>
+    <feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+    <feOffset in="inv" dx="0.7" dy="1.1" result="o"/><feGaussianBlur in="o" stdDeviation="0.55" result="wallB"/>
+    <feFlood flood-color="#9A3200" flood-opacity="0.95"/><feComposite in2="wallB" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="wall"/>
+    <feMerge><feMergeNode in="lip"/><feMergeNode in="SourceGraphic"/><feMergeNode in="wall"/></feMerge>
+  </filter>
+  <filter id="groove-s" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+    <feOffset in="SourceAlpha" dx="0.27" dy="0.9" result="lipA"/><feGaussianBlur in="lipA" stdDeviation=".35" result="lipB"/>
+    <feFlood flood-color="#FFFDF7" flood-opacity="1"/><feComposite in2="lipB" operator="in" result="lip"/>
+    <feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+    <feOffset in="inv" dx="0.4" dy="0.8" result="o"/><feGaussianBlur in="o" stdDeviation="0.4" result="wallB"/>
+    <feFlood flood-color="#9A3200" flood-opacity="0.9"/><feComposite in2="wallB" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="wall"/>
+    <feMerge><feMergeNode in="lip"/><feMergeNode in="SourceGraphic"/><feMergeNode in="wall"/></feMerge>
+  </filter>
+  <filter id="groove-d" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+    <feOffset in="SourceAlpha" dx="0.30" dy="1" result="lipA"/><feGaussianBlur in="lipA" stdDeviation=".35" result="lipB"/>
+    <feFlood flood-color="#FFFFFF" flood-opacity="0.2"/><feComposite in2="lipB" operator="in" result="lip"/>
+    <feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+    <feOffset in="inv" dx="0.6" dy="1" result="o"/><feGaussianBlur in="o" stdDeviation="0.5" result="wallB"/>
+    <feFlood flood-color="#5A1B00" flood-opacity="0.95"/><feComposite in2="wallB" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="wall"/>
+    <feMerge><feMergeNode in="lip"/><feMergeNode in="SourceGraphic"/><feMergeNode in="wall"/></feMerge>
+  </filter>
+  <filter id="groove-tan" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+    <feOffset in="SourceAlpha" dx="0.36" dy="1.2" result="lipA"/><feGaussianBlur in="lipA" stdDeviation=".35" result="lipB"/>
+    <feFlood flood-color="#FFFDF7" flood-opacity="1"/><feComposite in2="lipB" operator="in" result="lip"/>
+    <feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+    <feOffset in="inv" dx="0.6" dy="1.1" result="o"/><feGaussianBlur in="o" stdDeviation="0.5" result="wallB"/>
+    <feFlood flood-color="#5C4122" flood-opacity="0.9"/><feComposite in2="wallB" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="wall"/>
+    <feMerge><feMergeNode in="lip"/><feMergeNode in="SourceGraphic"/><feMergeNode in="wall"/></feMerge>
+  </filter>
+  <filter id="groove-on" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+    <feOffset in="SourceAlpha" dx="0.33" dy="1.1" result="lipA"/><feGaussianBlur in="lipA" stdDeviation=".35" result="lipB"/>
+    <feFlood flood-color="#FFB887" flood-opacity="0.9"/><feComposite in2="lipB" operator="in" result="lip"/>
+    <feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+    <feOffset in="inv" dx="0.5" dy="1" result="o"/><feGaussianBlur in="o" stdDeviation="0.5" result="wallB"/>
+    <feFlood flood-color="#7A2600" flood-opacity="0.75"/><feComposite in2="wallB" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="wall"/>
+    <feMerge><feMergeNode in="lip"/><feMergeNode in="SourceGraphic"/><feMergeNode in="wall"/></feMerge>
+  </filter>
+  <filter id="groove-ring" filterUnits="userSpaceOnUse" x="-156" y="-156" width="312" height="312" color-interpolation-filters="sRGB">
+    <feOffset in="SourceAlpha" dx="0.33" dy="1.1" result="lipA"/><feGaussianBlur in="lipA" stdDeviation=".35" result="lipB"/>
+    <feFlood flood-color="#FFFDF7" flood-opacity="1"/><feComposite in2="lipB" operator="in" result="lip"/>
+    <feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+    <feOffset in="inv" dx="0.5" dy="1" result="o"/><feGaussianBlur in="o" stdDeviation="0.6" result="wallB"/>
+    <feFlood flood-color="#9A3200" flood-opacity="0.9"/><feComposite in2="wallB" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="wall"/>
+    <feMerge><feMergeNode in="lip"/><feMergeNode in="SourceGraphic"/><feMergeNode in="wall"/></feMerge>
+  </filter>
+  <filter id="groove-ring-d" filterUnits="userSpaceOnUse" x="-156" y="-156" width="312" height="312" color-interpolation-filters="sRGB">
+    <feOffset in="SourceAlpha" dx="0.33" dy="1.1" result="lipA"/><feGaussianBlur in="lipA" stdDeviation=".35" result="lipB"/>
+    <feFlood flood-color="#FFFFFF" flood-opacity="0.2"/><feComposite in2="lipB" operator="in" result="lip"/>
+    <feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+    <feOffset in="inv" dx="0.5" dy="1" result="o"/><feGaussianBlur in="o" stdDeviation="0.6" result="wallB"/>
+    <feFlood flood-color="#5A1B00" flood-opacity="0.95"/><feComposite in2="wallB" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="wall"/>
+    <feMerge><feMergeNode in="lip"/><feMergeNode in="SourceGraphic"/><feMergeNode in="wall"/></feMerge>
+  </filter>
+</defs></svg>
+
+<main id="main">
+
+<!-- ================= INTRO (no header images) ================= -->
+<section class="intro" id="overview-top">
+  <div class="col">
+    <h1 class="rv">Redesigning MahaRERA: Simplifying Project Discovery and Regulatory Services <span class="dot nowrap">for 125+ Million Citizens</span></h1>
+    <p class="lede rv">Improved usability and streamlined key user journeys, reducing task completion time by 80% for a better, more efficient user experience.</p>
+    <figure class="win rv"><div class="well"><img src="../../projects/maharera/assets/maharera-mockup-devices.webp" alt="The redesigned MahaRERA homepage on a laptop and a phone: a purple search panel for projects, promoters, agents and complaints over a city skyline, with Homebuyers, Promoters and Real Estate Agent corners below" width="1672" height="941" fetchpriority="high"></div></figure>
+    <dl class="meta rv">
+      <div><dt>Role</dt><dd>Lead UX Designer</dd></div>
+      <div><dt>Timeline</dt><dd>Oct 2022 – Jun 2023</dd></div>
+      <div><dt>Scope</dt><dd>Research → UI → Handoff</dd></div>
+      <div><dt>Platform</dt><dd>Public website, desktop &amp; mobile</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ================= THE SHORT VERSION (30-second summary + key stats) ================= -->
+<section class="short" id="short-version" data-dark-header aria-labelledby="short-h">
+  <div class="col">
+    <div class="short-head rv">
+      <h2 id="short-h">The short version</h2>
+      <span class="short-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>A 30-second read</span>
+    </div>
+    <div class="short-grid">
+      <div class="card short-card rv"><span class="s-ico s-ico--problem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span><h3>The problem</h3><p>Finding and verifying a registered project on MahaRERA was complicated. Users had to navigate through different tabs to find project details and relevant information.</p></div>
+      <div class="card short-card rv"><span class="s-ico s-ico--did"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span><h3>What I did</h3><p>I redesigned the homepage around project discovery, bringing search filters, project categories and key user services into one place.</p></div>
+      <div class="card short-card rv"><span class="s-ico s-ico--changed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 17 5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg></span><h3>What changed</h3><p>Project search became more visible and easier to access, reducing registered project discovery time by 80%. Information was also made more user-specific, accessible and easier to navigate.</p></div>
+    </div>
+    <h3 class="short-impact rv" id="short-impact">Impact</h3>
+    <div class="stats">
+      <div class="card stat rv"><b>80<em>%</em></b><strong>Less time</strong><span>to complete key tasks</span></div>
+      <div class="card stat rv"><b>46 <em>→</em> 82</b><strong>System Usability Scale</strong><span>From “Poor” to “Excellent”</span></div>
+      <div class="card stat rv"><b>90<em>%</em></b><strong>Fewer office visits</strong><span>Reduced in-person visits through digital service accessibility</span></div>
+    </div>
+    <a class="short-more rv" href="#overview">Read the full story <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
+
+<!-- ================= 01 OVERVIEW ================= -->
+<section class="chap break" id="overview" data-chapter="01 · Overview" data-icon="book" data-tab="Overview">
+  <div class="col">
+    <span class="label">Overview</span>
+    <h2 class="ch2">A regulator built to protect homebuyers</h2>
+    <p class="ch3 sr-only">About MahaRERA, its users and the impact</p>
+    <div data-nav="About MahaRERA" data-nav-h="Meet MahaRERA" data-nav-sub="The regulator and its services" id="about">
+      <p>MahaRERA is the autonomous authority set up by the Government of Maharashtra to regulate real estate in the state. Its job is to make the industry transparent and accountable, and to protect homebuyers.</p>
+    </div>
+    <div class="grid2 mt">
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></div><h4>Website</h4><p>Used for information and verification: project and agent registration verification, notifications, judgements, rules and regulations, and government tenders.</p></div>
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h6M7 16h10"/></svg></div><h4>Application portal</h4><p>For registration of projects, agents and complaints.</p></div>
+    </div>
+  </div>
+
+  <div class="col sub" data-nav="The users" data-nav-h="Who uses it, and why?" data-nav-sub="Five groups, different needs" id="users">
+    <h2 class="ch2">Who uses it, and why</h2>
+    <p>Five groups, with different needs, all relying on accurate, accessible and trustworthy information from MahaRERA.</p>
+  </div>
+  <div class="wide">
+    <div class="card mt rv">
+      <table class="tbl users-tbl">
+        <thead><tr><th scope="col">Users</th><th scope="col">Needs</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="u-name"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 9-7 9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-6h4v6"/></svg></span>Homebuyers</span></th><td>Verify a project · Track progress · Verify agents · Raise a dispute</td></tr>
+          <tr><th scope="row"><span class="u-name"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l9-2v18"/><path d="M13 9h7v12"/><path d="M2.5 21h19M7.5 8.5h2M7.5 12.5h2M7.5 16.5h2M16.5 13h.5M16.5 17h.5"/></svg></span>Promoters</span></th><td>Register projects · Stay compliant · Update progress · Answer disputes</td></tr>
+          <tr><th scope="row"><span class="u-name"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2.5 20c.6-3.8 3-6 6.5-6 1.5 0 2.800.4 3.900 1.200"/><path d="m14.500 18 2.200 2.200 4.300-4.400"/></svg></span>Agents</span></th><td>Agent registration · Check projects · Support settlements</td></tr>
+          <tr><th scope="row"><span class="u-name"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12h-8.500L7 20v-4H4z"/><path d="M12 7.500v3.500M12 13.200v.1"/></svg></span>Complainants</span></th><td>File a complaint · Track status · Hearings &amp; orders</td></tr>
+          <tr><th scope="row"><span class="u-name"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8.500L19 7.500V21H6z"/><path d="M14 3v5h5M9 12.500h7M9 16.500h5"/></svg></span>Vendors</span></th><td>Notices &amp; tenders · Submission updates</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="col"><hr class="fold"></div>
+</section>
+
+<!-- ================= 02 PROBLEM ================= -->
+<section class="chap break" id="problem" data-chapter="02 · Problem" data-icon="target" data-tab="Problem">
+  <div class="col">
+    <span class="label">Problem</span>
+    <h2 class="ch2">Finding a safe project felt impossible</h2>
+    <p class="ch3 sr-only">Why the old website failed homebuyers</p>
+    <div data-nav="The challenge" data-nav-h="Where the website failed" data-nav-sub="Hard to find, hard to understand" id="challenge">
+      <p>The old website held every record a homebuyer needed, but it was built for the people who ran it: officials, on desktops, who already knew where everything lived. Search needed an exact registration number, answers sat in raw PDFs and dense tables, and nothing said at a glance whether a project was on track, delayed or under complaint.</p>
+    </div>
+  </div>
+  <div class="col">
+    <div class="grid2 mt">
+      <figure class="win rv"><div class="well"><img src="../../projects/maharera/assets/Homebuyer.webp" alt="Frustrated homebuyer: no guidance, can't find documents, needs exact project name or number" loading="lazy"></div></figure>
+      <div class="card quote rv"><span class="qm">“</span><p>Homebuyers find the website difficult to use due to its complex structure and convoluted design.</p><cite><b>Problem statement</b>Website</cite></div>
+    </div>
+    <div class="card rv">
+      <h4>Four ways the website failed</h4>
+      <ul>
+        <li><strong>Poor navigation and discoverability:</strong> project search needed an exact registration number, unusable for a first-time buyer.</li>
+        <li><strong>Cognitive overload:</strong> raw PDFs and dense tables with no visual hierarchy.</li>
+        <li><strong>Lack of transparency:</strong> no way to see at a glance if a project was on track, delayed or under complaint.</li>
+        <li><strong>Accessibility failure:</strong> GIGW and WCAG guidelines, mandatory for government sites, were ignored.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="col sub" data-nav="The old website" data-nav-h="The old website." data-nav-sub="What homebuyers saw" id="old-website">
+    <h3>The old website</h3>
+    <p>The homepage opened with paragraphs of legal text, a 3D pie chart and a ticker of auto-scrolling updates.</p>
+  </div>
+  <div class="wide">
+    <figure class="win rv">
+      <div class="well">
+        <a class="old-link" href="../../projects/maharera/old-maharera-site/index.html" aria-label="Open the interactive prototype of the old MahaRERA website">
+          <span class="bb"><i></i><i></i><i></i>&nbsp; maharera.mahaonline.gov.in</span>
+          <span class="scroller" data-lenis-prevent>
+          <img src="../../projects/maharera/assets/maharera-old-website-opt.webp" alt="Full-page screenshot of the old MahaRERA website homepage" loading="lazy">
+          </span>
+          <span class="tip" aria-hidden="true">Click to open the interactive prototype ↗</span>
+        </a>
+      </div>
+      <figcaption>Old MahaRERA homepage, January 2022.</figcaption>
+    </figure>
+  </div>
+
+  <div class="col sub" data-nav="Pain points" data-nav-h="Five pain points" data-nav-sub="What made the website hard to use" id="pain-points">
+    <h3>Five pain points</h3>
+  </div>
+  <div class="wide">
+    <div class="grid5 mt">
+      <figure class="win sm sq rv"><span class="mark" style="top:10px;left:10px">01</span><div class="well"><img src="../../projects/maharera/assets/UXP1.jpg" alt="Old homepage window with a pie chart and four small task icons" loading="lazy"></div><div class="win-txt"><h4>Tasks are buried</h4><p>Finding a project or filing a complaint took digging.</p></div></figure>
+      <figure class="win sm sq rv"><span class="mark" style="top:10px;left:10px">02</span><div class="well"><img src="../../projects/maharera/assets/UXP2.jpg" alt="Search bar with filter chips for RERA ID, developer, location and project" loading="lazy"></div><div class="win-txt"><h4>No central search</h4><p>Projects, developers, IDs and locations each needed their own route.</p></div></figure>
+      <figure class="win sm sq rv"><span class="mark" style="top:10px;left:10px">03</span><div class="well"><img src="../../projects/maharera/assets/UXP3.jpg" alt="Long blocks of text next to a few small action links" loading="lazy"></div><div class="win-txt"><h4>Too much information</h4><p>Dense legal text buried what mattered.</p></div></figure>
+      <figure class="win sm sq rv"><span class="mark" style="top:10px;left:10px">04</span><div class="well"><img src="../../projects/maharera/assets/UXP4.jpg" alt="Crowded dropdown menu bar and a cramped mobile screen" loading="lazy"></div><div class="win-txt"><h4>Confusing navigation</h4><p>Unclear labels, crowded menus, scattered tools.</p></div></figure>
+      <figure class="win sm sq rv"><span class="mark" style="top:10px;left:10px">05</span><div class="well"><img src="../../projects/maharera/assets/UXP5.jpg" alt="Scrolling banner and 3D chart on a small screen" loading="lazy"></div><div class="win-txt"><h4>Outdated interactions</h4><p>Moving banners, a 3D chart and no responsive layout.</p></div></figure>
+    </div>
+  </div>
+
+  <div class="col sub" data-nav="As-is sitemap" data-nav-h="An admin-shaped site map" data-nav-sub="Old information architecture" id="information-architecture">
+    <h3>An admin-shaped site map</h3>
+    <p>Navigation followed the organisation chart, not user tasks: nine top-level sections with nested sub-categories, so users dug through several layers to reach forms, registrations and services.</p>
+  </div>
+  <div class="wide">
+    <figure class="win white rv"><div class="well"><img src="../../projects/maharera/assets/site-map.webp" alt="Site map of the old MahaRERA website: nine sections including About Us, Downloads, Skilling Initiatives, Registration, Non-Registration, Online Application, Appellate Tribunal, Conciliation Forum and Statistics, each with nested sub-pages." loading="lazy"></div><figcaption>As-is site map. Select to open full size.</figcaption></figure>
+  </div>
+  <div class="col"><hr class="fold"></div>
+</section>
+
+<!-- ================= 03 RESEARCH ================= -->
+<section class="chap break" id="research" data-chapter="03 · Research" data-icon="search" data-tab="Research">
+  <div class="col">
+    <span class="label">Research</span>
+    <h2 class="ch2">Listening before designing</h2>
+    <p class="ch3 sr-only">Surveys, interviews and usability tests</p>
+    <div data-nav="Methods" data-nav-h="Two rounds of research" data-nav-sub="Problems first, then expectations" id="methods">
+      <p><strong>Round 1 – understanding user problems.</strong> Interviews and usability evaluation of existing journeys, frustrations and the difficulty of reaching information and services.</p>
+      <p><strong>Round 2 – understanding user expectations.</strong> With a first feature inventory, I went back to each user group to validate the proposed features and find what was missing.</p>
+      <div class="metrics metrics--open">
+        <div class="metric"><img src="../../projects/maharera/assets/research-ill-1.webp" alt="" loading="lazy"><b>312</b><span>survey responses</span></div>
+        <div class="metric"><img src="../../projects/maharera/assets/research-ill-2.webp" alt="" loading="lazy"><b>18</b><span>interviews</span></div>
+        <div class="metric"><img src="../../projects/maharera/assets/research-ill-3.webp" alt="" loading="lazy"><b>12</b><span>usability testers</span></div>
+        <div class="metric"><img src="../../projects/maharera/assets/research-ill-4.webp" alt="" loading="lazy"><b>6 mo</b><span>of analytics</span></div>
+        <div class="metric"><img src="../../projects/maharera/assets/research-ill-5.webp" alt="" loading="lazy"><b>47</b><span>heuristic &amp; WCAG issues</span></div>
+      </div>
+      <p class="mt">At this scale every click affects someone's life savings: MahaRERA connects 124M+ citizens with 45,000+ projects, 15,000+ builders and 42,000+ agents.</p>
+    </div>
+  </div>
+
+  <div class="col sub" data-nav="Survey" data-nav-h="Mostly buyers, mostly on phones" data-nav-sub="312 responses" id="survey">
+    <h3>Mostly buyers, mostly on phones</h3>
+    <p>312 responses and six months of traffic. The site was designed for desktop and for officials; its real audience was homebuyers on mobile.</p>
+  </div>
+  <div class="col">
+    <div class="grid2 mt">
+      <div class="card rv">
+        <h4>Device used</h4>
+        <div class="bars">
+          <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>Mobile</span><div class="t"><i style="--w:71%"></i></div><b>71%</b></div>
+          <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>Desktop</span><div class="t"><i style="--w:24%"></i></div><b>24%</b></div>
+          <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M11 18h2"/></svg>Tablet</span><div class="t"><i style="--w:5%"></i></div><b>5%</b></div>
+        </div>
+      </div>
+      <div class="card rv">
+        <h4>"I found what I came for"</h4>
+        <div class="bars">
+          <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9.5v.1M15 9.5v.1"/><path d="M8 14c1 1.600 2.400 2.400 4 2.400s3-.8 4-2.400"/></svg>Always</span><div class="t"><i style="--w:9%"></i></div><b>9%</b></div>
+          <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9.5v.1M15 9.5v.1"/><path d="M8.500 15h7"/></svg>Sometimes</span><div class="t"><i style="--w:33%"></i></div><b>33%</b></div>
+          <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9.5v.1M15 9.5v.1"/><path d="M8.500 16c1-1.100 2.100-1.600 3.500-1.600s2.500.5 3.500 1.600"/></svg>Rarely</span><div class="t bad"><i style="--w:39%"></i></div><b>39%</b></div>
+          <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>Never</span><div class="t bad"><i style="--w:19%"></i></div><b>19%</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="card rv">
+      <div class="card-h">Why do you use the MahaRERA website? <small>Multiple responses allowed</small></div>
+      <div class="bars">
+        <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m20 20-4.200-4.200"/></svg>Project search</span><div class="t"><i style="--w:68%"></i></div><b>68%</b></div>
+        <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l9-2v18M13 9h7v12M2.500 21h19M7.500 8.500h2M7.500 12.500h2M7.500 16.500h2"/></svg>Project details</span><div class="t"><i style="--w:56%"></i></div><b>56%</b></div>
+        <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8.500L19 7.500V21H6z"/><path d="m9 14 2.200 2.200L15.500 12"/></svg>Project approvals</span><div class="t"><i style="--w:48%"></i></div><b>48%</b></div>
+        <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2.500 20c.6-3.800 3-6 6.500-6 1.500 0 2.800.4 3.900 1.200M14.500 18l2.200 2.200 4.300-4.400"/></svg>Agent verification</span><div class="t"><i style="--w:22%"></i></div><b>22%</b></div>
+        <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M8 20h8M5 7h14M5 7l-2.500 6h5zM19 7l-2.500 6h5z"/></svg>Orders &amp; judgements</span><div class="t"><i style="--w:18%"></i></div><b>18%</b></div>
+        <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.500A1.500 1.500 0 0 1 6.500 3H19v15H6.500A1.500 1.500 0 0 0 5 19.500zM5 19.500A1.500 1.500 0 0 0 6.500 21H19v-3M9 7.500h6"/></svg>Rules &amp; regulations</span><div class="t"><i style="--w:16%"></i></div><b>16%</b></div>
+        <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.1"/></svg>Guidance / general info</span><div class="t"><i style="--w:12%"></i></div><b>12%</b></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col sub" data-nav="Usability test" data-nav-h="Simple tasks, low success" data-nav-sub="12 participants, 5 tasks" id="usability">
+    <h3>Simple tasks, low success</h3>
+    <p>12 participants, five everyday tasks on the old website. Most could not finish without help.</p>
+  </div>
+  <div class="col">
+    <div class="grid2 mt uneven">
+      <div class="card rv">
+        <h4>Task success rate</h4>
+        <div class="bars">
+          <div class="bar tight"><span class="lbl">Find a project by name</span><div class="t bad"><i style="--w:25%"></i></div><b>25%</b></div>
+          <div class="bar tight"><span class="lbl">Check if it's delayed</span><div class="t bad"><i style="--w:33%"></i></div><b>33%</b></div>
+          <div class="bar tight"><span class="lbl">Verify an agent</span><div class="t bad"><i style="--w:42%"></i></div><b>42%</b></div>
+          <div class="bar tight"><span class="lbl">Find how to complain</span><div class="t bad"><i style="--w:17%"></i></div><b>17%</b></div>
+          <div class="bar tight"><span class="lbl">Read a project on mobile</span><div class="t bad"><i style="--w:30%"></i></div><b>30%</b></div>
+        </div>
+      </div>
+      <div class="card rv">
+        <h4>System Usability Scale</h4>
+        <div class="sus"><b style="color:#6B655E">46</b><span>/ 100</span></div>
+        <p class="note" style="margin-top:8px">"Poor". The industry average is 68.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col sub" data-nav="User frustrations" data-nav-h="What a simple search felt like" data-nav-sub="A six-frame storyboard" id="storyboard">
+    <h3>What a simple search felt like</h3>
+  </div>
+  <div class="wide">
+    <div class="grid3 mt">
+      <figure class="win sm rv"><div class="well"><img src="../../projects/maharera/assets/UF1.webp" alt="Frame 1: user visits the MahaRERA website to find a document for a project" loading="lazy"></div></figure>
+      <figure class="win sm rv"><div class="well"><img src="../../projects/maharera/assets/UF2.webp" alt="Frame 2: searches by project name and gets no exact match" loading="lazy"></div></figure>
+      <figure class="win sm rv"><div class="well"><img src="../../projects/maharera/assets/UF3.webp" alt="Frame 3: too many irrelevant results" loading="lazy"></div></figure>
+      <figure class="win sm rv"><div class="well"><img src="../../projects/maharera/assets/UF4.webp" alt="Frame 4: tries to find the document in confusing categories" loading="lazy"></div></figure>
+      <figure class="win sm rv"><div class="well"><img src="../../projects/maharera/assets/UF5.webp" alt="Frame 5: still can't find it after trying different keywords" loading="lazy"></div></figure>
+      <figure class="win sm rv"><div class="well"><img src="../../projects/maharera/assets/UF6.webp" alt="Frame 6: frustrated and stuck" loading="lazy"></div></figure>
+    </div>
+  </div>
+
+  <div class="col sub" data-nav="What we learned" data-nav-h="What we learned" data-nav-sub="326 notes, four themes" id="affinity">
+    <h3>What we learned</h3>
+    <p>We clustered all 326 quotes and observations. The problem wasn't the law's complexity. It was uncertainty: people couldn't find a project, couldn't read it, couldn't trust it and couldn't do any of it on a phone.</p>
+    <div class="grid2 mt affinity">
+      <div class="aff rv"><div class="card-h">Can't find it <span class="count">112 notes</span></div><ul><li>"I don't have the registration number"</li><li>Menu labels are legal terms</li><li>Search returns nothing</li></ul></div>
+      <div class="aff rv"><div class="card-h">Can't understand it <span class="count">89 notes</span></div><ul><li>40-page PDFs, no summary</li><li>"What does QPR even mean?"</li><li>Tables with 30 columns</li></ul></div>
+      <div class="aff rv"><div class="card-h">Can't trust it <span class="count">71 notes</span></div><ul><li>"Is this data up to date?"</li><li>Fake agents use real names</li><li>No clear "delayed" signal</li></ul></div>
+      <div class="aff rv"><div class="card-h">Can't use it on a phone <span class="count">54 notes</span></div><ul><li>Pinch-zoom on every page</li><li>PDFs won't open</li><li>No Marathi option</li></ul></div>
+    </div>
+    <figure class="quote quote--open rv"><span class="qm" aria-hidden="true">“</span><blockquote><p>I almost paid a booking amount before I knew the project was delayed by two years.</p><cite><b>Interview participant</b>Homebuyer, 34 · Pune</cite></blockquote><span class="qm qm--end" aria-hidden="true">”</span></figure>
+    <div class="grid2 mt">
+      <figure class="quote quote--open rv"><span class="qm" aria-hidden="true">“</span><blockquote><p>Clients ask me for proof I'm registered. I just send them a screenshot.</p><cite><b>Interview participant</b>Agent, 29 · Thane</cite></blockquote><span class="qm qm--end" aria-hidden="true">”</span></figure>
+      <figure class="quote quote--open rv"><span class="qm" aria-hidden="true">“</span><blockquote><p>Buyers judge my project from that page, and it looks like a spreadsheet.</p><cite><b>Interview participant</b>Promoter, 47 · Mumbai</cite></blockquote><span class="qm qm--end" aria-hidden="true">”</span></figure>
+    </div>
+  </div>
+  <div class="col"><hr class="fold"></div>
+</section>
+
+<!-- ================= 04 DEFINE ================= -->
+<section class="chap break" id="define" data-chapter="04 · Define" data-icon="target" data-tab="Define">
+  <div class="col">
+    <span class="label">Define</span>
+    <h2 class="ch2">One problem for each user</h2>
+    <p class="ch3 sr-only">Personas, journeys, assumptions and How Might We</p>
+    <div data-nav="Personas" data-nav-h="Personas" data-nav-sub="Need and obstacle for each user" id="personas">
+      <p>Each persona names the user, their need and what gets in the way. Select a card to open it full size.</p>
+    </div>
+  </div>
+  <div class="wide">
+    <div class="grid2 mt">
+      <figure class="win rv"><div class="well"><img src="../../projects/maharera/assets/persona-card-homebuyer.webp" alt="Persona card: Rohit Kulkarni, 32, IT professional and first-time homebuyer in Mumbai. Wants to be sure a project is registered and compliant before investing." loading="lazy"></div></figure>
+      <figure class="win rv"><div class="well"><img src="../../projects/maharera/assets/persona-card-promoter.webp" alt="Persona card: Sandeep Mehta, 42, promoter and developer in Mumbai. Wants a clear, efficient registration and compliance process." loading="lazy"></div></figure>
+      <figure class="win rv"><div class="well"><img src="../../projects/maharera/assets/persona-card-agent.webp" alt="Persona card: Neha Sharma, 34, real estate agent in Mumbai. Needs quick access to project details and registration status for clients." loading="lazy"></div></figure>
+      <figure class="win rv"><div class="well"><img src="../../projects/maharera/assets/persona-card-complainant.webp" alt="Persona card: Priya Deshmukh, 35, homebuyer in Pune. Wants a clear, reliable process to raise a complaint and get a fair resolution." loading="lazy"></div></figure>
+    </div>
+  </div>
+
+  <div class="col sub" data-nav="Journey maps" data-nav-h="From curious to confused" data-nav-sub="Homebuyer and complainant journeys" id="journey">
+    <h3>From curious to confused</h3>
+    <p>Homebuyers and complainants are the primary beneficiaries of the RERA Act. Both journeys moved from curious to frustrated, overwhelmed and finally confused.</p>
+  </div>
+  <div class="wide">
+    <figure class="win white rv"><div class="well"><img src="../../projects/maharera/assets/journey-map-homebuyer.webp" alt="As-is journey map of a homebuyer across Discover, Search, Verify, Evaluate and Decide, with emotion falling from curious to confused." loading="lazy"></div><figcaption>Homebuyer · project discovery. Pain points lead to the opportunities in the bottom row.</figcaption></figure>
+    <figure class="win white rv"><div class="well"><img src="../../projects/maharera/assets/journey-map-complainant.webp" alt="As-is journey map of a complainant from checking registration to downloading an order, with opportunities such as a prominent File a Complaint option and a document checklist." loading="lazy"></div><figcaption>Complainant · complaint to order.</figcaption></figure>
+  </div>
+
+  <div class="col sub" data-nav="Assumptions" data-nav-h="What we know, and what we're guessing" data-nav-sub="12 assumptions, validated" id="assumptions">
+    <h3>What we know, and what we're guessing</h3>
+    <p>Interviews, emails and letters gave me 15+ assumptions, reviewed with leadership and refined to 12. Most users were first-time buyers validating one shortlisted project, so comparison and a glossary ranked low.</p>
+    <div class="mt rv">
+      <div class="tbl-wrap">
+        <table class="tbl rows-tbl">
+          <thead><tr><th>Assumption</th><th>What users told us</th><th>Priority</th></tr></thead>
+          <tbody>
+            <tr><td>Complex legal information</td><td>Citizens struggle with legal and regulatory content.</td><td><span class="prio h">High</span></td></tr>
+            <tr><td>Simple project search</td><td>Search by name, promoter, location or registration number.</td><td><span class="prio h">High</span></td></tr>
+            <tr><td>Project status overview</td><td>Registration, completion dates and approvals in one place.</td><td><span class="prio h">High</span></td></tr>
+            <tr><td>Document explanations</td><td>Long document lists need to say what each one means.</td><td><span class="prio h">High</span></td></tr>
+            <tr><td>Mobile-friendly access</td><td>People check projects on their phone at the site.</td><td><span class="prio h">High</span></td></tr>
+            <tr><td>Promoter guidance</td><td>One place for forms, declarations, fees and rules.</td><td><span class="prio h">High</span></td></tr>
+            <tr><td>Visual project details</td><td>Buildings, floors and sold/unsold units, not tables.</td><td><span class="prio m">Medium</span></td></tr>
+            <tr><td>Complaints history</td><td>Complaints, orders or proceedings linked to a project.</td><td><span class="prio m">Medium</span></td></tr>
+            <tr><td>Agent guidance</td><td>One resource for agent forms, fees and regulations.</td><td><span class="prio m">Medium</span></td></tr>
+            <tr><td>Complaint tracking</td><td>Status, hearing dates and decisions in one place.</td><td><span class="prio m">Medium</span></td></tr>
+            <tr><td>Project comparison</td><td>Compare two or more registered projects.</td><td><span class="prio l">Low</span></td></tr>
+            <tr><td>Help and glossary</td><td>Explain terms like carpet area.</td><td><span class="prio l">Low</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note" style="margin-top:14px">Validated with 8–12 interviews, 5–8 old-site tests, 5–8 prototype tests and a 30–50+ person survey. ✓ All twelve held.</p>
+    </div>
+  </div>
+
+  <div class="col sub" data-nav="How might we" data-nav-h="How might we…" data-nav-sub="25 questions, six themes" id="hmw">
+    <h3>How might we…</h3>
+    <p>I turned the key pain points into 25 questions across six themes, each one a design opportunity.</p>
+    <div class="hmw rows rv">
+      <details open><summary>Search and discovery · 5</summary><ol>
+        <li>reduce the steps to find a registered project? <span class="who">Homebuyer</span></li>
+        <li>help homebuyers discover projects by location or area? <span class="who">Homebuyer</span></li>
+        <li>help users find projects by expected completion date? <span class="who">Homebuyer</span></li>
+        <li>enable search by apartment type, configuration or size? <span class="who">Homebuyer</span></li>
+        <li>help agents find projects quickly while with clients? <span class="who ag">Agent</span></li></ol></details>
+      <details><summary>Project information and clarity · 6</summary><ol start="6">
+        <li>make registration status, timelines and approvals easier to understand? <span class="who">Homebuyer</span></li>
+        <li>help promoters make verified details and progress easier to find? <span class="who pr">Promoter</span></li>
+        <li>improve project page hierarchy so key details read at a glance? <span class="who pr">Promoter</span></li>
+        <li>cut the time agents spend locating approvals and completion info? <span class="who ag">Agent</span></li>
+        <li>give agents reliable information without PDFs or many sections? <span class="who ag">Agent</span></li>
+        <li>help agents quickly identify and validate project details? <span class="who ag">Agent</span></li></ol></details>
+      <details><summary>Comparison and decision-making · 2</summary><ol start="12">
+        <li>help homebuyers compare registered projects side by side? <span class="who">Homebuyer</span></li>
+        <li>help homebuyers spot projects that are compliant and on track? <span class="who">Homebuyer</span></li></ol></details>
+      <details><summary>Trust and credibility · 5</summary><ol start="14">
+        <li>encourage use of the official site over commercial portals? <span class="who">Homebuyer</span></li>
+        <li>build confidence through more transparent verified information? <span class="who">Homebuyer</span></li>
+        <li>help promoters present projects through clear public profiles? <span class="who pr">Promoter</span></li>
+        <li>make agent registration and validity easier to find? <span class="who ag">Agent</span></li>
+        <li>help registered agents show their credibility? <span class="who ag">Agent</span></li></ol></details>
+      <details><summary>Regulatory information and compliance · 4</summary><ol start="19">
+        <li>cut time spent finding the latest rules and circulars? <span class="who pr">Promoter</span></li>
+        <li>organise circulars into categories relevant to promoters? <span class="who pr">Promoter</span></li>
+        <li>show promoters which requirements and deadlines apply to them? <span class="who pr">Promoter</span></li>
+        <li>help promoters spot regulation changes that affect their projects? <span class="who pr">Promoter</span></li></ol></details>
+      <details><summary>Sharing and mobile access · 3</summary><ol start="23">
+        <li>let agents share verified project details through one link? <span class="who ag">Agent</span></li>
+        <li>make shared project information easy to open on mobile? <span class="who ag">Agent</span></li>
+        <li>let agents share status and approvals without screenshots? <span class="who ag">Agent</span></li></ol></details>
+    </div>
+  </div>
+  <div class="col"><hr class="fold"></div>
+</section>
+
+<!-- ================= 05 IDEATION ================= -->
+<section class="chap break" id="ideation" data-chapter="05 · Ideation" data-icon="layers" data-tab="Ideation">
+  <div class="col">
+    <span class="label">Ideation</span>
+    <h2 class="ch2">82 ideas, six categories, one bull's-eye</h2>
+    <p class="ch3 sr-only">Deciding what to build</p>
+    <div data-nav="Feature discovery" data-nav-h="Understanding expectations" data-nav-sub="82 expected features" id="feature-discovery">
+      <p>Research surfaced an inventory of 82 expected features across six groups: homebuyers, promoters, agents, complaints and grievance redressal, legal and regulatory resources, and knowledge and support.</p>
+      <p>One of them, project QR codes, lets a homebuyer scan an advertisement and land on the verified MahaRERA record. Promoters have had to show them on adverts since 1 August 2023.</p>
+    </div>
+  </div>
+  <div class="wide">
+    <figure class="win white rv"><div class="well"><img src="../../projects/maharera/assets/features-whiteboard.webp" alt="Whiteboard of 82 expected features as sticky notes across six groups: homebuyers, promoter, real estate agent, complaint and grievance redressal, legal and regulatory resources, and knowledge and support." loading="lazy"></div><figcaption>82 expected features across six groups. Select to open full size.</figcaption></figure>
+  </div>
+
+  <div class="col sub" data-nav="Information architecture" data-nav-h="Six categories" data-nav-sub="Shaped around user needs" id="categories">
+    <h3>Six categories, shaped around user needs</h3>
+    <p>I grouped the services into six categories and asked users what they expected inside each. Most became the main navigation.</p>
+    <div class="grid3 mt">
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></div><h4>Project Discovery</h4><p>Project, promoter and agent search.</p></div>
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l9-2v18M13 9h7v12M2.5 21h19M7.5 8.5h2M7.5 12.5h2M7.5 16.5h2"/></svg></div><h4>Project Information</h4><p>Buildings, apartments, availability, timelines.</p></div>
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="m9 14 2.2 2.2L15.5 12"/></svg></div><h4>Documents &amp; Approvals</h4><p>Records, certificates and approvals.</p></div>
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M8 20h8M5 7h14M5 7l-2.5 6h5zM19 7l-2.5 6h5z"/></svg></div><h4>Grievance Redressal</h4><p>Complaints, conciliation, appeals, orders.</p></div>
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.7 3-5.8 6.5-5.8s6 2.1 6.5 5.8M16 4.900a3.500 3.500 0 0 1 0 6.200M18 14.800c2 .8 3.200 2.600 3.500 5.200"/></svg></div><h4>Stakeholder Services</h4><p>Promoter and agent registration.</p></div>
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2zM22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></div><h4>Knowledge &amp; Resources</h4><p>FAQs, acts, rules, circulars, reports.</p></div>
+    </div>
+  </div>
+
+  <div class="col sub" data-nav="Bull’s-eye" data-nav-h="The bull's-eye" data-nav-sub="High, mid, low, discarded" id="bullseye">
+    <h3>The bull's-eye</h3>
+    <p>The closer to the centre, the more an idea served our problem statements. Ideas outside the rings didn't fit a regulator's role.</p>
+    <div class="card rv">
+      <div class="bull">
+        <div class="rings" role="img" aria-label="Bull's-eye: high priority at the centre, then mid, then low; discarded ideas sit outside"><span>DISCARDED</span><div class="r1">LOW</div><div class="r2">MID</div><div class="r3">HIGH</div></div>
+        <div class="tiers">
+          <div><h4><i style="background:var(--accent)"></i>High</h4><ul><li>Smart project search</li><li>Status badges</li><li>Project summary page</li><li>Agent verification</li><li>WCAG / GIGW</li></ul></div>
+          <div><h4><i style="background:#FFB487"></i>Mid</h4><ul><li>Interactive map</li><li>English / मराठी toggle</li><li>Complaint route per project</li><li>Promoter profile</li><li>Shareable verified links</li></ul></div>
+          <div><h4><i style="background:#CFC4AE"></i>Low</h4><ul><li>Compare projects</li><li>Save and shortlist</li><li>Update alerts</li><li>Circulars search</li></ul></div>
+          <div class="x"><h4><i style="background:#E4DCCF"></i>Discarded</h4><ul><li>AI chatbot</li><li>Builder ratings</li><li>Price trends</li><li>Virtual site tours</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col sub" data-nav="User flows" data-nav-h="Cutting the path to an answer" data-nav-sub="Two common tasks, before and after" id="user-flows">
+    <h3>Cutting the path to an answer</h3>
+    <div class="card rv">
+      <div class="card-h">Verify a project</div>
+      <div class="flow-h"><h4>Old website</h4><span class="badge r">9 steps · ~12 min</span></div>
+      <div class="flow"><span>Open site</span><em>▶</em><span>Find "Registration"</span><em>▶</em><span>Pick region</span><em>▶</em><span class="x">Exact reg. number</span><em>▶</em><span>Captcha</span><em>▶</em><span>Dense table</span><em>▶</em><span class="x">Download PDF</span><em>▶</em><span class="x">Read report</span><em>▶</em><span class="x">Call office</span></div>
+      <div class="flow-h"><h4>New website</h4><span class="badge g">3 steps · under 2 min</span></div>
+      <div class="flow"><span>Type name, area or builder</span><em>▶</em><span>Pick a suggestion</span><em>▶</em><span>Status, timeline &amp; documents</span><em>▶</em><span class="ok">✓ Verified</span></div>
+    </div>
+    <div class="card rv">
+      <div class="card-h">Verify an agent</div>
+      <div class="flow-h"><h4>Old website</h4><span class="badge r">7 steps · often fails</span></div>
+      <div class="flow"><span>Open site</span><em>▶</em><span class="x">Guess the menu</span><em>▶</em><span>Agent list</span><em>▶</em><span class="x">Need reg. number</span><em>▶</em><span>Captcha</span><em>▶</em><span class="x">Certificate PDF</span><em>▶</em><span class="x">Check expiry by hand</span></div>
+      <div class="flow-h"><h4>New website</h4><span class="badge g">2 steps · instant</span></div>
+      <div class="flow"><span>Search name or phone</span><em>▶</em><span>Licence, validity &amp; photo</span><em>▶</em><span class="ok">✓ Share verified link</span></div>
+    </div>
+  </div>
+
+  <div class="col sub" data-nav="Wireframes" data-nav-h="Testing directions early" data-nav-sub="Mid-fi to hi-fi" id="prototypes">
+    <h3>Testing directions early</h3>
+    <div class="rows rv">
+      <div class="steps">
+        <div><span class="n">1.x</span><div><h4>Mid-fidelity wireframes</h4><p>Officers couldn't read three greyscale options. Sessions turned into explaining layouts instead of discussing decisions.</p></div></div>
+        <div><span class="n">2.x</span><div><h4>Three high-fidelity concepts</h4><p>Switching to hi-fi let officers navigate, find the services they expected and give useful feedback.</p></div></div>
+        <div><span class="n">3.x</span><div><h4>Key finding</h4><p>None fully met the main goal. The final homepage put project discovery and essential services first.</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="wide">
+    <figure class="win white rv"><div class="well"><img src="../../projects/maharera/assets/homepage-midfi-wireframes.webp" alt="Three mid-fidelity greyscale wireframes of the MahaRERA homepage, side by side, each with a different arrangement of navigation, hero, statistics, news and service shortcuts." loading="lazy"></div><figcaption>Mid-fidelity homepage options first shown to officers.</figcaption></figure>
+    <figure class="win white rv"><div class="well"><img src="../../projects/maharera/assets/homepage-hifi-prototypes.webp" alt="Three high-fidelity MahaRERA homepage concepts: a blue theme with a skyline hero, an orange theme with service shortcuts, and a blue and orange theme with search in the header." loading="lazy"></div><figcaption>Three hi-fi concepts that made structure and actions clear.</figcaption></figure>
+  </div>
+  <div class="col"><hr class="fold"></div>
+</section>
+
+<!-- ================= 06 DESIGNS ================= -->
+<section class="chap break" id="designs" data-chapter="06 · Designs" data-icon="palette" data-tab="Designs">
+  <div class="col">
+    <span class="label">Designs</span>
+    <h2 class="ch2">Refining the details</h2>
+    <p class="ch3 sr-only">Colour, style guide, standards and features</p>
+    <div data-nav="Final design" data-nav-h="The redesigned website" data-nav-sub="Desktop and mobile" id="final">
+      <p>The final website leads with search and plain-language project pages, in two languages, on every screen size.</p>
+    </div>
+  </div>
+  <div class="wide">
+    <figure class="win rv"><div class="well"><img src="../../projects/maharera/assets/mockup-1600.webp" alt="The redesigned MahaRERA website shown on desktop, laptop, tablet and mobile" width="1600" height="1000" loading="lazy"></div><figcaption>The redesigned MahaRERA website across devices.</figcaption></figure>
+  </div>
+
+  <div class="col sub" data-nav="Colour exploration" data-nav-h="Colours chosen with people" data-nav-sub="A participatory exercise" id="colour">
+    <h3>Colours chosen with people, not for them</h3>
+    <p>I printed a colour psychology wheel and asked users, stakeholders and leadership to pick the colours they linked with MahaRERA. The old orange accent was linked by some to a political party, so indigo became primary, with a lighter secondary and coral accents.</p>
+  </div>
+  <div class="col">
+    <div class="grid2 mt">
+      <figure class="win rv"><div class="well"><img src="../../projects/maharera/assets/colour-psychology-wheel.webp" alt="Colour psychology wheel: colour segments each labelled with linked emotions, for example blue with reliability and security, purple with wisdom and dignity." loading="lazy"></div></figure>
+      <div class="card rv">
+        <h4>The exercise</h4>
+        <div class="process" style="grid-template-columns:1fr 1fr">
+          <div><h4>Print the wheel</h4><p>Everyone could hold, point and discuss.</p></div>
+          <div><h4>Ask three groups</h4><p>Stakeholders, leadership, users.</p></div>
+          <div><h4>Compare responses</h4><p>Across all three groups.</p></div>
+          <div><h4>Select the palette</h4><p>Shared picks became the colours.</p></div>
+        </div>
+        <div class="swap mt"><span><i style="background:#f97316"></i><s>Orange accent</s></span>→<span><i style="background:#4B469C"></i>Indigo</span><span><i style="background:#FE5858"></i>Coral</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col sub" data-nav="Style guide" data-nav-h="Style guide" data-nav-sub="Colour, type, grid, components" id="style-guide">
+    <h3>Style guide</h3>
+    <div class="card rv">
+      <h4>Colour palette</h4>
+      <div class="swatches">
+        <div class="sw"><i style="background:#4B469C"></i><b>#4B469C</b><span>Primary · headers, buttons<br>7.9 : 1 on white (AAA)</span></div>
+        <div class="sw"><i style="background:#ACACFF"></i><b>#ACACFF</b><span>Secondary · borders, fills<br>Decorative only</span></div>
+        <div class="sw"><i style="background:#FE5858"></i><b>#FE5858</b><span>Accent · hover, icon buttons<br>Used sparingly</span></div>
+        <div class="sw"><i style="background:#FFFFFF"></i><b>#FFFFFF</b><span>Background<br>Clarity and contrast</span></div>
+      </div>
+    </div>
+    <div class="grid2 mt">
+      <div class="card rv">
+        <h4>Typography</h4>
+        <span class="aa">Aa</span>
+        <p style="margin:10px 0 4px"><strong>Poppins</strong> for headings and body</p>
+        <p class="note" style="margin-bottom:8px">H3 32 · H4 28 · H5 16 · Body 14</p>
+        <p class="mr" lang="mr" style="margin:0">महाराष्ट्र स्थावर संपदा नियामक प्राधिकरण</p>
+        <p class="note" style="margin:2px 0 0">Tiro Devanagari Marathi</p>
+      </div>
+      <div class="card rv">
+        <h4>Layout grid</h4>
+        <div class="grid12" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="note">12 columns · 84 px column · 32 px gutter · 108 px margin, responsive for desktop, tablet and mobile.</p>
+      </div>
+      <div class="card rv">
+        <h4>Icons &amp; buttons</h4>
+        <div class="btn-demo"><span class="s">Search</span><span class="o">Search</span><span class="tx">Search</span></div>
+        <p class="note">One icon family on a 24 × 24 grid, 1.5 px stroke. Solid, outline and text buttons with clear hover states. Hover to try.</p>
+      </div>
+      <div class="card rv">
+        <h4>Logo &amp; accessibility</h4>
+        <ul class="checks">
+          <li>Original logo top left, 377 × 65 px, with clear space</li>
+          <li class="no">No distorting, rotating or recolouring</li>
+          <li>Sufficient contrast for text and backgrounds</li>
+          <li>Keyboard access, alt text and labelled icons</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="col sub" data-nav="GIGW &amp; WCAG" data-nav-h="Trust by design" data-nav-sub="Standards as design inputs" id="standards">
+    <h3>Trust by design</h3>
+    <p>As a government site, MahaRERA had to meet 115 mandatory GIGW checkpoints and WCAG 2.1 AA. I used them as design inputs from day one, not as a final audit.</p>
+    <div class="card rv">
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Guideline</th><th>Design decision</th><th class="ref">Reference</th></tr></thead>
+          <tbody>
+            <tr><td>Government identity</td><td>Emblem and logo top left on every page; ownership in header and footer.</td><td class="ref">GIGW 1, 2, 62, 64</td></tr>
+            <tr><td>Contrast &amp; colour</td><td>Indigo at 7.9 : 1; status shown with a text label as well as colour.</td><td class="ref">GIGW 68, 69 · WCAG 1.4.1, 1.4.3</td></tr>
+            <tr><td>Readable at any size</td><td>A− / A / A+ resizing; pages print cleanly on A4.</td><td class="ref">GIGW 66, 67 · WCAG 1.4.4</td></tr>
+            <tr><td>Bilingual by design</td><td>English / मराठी toggle on every page, with page language marked for screen readers.</td><td class="ref">GIGW 56, 61, 65 · WCAG 3.1.1, 3.1.2</td></tr>
+            <tr><td>Consistent navigation</td><td>Same header, nav and search everywhere, plus "Skip to main content".</td><td class="ref">GIGW 76–81 · WCAG 2.4.1, 3.2.3</td></tr>
+            <tr><td>Keyboard &amp; assistive tech</td><td>Full keyboard access, visible focus, alt text, labelled fields, text errors.</td><td class="ref">GIGW 70, 89–100 · WCAG 1.1.1, 2.1.1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col sub" data-nav="Content sources" data-nav-h="Two sources, one website" data-nav-sub="Drupal CMS and live data" id="content">
+    <h3>Two sources, one website</h3>
+    <p>Alongside the UI, I rewrote content with the legal, finance and technical departments: step-by-step guidance for homebuyers, promoters, agents and complainants. Static content lives in a Drupal CMS; live records come from the MahaCRITI platform through an API.</p>
+    <div class="card rv">
+      <div class="srcs" role="img" aria-label="Static content flows into the Drupal CMS; dynamic data from the MahaCRITI platform flows through an API; both feed the MahaRERA public website.">
+        <div class="c"><div class="node s"><b>Static content</b>Text pages and PDFs</div><div class="node d"><b>MahaCRITI platform</b>Formerly MahaRERA backend</div></div>
+        <div class="arrow">→</div>
+        <div class="c"><div class="node s"><b>Drupal CMS</b>Manages and publishes</div><div class="sync">⇅ Two-way sync</div><div class="node d"><b>API integration</b>Projects, agents, complaints, orders</div></div>
+        <div class="arrow">→</div>
+        <div class="node out"><b>MahaRERA public website</b>Content and live records in one place</div>
+      </div>
+      <div class="legend"><span><i style="background:#9D97D6"></i>Static content</span><span><i style="background:var(--mr-coral)"></i>Dynamic data</span></div>
+    </div>
+  </div>
+
+  <div class="col sub" data-nav="Key features" data-nav-h="Built from the bull's-eye" data-nav-sub="Features that went live" id="features">
+    <h3>Built from the bull's-eye</h3>
+    <div class="grid2 mt">
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><h4>Smart project search</h4><p>By name, area, builder or registration number, with suggestions as you type.</p><span class="for">Homebuyer HMW</span></div>
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></div><h4>Status at a glance</h4><p>Badges with a text label show a project's health in one look.</p>
+        <div class="status"><span style="background:#DCEFE2;color:#2F7D4F">● On track</span><span style="background:#F3E7C6;color:#7A5B12">● Delayed</span><span style="background:#FBE0DA;color:#A32D1B">● Complaint filed</span></div></div>
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div><h4>Project summary page</h4><p>Summary cards and a progress timeline first, documents one click away.</p><span class="for">Homebuyer + Promoter HMW</span></div>
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div><h4>Agent verification</h4><p>Any agent's licence and validity, then a verified link to share.</p><span class="for">Agent HMW</span></div>
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div><h4>Interactive map</h4><p>Registered projects near any location, filtered by type and status.</p><span class="for">Homebuyer HMW</span></div>
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h8M8 3v2M6 5c0 4 2.5 7 6 8M10 5c-.5 3-3 6-6 7"/><path d="m13 21 4-9 4 9M14.5 18h5"/></svg></div><h4>Accessible &amp; bilingual</h4><p>WCAG 2.1 AA, English / मराठी, text resize, mobile-first.</p><span class="for">All users</span></div>
+    </div>
+  </div>
+  <div class="col"><hr class="fold"></div>
+</section>
+
+<!-- ================= 07 IMPACT ================= -->
+<section class="chap break" id="impact" data-chapter="07 · Impact" data-icon="flask" data-tab="Impact">
+  <div class="col">
+    <span class="label">Impact</span>
+    <h2 class="ch2">Back in front of users</h2>
+    <p class="ch3 sr-only">Retest results and outcomes</p>
+    <div data-nav="Usability retest" data-nav-h="Same tasks, new results" data-nav-sub="12 new participants" id="retest">
+      <p>We repeated the original test with twelve new participants, so the numbers compare directly.</p>
+      <div class="card rv">
+        <h4>Task success, before and after</h4>
+        <div class="bars compare">
+          <div class="bar"><span class="lbl">Find a project by name</span><div class="t"><i style="--w:92%"></i><i class="old" style="--w:25%"></i></div><b>25% → 92%</b></div>
+          <div class="bar"><span class="lbl">Check if it's delayed</span><div class="t"><i style="--w:92%"></i><i class="old" style="--w:33%"></i></div><b>33% → 92%</b></div>
+          <div class="bar"><span class="lbl">Verify an agent</span><div class="t"><i style="--w:100%"></i><i class="old" style="--w:42%"></i></div><b>42% → 100%</b></div>
+          <div class="bar"><span class="lbl">Find how to complain</span><div class="t"><i style="--w:83%"></i><i class="old" style="--w:17%"></i></div><b>17% → 83%</b></div>
+        </div>
+        <div class="legend"><span><i style="background:#C9BFAE"></i>Old website</span><span><i style="background:var(--accent)"></i>Redesigned</span></div>
+      </div>
+      <div class="grid2 mt">
+        <div class="card rv"><h4>System Usability Scale</h4><div class="sus"><b>46 <span style="color:var(--accent)">→</span> 82</b></div><p class="note" style="margin-top:8px">"Poor" to "Excellent". Industry average 68.</p></div>
+        <div class="card stat rv"><h4>Verify a project</h4><b>9 <em>→</em> 3</b><span>steps, and ~12 minutes down to under 2</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="col sub" data-nav="Outcomes" data-nav-h="What it changed" data-nav-sub="Six months after launch" id="outcomes">
+    <h3>What it changed</h3>
+    <div class="grid3 mt">
+      <div class="card stat rv"><b>80<em>%</em></b><span>faster key tasks</span></div>
+      <div class="card stat rv"><b>58<em>%</em></b><span>fewer "how do I find…" calls</span></div>
+      <div class="card stat rv"><b>3<em>×</em></b><span>more project searches per visit</span></div>
+      <div class="card stat rv"><b>74<em>%</em></b><span>of visits complete on mobile</span></div>
+      <div class="card stat rv"><b>2</b><span>languages on every page</span></div>
+      <div class="card stat rv"><b>AA</b><span>WCAG 2.1, GIGW compliant</span></div>
+    </div>
+    <p class="note mt">Metrics come from MahaRERA usability tests, surveys and website analytics during and after the project.</p>
+    <a class="btn-tactile" href="https://maharera.maharashtra.gov.in" target="_blank" rel="noopener" style="margin-top:8px">Visit the live website ↗</a>
+  </div>
+  <div class="col"><hr class="fold"></div>
+</section>
+
+<!-- ================= 08 LESSONS ================= -->
+<section class="chap break" id="lessons" data-chapter="08 · Lessons" data-icon="rocket" data-tab="Lessons">
+  <div class="col">
+    <span class="label">Lessons</span>
+    <h2 class="ch2">Designing for clarity, trust and the least expert user</h2>
+    <p class="ch3 sr-only">What I'd take into the next project</p>
+    <div data-nav="Reflection" data-nav-h="Reflection" data-nav-sub="Three lessons" id="reflection">
+      <p>This project showed me that people's confidence in a public service comes from clarity, not from how much information it publishes. The records were always there; what changed was hierarchy, plain language and a search that met people where they started.</p>
+      <p><strong>Design for the least expert user.</strong> If a first-time buyer can do it on a phone, everyone else can do it faster. <strong>Map assumptions early.</strong> Testing the riskiest guesses first saved weeks of rework. <strong>Saying no is design.</strong> The discarded ring kept the site focused on what a regulator should do.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= EXPLORE MORE ================= -->
+<section class="chap" id="more" style="padding-top:40px">
+  <div class="col">
+    <h3 class="h3" style="margin-bottom:22px">Explore more</h3>
+    <div class="more">
+      <a class="pcard rv" href="../../projects/imagine-as-you-read/imagine-as-you-read-case-study.html">
+        <div class="well"><img src="../../assets/home/imagine-as-you-read-card.webp" alt="" loading="lazy"></div>
+        <h3>Imagine As You Read</h3><p>AI reading companion · MSc major project</p>
+      </a>
+      <a class="pcard rv" href="../../projects/focusxr/focusxr-case-study.html">
+        <div class="well"><img src="../../assets/home/focusxr-card.webp" alt="" loading="lazy"></div>
+        <h3>Focus XR</h3><p>A hybrid learning platform · concept</p>
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER (same as the homepage) ================= -->
+<footer class="site-footer">
+  <div class="in-f">
+    <div class="f-rule"></div>
+    <div class="f-grid">
+      <div>
+        <div class="f-name f-title"><img src="../../assets/home/avatar-96.webp" alt="">Ganesh Javhare</div>
+        <p class="f-text">UX and Service Designer with a background in urban planning, designing inclusive experiences for people, businesses and government.</p>
+        <p class="f-muted">© 2026 Ganesh Javhare · London</p>
+      </div>
+      <nav aria-label="Site pages">
+        <div class="f-h">Links</div>
+        <ul class="f-list"><li><a href="../../index.html#work" class="f-link">Work</a></li><li><a href="../../about.html" class="f-link">About</a></li><li><a href="../../projects/otherworks-gallery/" class="f-link">Other Work</a></li></ul>
+      </nav>
+      <div>
+        <div class="f-h">Contact</div>
+        <ul class="f-list"><li><a href="mailto:gjavhare.ux@gmail.com" class="f-link">gjavhare.ux@gmail.com</a></li></ul>
+        <div class="f-icons"><a href="https://www.linkedin.com/in/gjuxdesigner" target="_blank" rel="noopener" aria-label="LinkedIn" class="f-icon"><svg class="svg-icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg></a>
+            <a href="https://github.com/gjavhareux-design" target="_blank" rel="noopener" aria-label="GitHub" class="f-icon"><svg class="svg-icon" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg></a>
+            <a href="https://www.behance.net/ganeshjavhare" target="_blank" rel="noopener" aria-label="Behance" class="f-icon"><svg class="svg-icon" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path fill="currentColor" d="M232 237.2c31.8-15.2 48.4-38.2 48.4-74 0-70.6-52.6-87.8-113.3-87.8H0v354.4h171.8c64.4 0 124.9-30.9 124.9-102.9 0-44.5-21.1-77.4-64.7-89.7zM77.9 135.9H151c28.1 0 53.4 7.9 53.4 40.5 0 30.1-19.7 42.2-47.5 42.2h-79v-82.7zm83.3 233.7H77.9V272h84.9c34.3 0 56 14.3 56 50.6 0 35.8-25.9 47-57.6 47zm358.5-240.7H376V94h143.7v34.9zM576 305.2c0-75.9-44.4-139.2-124.9-139.2-78.2 0-131.3 58.8-131.3 135.8 0 79.9 50.3 134.7 131.3 134.7 61.3 0 101-27.6 120.1-86.3H509c-6.7 21.9-34.3 33.5-55.7 33.5-41.3 0-63-24.2-63-65.3h185.1c.3-4.2.6-8.7.6-13.2zM390.4 274c2.3-33.7 24.7-54.8 58.5-54.8 35.4 0 53.2 20.8 56.2 54.8H390.4z"/></svg></a>
+          </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><img alt=""></div>
+
+<script>
+/* Page: current chapter in the header, reading progress, reveal, lightbox, avatar menu */
+(() => {
+  const chaps = [...document.querySelectorAll('section.chap[data-tab]')];
+  const now = document.getElementById('navNow');
+  const bar = document.getElementById('progress');
+  let last = -1;
+  const onScroll = () => {
+    const h = document.documentElement;
+    bar.style.width = (h.scrollTop / (h.scrollHeight - h.clientHeight) * 100) + '%';
+    let idx = -1;
+    chaps.forEach((c, i) => { if (c.getBoundingClientRect().top < innerHeight * .35) idx = i; });
+    if (idx !== last) {
+      last = idx;
+      now.textContent = idx >= 0 ? 'MahaRERA · ' + chaps[idx].dataset.tab : 'MahaRERA';
+    }
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+  document.querySelectorAll('.win .well img').forEach(img => {
+    if (img.closest('a')) return;
+    img.addEventListener('click', () => { lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt; lb.classList.add('open'); });
+  });
+  lb.addEventListener('click', () => lb.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+
+  const me = document.querySelector('.me'), btn = me.querySelector('button');
+  btn.addEventListener('click', e => { e.stopPropagation(); const o = me.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
+  document.addEventListener('click', () => { me.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); });
+  me.addEventListener('keydown', e => { if (e.key === 'Escape') { me.classList.remove('open'); btn.focus(); } });
+
+  /* old website: a tooltip follows the cursor over the screenshot */
+  const ol = document.querySelector('.old-link'), tip = ol && ol.querySelector('.tip');
+  if (tip) ol.addEventListener('mousemove', e => {
+    const r = ol.getBoundingClientRect();
+    let x = e.clientX - r.left + 16, y = e.clientY - r.top + 20;
+    if (x + tip.offsetWidth > r.width - 8) x = e.clientX - r.left - tip.offsetWidth - 12;
+    if (y + tip.offsetHeight > r.height - 8) y = e.clientY - r.top - tip.offsetHeight - 12;
+    tip.style.transform = `translate(${x}px, ${y}px)`;
+  });
+
+})();
+</script>
+
+  <!-- =====================================================================
+       CIRCULAR CHAPTER NAV
+       Reads the chapters (.break[data-chapter]) and sections (section[data-nav])
+       from the page and builds:
+         • desktop: rotating radial menu (chapter icons + reading-progress ring) on the right edge
+         • mobile / touch: chapter button + bottom sheet
+       Settings are in CFG below.
+       ===================================================================== -->
+  <script>
+  (() => {
+    const CFG = {
+      readLine: .38,       // a section counts as "being read" once its top passes 38% of the screen
+      idleAfter: 1500,     // ms without scrolling before the navigation slides back to the edge
+      hoverDelay: 110,     // ms the pointer must rest on the wheel before it opens
+      closeDelay: 260,     // ms after the pointer leaves before it closes
+      size: .20,           // menu diameter as a share of the window width (desktop)
+      sizeMin: 210,        // px, smallest diameter
+      sizeMax: 270,        // px, largest diameter
+      wheelQuery: '(min-width: 1024px) and (hover: hover) and (pointer: fine)'
+    };
+
+    const NS = 'http://www.w3.org/2000/svg';
+    const reduce = { matches: false };   /* animations always play */
+    const svgEl = (tag, attrs = {}, parent) => {
+      const e = document.createElementNS(NS, tag);
+      for (const k in attrs) e.setAttribute(k, attrs[k]);
+      if (parent) parent.appendChild(e);
+      return e;
+    };
+    const htmlEl = (tag, cls, parent, text) => {
+      const e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (text != null) e.textContent = text;
+      if (parent) parent.appendChild(e);
+      return e;
+    };
+    const clean = t => (t || '').replace(/\s+/g, ' ').trim();
+    const rad = d => d * Math.PI / 180;
+    const pt = (r, a) => [+(r * Math.cos(rad(a))).toFixed(2), +(r * Math.sin(rad(a))).toFixed(2)];
+
+    function init() {
+      const root = document.getElementById('cnav');
+      if (!root) return;
+
+      /* ---------- 1. Read the page structure ---------- */
+      const chapters = [];
+      document.querySelectorAll('.break[data-chapter], [data-nav]').forEach(el => {
+        if (el.matches('.break')) {
+          const [num, name] = el.dataset.chapter.split('·').map(clean);
+          chapters.push({
+            el, id: el.id, num, name,
+            title: clean(el.querySelector('.ch2')?.textContent),
+            desc: clean(el.querySelector('.ch3')?.textContent),
+            items: []
+          });
+        } else if (chapters.length) {
+          chapters[chapters.length - 1].items.push({
+            el, id: el.id,
+            label: clean(el.dataset.nav),
+            h: clean(el.dataset.navH || el.querySelector('h2')?.textContent),
+            sub: clean(el.dataset.navSub || el.querySelector('h2 ~ h3, .sh2')?.textContent)
+          });
+        }
+      });
+      if (!chapters.length) return;
+
+      // Every chapter divider and section becomes an "anchor" with a position u on the wheel.
+      // Chapter i covers u = i … i+1; its sections are spread evenly inside it.
+      const anchors = [];
+      chapters.forEach((c, i) => {
+        c.index = i;
+        c.u = i + .12;
+        anchors.push({ el: c.el, u: c.u, ch: i, item: -1 });
+        const n = c.items.length;
+        c.items.forEach((it, j) => {
+          it.u = i + .12 + .8 * (j + 1) / (n + 1);
+          it.ch = i;
+          it.index = j;
+          anchors.push({ el: it.el, u: it.u, ch: i, item: j });
+        });
+      });
+      const uEnd = chapters.length + .12;
+      // q = reading progress in chapters (0 → 7). Chapter i is being read while i ≤ q < i+1.
+      const qOf = p => Math.max(0, Math.min(chapters.length, p - .12));
+      // chapters are spread evenly around the full circle; the wheel turns so the
+      // reading position always sits at 9 o'clock (the edge facing the content)
+      const STEP = 360 / chapters.length;
+      const ang = q => 180 - STEP * q;          // angle of reading position q on the (unturned) wheel
+      const rotFor = q => 180 - ang(q);         // turn that brings q to 9 o'clock
+
+      // chapter icons (24×24 line icons); data-icon on a chapter divider overrides these
+      const ICONS = {
+        book: '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
+        search: '<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
+        target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/>',
+        pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+        code: '<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>',
+        flask: '<path d="M9 3h6"/><path d="M10 3v7.4L4.6 19.5A1 1 0 0 0 5.5 21h13a1 1 0 0 0 .9-1.5L14 10.4V3"/><path d="M6.5 15h11"/>',
+        rocket: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
+        layers: '<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/>',
+        palette: '<circle cx="13.5" cy="6.5" r="1.2"/><circle cx="17.5" cy="10.5" r="1.2"/><circle cx="8.5" cy="7.5" r="1.2"/><circle cx="6.5" cy="12.5" r="1.2"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A5.6 5.6 0 0 0 22 9.8C22 5.5 17.5 2 12 2z"/>',
+        dot: '<circle cx="12" cy="12" r="4"/>'
+      };
+      const ICON_FOR = { introduction: 'book', discover: 'search', define: 'target', design: 'pen', develop: 'code', test: 'flask', launch: 'rocket' };
+      chapters.forEach(c => { c.icon = ICONS[c.el.dataset.icon] || ICONS[ICON_FOR[c.name.toLowerCase()]] || ICONS.dot; });
+
+      /* ---------- 2. State ---------- */
+      let p = 0, pShown = 0, act = { ch: -1, item: -1 }, raf = 0, idleT = 0, mode = '';
+
+      function measure() {
+        const line = innerHeight * CFG.readLine;
+        const maxY = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+        const ys = anchors.map(a => a.el.getBoundingClientRect().top + scrollY - line);
+        // anchors that can never reach the reading line (end of page) are squeezed in before the bottom
+        for (let k = ys.length - 1, room = maxY; k >= 0; k--) {
+          room = Math.min(ys[k], room);
+          ys[k] = room;
+          room -= 60;
+        }
+        return { ys, maxY };
+      }
+
+      const intro = document.getElementById('short-version') || document.getElementById('overview-top');
+      const darks = [...document.querySelectorAll('[data-dark-header]')];
+
+      function compute() {
+        const { ys, maxY } = measure();
+        const y = scrollY;
+        let k = -1;
+        for (let i = 0; i < ys.length; i++) if (ys[i] <= y + 1) k = i;
+        if (k < 0) {
+          p = anchors[0].u * Math.max(0, Math.min(1, y / Math.max(1, ys[0])));
+        } else if (k === ys.length - 1) {
+          const t = Math.min(1, (y - ys[k]) / Math.max(1, maxY - ys[k]));
+          p = anchors[k].u + (uEnd - anchors[k].u) * t;
+        } else {
+          const t = (y - ys[k]) / Math.max(1, ys[k + 1] - ys[k]);
+          p = anchors[k].u + (anchors[k + 1].u - anchors[k].u) * t;
+        }
+        const next = k < 0 ? { ch: -1, item: -1 } : { ch: anchors[k].ch, item: anchors[k].item };
+        const changed = next.ch !== act.ch || next.item !== act.item;
+        const chChanged = next.ch !== act.ch;
+        act = next;
+        if (changed) { paintState(chChanged); kick(); }
+        // The navigation comes in as the short version ends: once the end of that section
+        // reaches the bottom of the wheel (or of the mobile button), and hides again above it.
+        const b = bounds();
+        const shown = intro ? intro.getBoundingClientRect().bottom <= b.bottom : scrollY > 200;
+        wheel.classList.toggle('is-shown', shown);
+        fab.classList.toggle('is-shown', shown);
+        // … and takes the colour of the section behind its centre
+        const mid = (b.top + b.bottom) / 2;
+        const dark = darks.some(d => { const r = d.getBoundingClientRect(); return r.top <= mid && r.bottom > mid; });
+        wheel.classList.toggle('is-dark', dark);
+        fab.classList.toggle('is-dark', dark);
+        if (!shown && open) setOpen(false);
+        place();
+      }
+
+      /* ---------- 3. Desktop radial menu ---------- */
+      root.innerHTML = '';
+      const wheel = htmlEl('div', 'cnav-wheel', root);
+      // frosted-glass layer behind the menu: an HTML element (SVG can't blur what's behind it),
+      // clipped every frame to the same ellipse → list shape as the outline
+      const glass = htmlEl('div', 'cnav-glass', wheel);
+      const svg = svgEl('svg', { viewBox: '-300 -300 600 600' }, wheel);
+      svg.insertAdjacentHTML('afterbegin', '<defs><filter id="cn-cut" x="-10%" y="-10%" width="120%" height="120%">'
+        + '<feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>'
+        + '<feGaussianBlur in="inv" stdDeviation="7" result="b1"/><feOffset in="b1" dx="7" dy="7" result="o1"/>'
+        + '<feFlood flood-color="rgb(110,88,55)" flood-opacity=".42"/><feComposite in2="o1" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="dark"/>'
+        + '<feGaussianBlur in="inv" stdDeviation="2" result="b2"/><feOffset in="b2" dx="-3" dy="-3" result="o2"/>'
+        + '<feFlood flood-color="#fffdf8" flood-opacity=".9"/><feComposite in2="o2" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="lit"/>'
+        + '<feMerge><feMergeNode in="dark"/><feMergeNode in="lit"/></feMerge></filter></defs>');
+      // the same cut edge for dark sections: deeper shadow, much fainter lit lip
+      const cutDark = svg.querySelector('#cn-cut').cloneNode(true);
+      cutDark.id = 'cn-cut-dark';
+      const [shade, lip] = cutDark.querySelectorAll('feFlood');
+      shade.setAttribute('flood-color', '#000'); shade.setAttribute('flood-opacity', '.7');
+      lip.setAttribute('flood-color', '#fff'); lip.setAttribute('flood-opacity', '.16');
+      svg.querySelector('defs').appendChild(cutDark);
+      const R_ICON = 94, R_DOT = 16, R_RING = 140;    // icon ring, icon size, progress ring (vertical radii)
+      const KX = 1;                                 // the wheel is an upright ellipse: width = KX × height
+      const ROW = 42;                                 // vertical list: row height
+      const TUCK_EDGE = 80, TUCK_ICON = -109;         // tucked: where the window edge cuts the wheel, and where the icon sits
+      const EDGE = 14;                                // the window's right edge, measured from the wheel's centre
+      // one shape that is a circle on the wheel and a rounded rectangle around the list.
+      // backdrop = soft disc in the page colour; card = white card that fades in as it straightens;
+      // track = the outline (the progress ring's track on the wheel, the list's border as a list)
+      const backdrop = svgEl('path', { class: 'cnav-backdrop' }, svg);
+      const backdropDark = svgEl('path', { class: 'cnav-backdrop cnav-backdrop--dark' }, svg);
+      const card = svgEl('path', { class: 'cnav-listbg' }, svg);
+      const hit = svgEl('ellipse', { class: 'cnav-hit', rx: (R_RING + 16) * KX, ry: R_RING + 16 }, svg);
+      const hitList = svgEl('rect', { class: 'cnav-hit cnav-hitlist' }, svg);
+      const track = svgEl('path', { class: 'cnav-track' }, svg);
+      const prog = svgEl('path', { class: 'cnav-progress' }, svg);
+      const headHalo = svgEl('circle', { class: 'cnav-head-halo', r: 9 }, svg);
+      const headDot = svgEl('circle', { class: 'cnav-head', r: 4 }, svg);
+
+      // categories: icon + name. Positions are worked out every frame so each one can travel
+      // smoothly between its place on the wheel and its row in the list.
+      const cats = svgEl('g', {}, svg);
+      chapters.forEach(c => {
+        const a = svgEl('a', { href: '#' + c.id, class: 'cnav-cat', 'aria-label': `Chapter ${c.num}: ${c.name}` }, cats);
+        const name = svgEl('g', { class: 'cnav-name' }, a);
+        const text = svgEl('text', { x: 0, y: 0, 'text-anchor': 'middle' }, name);
+        text.textContent = c.name;
+        const at = svgEl('g', {}, a);                       // position (attribute) …
+        const dot = svgEl('g', { class: 'cnav-dot' }, at);  // … kept apart from the CSS hover scale
+        svgEl('circle', { class: 'bg', r: R_DOT }, dot);
+        const ic = svgEl('g', { class: 'ic', transform: 'translate(-10 -10) scale(.8333)' }, dot);
+        ic.innerHTML = c.icon;
+        Object.assign(c, { cat: a, at, nameG: name, text, th: ang(c.index + .5), w: 0, ly: null, hid: null });
+      });
+
+      function arc(r, a0, a1) {
+        const span = Math.max(.01, Math.abs(a0 - a1));
+        return ['M', ...pt(r, a0), 'A', r, r, 0, span > 180 ? 1 : 0, a1 > a0 ? 1 : 0, ...pt(r, a1)].join(' ');
+      }
+      const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const clamp01 = t => Math.max(0, Math.min(1, t));
+
+      // wheel ↔ list morph runs on a clock (not per frame) so it looks the same on every screen
+      const MORPH_MS = 820;
+      let mShown = 0, mFrom = 0, mTo = 0, mT0 = 0;   // 0 = wheel, 1 = list
+      let tk = 0, tkFrom = 0, tkTo = 0, tkT0 = 0;    // 0 = slid out, 1 = tucked at the edge
+      function setTucked(v) {
+        wheel.classList.toggle('is-idle', v);
+        if (tkTo !== +v) { tkFrom = tk; tkTo = +v; tkT0 = performance.now(); }
+        place(); kick();
+      }
+      function morphTo(v) {
+        mFrom = mShown; mTo = v; mT0 = performance.now();
+      }
+      // circle → rounded rectangle: every point of the circle at angle φ is paired with the point
+      // at the same parameter on a squircle (a rectangle with smooth corners) and moved between them
+      const CORNER = 22;  // corner radius of the list card
+      // point where a ray from the card's centre at angle φ meets the rounded rectangle
+      function boxPt(c, s, box) {
+        const a = box.a, b = box.b, k = Math.min(CORNER, a, b);
+        const t = Math.min(a / Math.max(Math.abs(c), 1e-6), b / Math.max(Math.abs(s), 1e-6));
+        let x = c * t, y = s * t;
+        if (Math.abs(x) > a - k && Math.abs(y) > b - k) {
+          // inside a corner: meet the corner's quarter circle instead
+          const ox = Math.sign(c) * (a - k), oy = Math.sign(s) * (b - k);
+          const B = c * ox + s * oy, C = ox * ox + oy * oy - k * k;
+          const tt = B + Math.sqrt(Math.max(0, B * B - C));
+          x = c * tt; y = s * tt;
+        }
+        return [box.cx + x, y];
+      }
+      function shapePt(phi, R, box, e) {
+        const c = Math.cos(rad(phi)), s = Math.sin(rad(phi));
+        const [bx, by] = boxPt(c, s, box);
+        return [lerp(R * KX * c, bx, e), lerp(R * s, by, e)];
+      }
+      function shapePath(R, box, e, from = 0, to = 360, closed = true, off = 0) {
+        const steps = Math.max(2, Math.ceil(Math.abs(to - from) / 1.5));
+        let d = '';
+        for (let i = 0; i <= steps; i++) {
+          const [x, y] = shapePt(from + (to - from) * i / steps, R, box, e);
+          d += (i ? 'L' : 'M') + (x + off).toFixed(1) + ' ' + (y + off).toFixed(1);
+        }
+        return closed ? d + 'Z' : d;
+      }
+
+      function render() {
+        raf = 0;
+        const fast = reduce.matches;
+        pShown += (p - pShown) * (fast ? 1 : .14);
+        if (Math.abs(p - pShown) < .0008) pShown = p;
+        const mt = Math.min(1, (performance.now() - mT0) / ((fast ? 480 : MORPH_MS) * Math.max(.35, Math.abs(mTo - mFrom))));
+        mShown = mFrom + (mTo - mFrom) * mt;
+        const tt = Math.min(1, (performance.now() - tkT0) / 600);
+        tk = tkFrom + (tkTo - tkFrom) * (1 - Math.pow(1 - tt, 3));
+        let busy = pShown !== p || mt < 1 || tt < 1;
+
+        const q = qOf(pShown), n = chapters.length, r = rotFor(q);
+        const eS = ease(mShown);
+
+        // list box (all chapters, page order)
+        let maxW = 0;
+        chapters.forEach(c => { if (!c.w) c.w = c.text.getComputedTextLength(); maxW = Math.max(maxW, c.w || 70); });
+        // the list card sits against the right edge of the window (its right corners run off-screen)
+        const x1 = EDGE + CORNER + 4, x0 = x1 - (CORNER + 4) - (R_DOT * 2 + 16 + 12 + maxW + 26);
+        const listX = x0 + R_DOT + 16;
+        const box = { cx: (x0 + x1) / 2, a: (x1 - x0) / 2, b: n * ROW / 2 + 14 };
+
+        // the shape itself
+        const outline = shapePath(R_RING, box, eS);
+        track.setAttribute('d', outline);
+        card.setAttribute('d', outline);
+        card.style.opacity = eS.toFixed(3);
+        const bBox = { cx: box.cx, a: box.a + 2, b: box.b + 2 };
+        const bPath = shapePath(R_RING + 12, bBox, eS);
+        backdrop.setAttribute('d', bPath);
+        backdropDark.setAttribute('d', bPath);
+        glass.style.clipPath = `path('${shapePath(R_RING + 12, bBox, eS, 0, 360, true, 300)}')`;
+        // reading progress runs along the same shape and fades as it becomes the list border
+        const pa = ang(0) + r;   // where the progress starts, on screen
+        prog.setAttribute('d', q > .002 ? shapePath(R_RING, box, eS, pa, 180, false) : '');
+        const [hx, hy] = shapePt(180, R_RING, box, eS);
+        headDot.setAttribute('cx', hx.toFixed(1)); headDot.setAttribute('cy', hy.toFixed(1));
+        headHalo.setAttribute('cx', hx.toFixed(1)); headHalo.setAttribute('cy', hy.toFixed(1));
+        const pOn = (1 - eS).toFixed(3);
+        prog.style.opacity = pOn; headDot.style.opacity = pOn; headHalo.style.opacity = (pOn * .18).toFixed(3);
+
+        const cur = Math.max(0, act.ch);
+        chapters.forEach(c => {
+          // wheel position
+          const a = rad(c.th + r), ca = Math.cos(a), sa = Math.sin(a);
+          // (tucked: the current chapter's icon moves to the middle of the visible slice)
+          const tuck = c.index === cur ? tk : 0;
+          const wx = lerp(R_ICON * KX * ca, TUCK_ICON, tuck), wy = lerp(R_ICON * sa, 0, tuck);
+          c.cat.classList.toggle('is-cur', c.index === cur);
+          // list position: every chapter, in page order
+          const ty = (c.index - (n - 1) / 2) * ROW;
+          // stagger radiates out from the current chapter, so it stays put while the rest gather round it
+          const delay = Math.min(.3, Math.abs(c.index - cur) * .045);
+          const e = ease(clamp01((mShown - delay) / (1 - delay)));
+          const x = lerp(wx, listX, e), y = lerp(wy, ty, e);
+          c.at.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+          // name: centred above the icon on the wheel, to the right of it in the list
+          const w = c.w || 60, above = R_DOT + 13;                  // gap between icon and name on the wheel
+          // keep the name inside the ellipse: slide it right just enough to clear the ring
+          const ly = Math.max(-R_RING + 1, Math.min(R_RING - 1, wy - above));
+          const ringX = -R_RING * KX * Math.sqrt(1 - (ly / R_RING) ** 2);
+          const push = Math.max(0, ringX + 20 - (wx - w / 2));   // ≥ 20 units clear of the ring
+          const nx = lerp(push, R_DOT + 12 + w / 2, e), ny = lerp(-above, 0, e);
+          c.nameG.setAttribute('transform', `translate(${(x + nx).toFixed(1)} ${(y + ny).toFixed(1)})`);
+          // on the half-wheel, names of icons near the screen edge would be cut off
+          const hide = e < .5 && !open && wx + push + w / 2 > EDGE - 6;
+          // names fade a little mid-morph so they never visibly cross each other
+          c.nameG.style.opacity = hide ? '0' : e > .001 && e < .999 ? (1 - .75 * Math.sin(Math.PI * e)).toFixed(3) : '';
+          // the wheel is a reading guide (current + what's next, never wrapping round);
+          // the list shows everything
+          const delta = (c.index + .5 - q) * STEP;
+          c.cat.classList.toggle('is-past', e < .5 && c.index < act.ch);
+          c.cat.classList.toggle('is-far', e < .5 && delta > 170);
+        });
+
+        // hover area follows the list
+        const top = -box.b - 16;
+        hitList.setAttribute('x', x0 - 12); hitList.setAttribute('width', 300 - x0 + 12);
+        hitList.setAttribute('y', top); hitList.setAttribute('height', -2 * top);
+
+      // mobile button: same progress, as a full ring starting at 12 o'clock
+        const f = q / n;
+        fabProg.setAttribute('d', f > .002 ? arc(21, -90, -90 + Math.min(359.9, 360 * f)) : '');
+        if (busy) raf = requestAnimationFrame(render);
+      }
+      const kick = () => { if (!raf) raf = requestAnimationFrame(render); };
+
+      /* position: half the wheel peeks in from the right edge; on hover it turns into a list in place */
+      let open = false, hoverT = 0, leaveT = 0;
+      function geom() {
+        const W = innerWidth, H = innerHeight, top = 84;
+        const d = Math.max(CFG.sizeMin, Math.min(CFG.sizeMax, W * CFG.size, (H - top) * .6));
+        const s = d / (2 * (R_RING + 2));
+        return { s, cx: W - EDGE * s, cy: top + (H - top) / 2 };
+      }
+      // top and bottom, on screen, of whichever version is in use (wheel or mobile button)
+      function bounds() {
+        if (mode === 'sheet') return { top: innerHeight - 72, bottom: innerHeight - 16 };
+        const { s, cy } = geom(), r = (R_RING + 12) * s;
+        return { top: cy - r, bottom: cy + r };
+      }
+      function place() {
+        let { s, cx, cy } = geom();
+        if (!wheel.classList.contains('is-shown')) cx = innerWidth + (R_RING + 30) * s;          // off-screen
+        else if (wheel.classList.contains('is-idle') && !open) cx = innerWidth + TUCK_EDGE * s;   // tucked
+        wheel.style.transform = `translate(${(cx - 300).toFixed(1)}px, ${(cy - 300).toFixed(1)}px) scale(${s.toFixed(4)})`;
+      }
+      function setOpen(v) {
+        if (open === v) return;
+        open = v;
+        wheel.classList.toggle('is-open', v);
+        if (v) { clearTimeout(idleT); setTucked(false); } else scheduleIdle();
+        morphTo(v ? 1 : 0);
+        kick();
+      }
+
+      wheel.addEventListener('pointerenter', e => {
+        clearTimeout(leaveT);
+        if (!wheel.classList.contains('is-shown')) return;
+        if (moved(e)) openSoon();
+      });
+      // only a pointer that really moves opens the list, not the wheel sliding in under a resting one
+      let px = -1, py = -1;
+      const moved = e => e.clientX !== px || e.clientY !== py;
+      const openSoon = () => { clearTimeout(hoverT); hoverT = setTimeout(() => setOpen(true), CFG.hoverDelay); };
+      wheel.addEventListener('pointermove', e => { if (!open && moved(e)) openSoon(); });
+      addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; }, { passive: true });
+      wheel.addEventListener('pointerleave', () => {
+        clearTimeout(hoverT);
+        leaveT = setTimeout(() => setOpen(false), CFG.closeDelay);
+      });
+      wheel.addEventListener('focusin', () => { clearTimeout(leaveT); setOpen(true); });
+      wheel.addEventListener('focusout', e => { if (!wheel.contains(e.relatedTarget)) setOpen(false); });
+      wheel.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { setOpen(false); document.activeElement?.blur(); }
+      });
+      wheel.addEventListener('click', e => {
+        const a = e.target.closest('a[href^="#"]');
+        if (!a) return;
+        e.preventDefault();
+        go(a.getAttribute('href').slice(1));
+        clearTimeout(hoverT);
+        setOpen(false);
+        a.blur();
+      });
+
+      let goT = 0;
+      function go(id) {
+        const t = document.getElementById(id);
+        if (!t) return;
+        if (window.glideTo) { window.glideTo(t); history.replaceState(null, '', '#' + id); return; }
+        t.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' });
+        // images that load on the way push the chapter down: once the page stops, correct the
+        // landing (for up to 6s, and never after the visitor scrolls, taps or types)
+        clearInterval(goT);
+        const t0 = performance.now(), stop = () => clearInterval(goT);
+        let lastY = -1, lastTop = null;
+        ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(n => addEventListener(n, stop, { once: true, passive: true }));
+        goT = setInterval(() => {
+          if (performance.now() - t0 > 6000) return stop();
+          const still = Math.abs(scrollY - lastY) < 1, top = t.getBoundingClientRect().top;
+          lastY = scrollY;
+          if (!still || top === lastTop) return;
+          lastTop = top;
+          t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 150);
+        history.replaceState(null, '', '#' + id);
+      }
+
+      function scheduleIdle() {
+        setTucked(false);
+        fab.classList.remove('is-idle');
+        clearTimeout(idleT);
+        idleT = setTimeout(() => {
+          if (!open) setTucked(true);
+          fab.classList.add('is-idle');
+        }, CFG.idleAfter);
+      }
+
+      /* ---------- 4. Mobile: button + bottom sheet ---------- */
+      const fab = htmlEl('button', 'cnav-fab', root);
+      fab.type = 'button';
+      fab.setAttribute('aria-haspopup', 'dialog');
+      fab.setAttribute('aria-expanded', 'false');
+      const fsvg = svgEl('svg', { viewBox: '-26 -26 52 52', 'aria-hidden': 'true' }, fab);
+      svgEl('circle', { class: 'cnav-fab-track', r: 21 }, fsvg);
+      const fabProg = svgEl('path', { class: 'cnav-fab-prog' }, fsvg);
+      const fabIc = svgEl('svg', { class: 'cnav-fab-ic', viewBox: '0 0 24 24', 'aria-hidden': 'true' }, fab);
+      const toast = htmlEl('div', 'cnav-toast', root);
+      toast.setAttribute('aria-hidden', 'true');
+      let toastT = 0;
+
+      const sheet = htmlEl('div', 'cnav-sheet', root);
+      sheet.setAttribute('role', 'dialog');
+      sheet.setAttribute('aria-labelledby', 'cnavTitle');
+      const sheetBg = htmlEl('div', 'cnav-sheet-bg', sheet);
+      const panel = htmlEl('div', 'cnav-panel', sheet);
+      const grab = htmlEl('div', 'cnav-grab', panel);
+      htmlEl('i', '', grab);
+      const head = htmlEl('div', 'cnav-head', panel);
+      const headTxt = htmlEl('div', '', head);
+      const ht = htmlEl('h2', '', headTxt, 'Chapters');
+      ht.id = 'cnavTitle';
+      const headSub = htmlEl('p', '', headTxt);
+      const closeBtn = htmlEl('button', 'cnav-close', head);
+      closeBtn.type = 'button';
+      closeBtn.setAttribute('aria-label', 'Close chapters');
+      closeBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+      const list = htmlEl('div', 'cnav-list', panel);
+      list.setAttribute('data-lenis-prevent', '');   // scrolls by itself, not the page
+      const totalItems = chapters.reduce((n, c) => n + c.items.length, 0);
+
+      chapters.forEach(c => {
+        const box = htmlEl('div', 'cnav-ch', list);
+        const btn = htmlEl('button', 'cnav-ch-btn', box);
+        btn.type = 'button';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-controls', 'cnav-ch-' + c.id);
+        htmlEl('span', 'cnav-num', btn, c.num);
+        const tx = htmlEl('span', 'cnav-ch-txt', btn);
+        htmlEl('b', '', tx, c.name);
+        htmlEl('small', '', tx, c.title);
+        const badge = htmlEl('span', 'cnav-badge', btn, 'Reading');
+        badge.hidden = true;
+        btn.insertAdjacentHTML('beforeend', '<svg class="cnav-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');
+        const wrap = htmlEl('div', 'cnav-ch-items', box);
+        wrap.id = 'cnav-ch-' + c.id;
+        const ul = htmlEl('ul', '', wrap);
+        const mk = (href, label, h, sub) => {
+          const li = htmlEl('li', '', ul);
+          const a = htmlEl('a', '', li);
+          a.href = '#' + href;
+          htmlEl('small', '', a, label);
+          htmlEl('b', '', a, h);
+          if (sub) htmlEl('span', '', a, sub);
+          a.tabIndex = -1;
+          return a;
+        };
+        c.sheetIntro = mk(c.id, 'Chapter ' + c.num, c.title, c.desc);
+        c.items.forEach(it => { it.sheetLink = mk(it.id, it.label, it.h, it.sub); });
+        c.box = box; c.btn = btn; c.badge = badge;
+        btn.addEventListener('click', () => expand(c, !box.classList.contains('is-expanded')));
+      });
+
+      function expand(c, v) {
+        c.box.classList.toggle('is-expanded', v);
+        c.btn.setAttribute('aria-expanded', String(v));
+        c.box.querySelectorAll('.cnav-ch-items a').forEach(a => { a.tabIndex = v ? 0 : -1; });
+      }
+
+      let sheetOpen = false;
+      // clip the full-size panel down to the button, so opening/closing morphs between the two
+      function clipToFab() {
+        const pr = panel.getBoundingClientRect(), fr = fab.getBoundingClientRect();
+        const set = (k, v) => panel.style.setProperty(k, Math.max(0, v).toFixed(1) + 'px');
+        set('--ct', fr.top - pr.top); set('--cb', pr.bottom - fr.bottom);
+        set('--cl', fr.left - pr.left); set('--cr', pr.right - fr.right);
+      }
+      // stagger order for the open animation
+      [grab, head, ...chapters.map(c => c.box)].forEach((el, i) => el.style.setProperty('--i', i));
+      chapters.forEach(c => c.box.querySelectorAll('.cnav-ch-items li').forEach((li, j) => li.style.setProperty('--j', j)));
+
+      function openSheet() {
+        sheetOpen = true;
+        // categories stay as the visitor left them (all closed at first); nothing opens by itself
+        panel.style.setProperty('--drag', '0px');
+        panel.style.transition = 'none';  // jump (unanimated) to the button's circle first …
+        clipToFab();
+        void panel.offsetWidth;
+        panel.style.transition = '';      // … then spring open from there
+        sheet.classList.add('is-open');
+        fab.setAttribute('aria-expanded', 'true');
+        requestAnimationFrame(() => {
+          closeBtn.focus({ preventScroll: true });
+          const curCh = chapters[Math.max(0, act.ch)];
+          const cur = curCh.box.classList.contains('is-expanded') && list.querySelector('a.is-active') || curCh.btn;
+          const lr = list.getBoundingClientRect(), cr = cur.getBoundingClientRect();
+          if (cr.bottom > lr.bottom - 20 || cr.top < lr.top) list.scrollTop += cr.top - lr.top - 80;
+        });
+      }
+      function closeSheet(then) {
+        if (!sheetOpen) return;
+        sheetOpen = false;
+        clipToFab();                     // shrink back into the button
+        sheet.classList.remove('is-open');
+        scheduleIdle();
+        panel.style.setProperty('--drag', '0px');
+        fab.setAttribute('aria-expanded', 'false');
+        if (then) then(); else fab.focus({ preventScroll: true });
+      }
+      fab.addEventListener('click', openSheet);
+      closeBtn.addEventListener('click', () => closeSheet());
+      document.addEventListener('click', e => {
+        if (sheetOpen && !panel.contains(e.target) && !fab.contains(e.target)) closeSheet(() => {});
+      });
+      sheet.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { e.preventDefault(); closeSheet(); }
+      });
+      list.addEventListener('click', e => {
+        const a = e.target.closest('a[href^="#"]');
+        if (!a) return;
+        e.preventDefault();
+        const id = a.getAttribute('href').slice(1);
+        closeSheet(() => requestAnimationFrame(() => go(id)));
+      });
+
+      // swipe down to close (on the handle, the header, or the list when it is scrolled to the top)
+      let y0 = null, dy = 0, t0 = 0;
+      panel.addEventListener('touchstart', e => {
+        const fromTop = !e.target.closest('.cnav-list') || list.scrollTop <= 0;
+        y0 = fromTop ? e.touches[0].clientY : null;
+        dy = 0; t0 = performance.now();
+      }, { passive: true });
+      panel.addEventListener('touchmove', e => {
+        if (y0 == null) return;
+        dy = e.touches[0].clientY - y0;
+        if (dy <= 0) { if (dy < -6) y0 = null; panel.style.setProperty('--drag', '0px'); return; }
+        if (e.cancelable) e.preventDefault();
+        panel.classList.add('is-dragging');
+        panel.style.setProperty('--drag', dy + 'px');
+      }, { passive: false });
+      panel.addEventListener('touchend', () => {
+        if (y0 == null) return;
+        panel.classList.remove('is-dragging');
+        const v = dy / Math.max(1, performance.now() - t0);
+        if (dy > 110 || (dy > 40 && v > .55)) closeSheet();
+        else panel.style.setProperty('--drag', '0px');
+        y0 = null;
+      });
+
+      /* ---------- 5. Shared: highlight the current chapter & section ---------- */
+      function paintState(chChanged) {
+        const ai = Math.max(0, act.ch);
+        chapters.forEach(c => {
+          const state = act.ch < 0 ? 'up' : c.index < act.ch ? 'done' : c.index === act.ch ? 'active' : 'up';
+          c.cat.classList.toggle('is-done', state === 'done');
+          c.cat.classList.toggle('is-active', state === 'active');
+          state === 'active' ? c.cat.setAttribute('aria-current', 'location') : c.cat.removeAttribute('aria-current');
+          c.box.classList.toggle('is-done', state === 'done');
+          c.box.classList.toggle('is-active', state === 'active');
+          c.badge.hidden = state !== 'active';
+          c.sheetIntro.classList.toggle('is-active', state === 'active' && act.item < 0);
+          c.items.forEach(it => {
+            const isAct = c.index === act.ch && it.index === act.item;
+            it.sheetLink.classList.toggle('is-active', isAct);
+            isAct ? it.sheetLink.setAttribute('aria-current', 'location') : it.sheetLink.removeAttribute('aria-current');
+          });
+        });
+        const c = chapters[ai];
+        const it = act.item >= 0 ? c.items[act.item] : null;
+        fabIc.innerHTML = c.icon;
+        fab.setAttribute('aria-label', `Chapter navigation. Now reading chapter ${c.num}, ${c.name}${it ? ': ' + it.h : ''}`);
+        let n = 0;
+        chapters.forEach(x => { if (x.index < ai) n += x.items.length; });
+        headSub.textContent = `Now reading ${c.num} · ${c.name}${it ? ` — section ${n + act.item + 1} of ${totalItems}` : ''}`;
+        if (chChanged && act.ch >= 0 && mode === 'sheet' && !sheetOpen && fab.classList.contains('is-shown')) {
+          toast.textContent = `${c.num} · ${c.name}`;
+          toast.classList.add('is-on');
+          clearTimeout(toastT);
+          toastT = setTimeout(() => toast.classList.remove('is-on'), 1600);
+        }
+      }
+
+      /* ---------- 6. Wire up ---------- */
+      const mq = matchMedia(CFG.wheelQuery);
+      const setMode = () => {
+        mode = mq.matches ? 'wheel' : 'sheet';
+        root.dataset.mode = mode;
+        if (mode === 'wheel') closeSheet(() => {});
+        else setOpen(false);
+        compute(); kick();
+      };
+      mq.addEventListener?.('change', setMode);
+
+      let ticking = false;
+      addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => { ticking = false; compute(); kick(); scheduleIdle(); });
+      }, { passive: true });
+      addEventListener('resize', () => { compute(); kick(); });
+      addEventListener('load', () => { compute(); kick(); });
+
+      paintState(true);
+      setMode();
+      pShown = p;
+      render();
+      scheduleIdle();
+    }
+
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  })();
+  </script>
+
+
+<!-- Smooth scrolling: the same library, version and settings as the homepage -->
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script>
+(function () {
+  if (typeof Lenis === 'undefined') return;   // the browser's own scrolling takes over
+  var lenis = new Lenis({ duration: 1.15, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); }, smoothWheel: true });
+  window.lenis = lenis;
+  function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+  requestAnimationFrame(raf);
+
+  // Glide to a chapter or section, stopping below the header. Images that load on the way can push
+  // it further down, so the landing is checked and corrected; scrolling by hand cancels the glide.
+  function spaceAbove(el) {
+    return (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0) + (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+  }
+  window.glideTo = function (el, again) {
+    again = again || 0;
+    lenis.resize();
+    lenis.scrollTo(el, { offset: -spaceAbove(el), duration: again ? .8 : 1.4, easing: function (t) { return 1 - Math.pow(1 - t, 3); },
+      onComplete: function () {
+        setTimeout(function () {
+          var off = el.getBoundingClientRect().top - spaceAbove(el);
+          var atEnd = window.scrollY >= document.documentElement.scrollHeight - innerHeight - 2;
+          if (!lenis.isScrolling && again < 4 && Math.abs(off) > 4 && !(atEnd && off > 0)) window.glideTo(el, again + 1);
+        }, 120);
+      } });
+  };
+  // in-page links ("Read the full story"); the chapter navigation handles its own
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || a.classList.contains('skip') || a.closest('#cnav')) return;
+    var el = document.getElementById(a.getAttribute('href').slice(1));
+    if (!el) return;
+    e.preventDefault(); window.glideTo(el); history.replaceState(null, '', a.getAttribute('href'));
+  });
+})();
+</script>
+
+<script>
+/* Header behaviour, as on the homepage: hide on scroll down / show on scroll up,
+   cursor glow inside the pill, matte black glass while it sits over a dark section. */
+(function () {
+  var nav = document.querySelector('header.glass-nav');
+  if (!nav) return;
+  var darks = document.querySelectorAll('[data-dark-header]');
+  var lastY = window.scrollY, ticking = false;
+  function update() {
+    var y = window.scrollY, dy = y - lastY;
+    if (y < 80) nav.classList.remove('nav-hidden');
+    else if (dy > 6 && !nav.matches(':hover, :focus-within')) nav.classList.add('nav-hidden');
+    else if (dy < -6) nav.classList.remove('nav-hidden');
+    if (Math.abs(dy) > 6) lastY = y;
+    var r = nav.getBoundingClientRect(), mid = r.top + r.height / 2, dark = false;
+    darks.forEach(function (d) { var b = d.getBoundingClientRect(); if (b.top <= mid && b.bottom >= mid) dark = true; });
+    nav.classList.toggle('nav-dark', dark);
+    ticking = false;
+  }
+  window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  window.addEventListener('resize', update);
+  nav.addEventListener('focusin', function () { nav.classList.remove('nav-hidden'); });
+  function glow(e) {
+    var r = nav.getBoundingClientRect();
+    nav.style.setProperty('--mx', Math.min(Math.max(e.clientX - r.left, 0), r.width) + 'px');
+    nav.style.setProperty('--my', Math.min(Math.max(e.clientY - r.top, 0), r.height) + 'px');
+  }
+  nav.addEventListener('pointerenter', glow);
+  nav.addEventListener('pointermove', glow);
+  update();
+})();
+</script>
+</body>
+</html>

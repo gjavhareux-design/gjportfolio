@@ -563,6 +563,9 @@
     .site-footer .f-icon:hover { color: #ff5f00; border-color: #ff5f00; }
     .site-footer, .site-footer .f-title, .site-footer .f-text, .site-footer .f-link, .site-footer .f-muted, .site-footer .f-rule, .site-footer .f-icon {
       transition: background-color 1.2s cubic-bezier(0.22, 1, 0.36, 1), color 1.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+    /* first Tab stop: jumps past the header */
+    .skip-link { position: fixed; left: 16px; top: -80px; z-index: 200; padding: 12px 18px; border-radius: 12px; background: #262422; color: #F5EFE6; font-weight: 600; text-decoration: none; }
+    .skip-link:focus { top: 16px; outline: 3px solid #ff5f00; outline-offset: 2px; }
     /* Smooth scrolling (Lenis) */
     html.lenis, html.lenis body { height: auto; }
     .lenis.lenis-smooth { scroll-behavior: auto !important; }
@@ -708,6 +711,7 @@
   <link rel="stylesheet" href="assets/home/tailwind.css">
 </head>
 <body class="loading bg-[#F9F7F5] text-ink selection:bg-[#ff5f00]/20 selection:text-[#ff5f00]">
+  <a class="skip-link" href="#hero">Skip to content</a>
   <!-- Preloader (from the CD_2 Preloader page). The logo draws itself, the name types in,
        then the logo flies and stretches into the header logo (#brand-icon). -->
   <div id="preloader" aria-hidden="true">
@@ -829,7 +833,7 @@
   </nav>
 
   <!-- Hero Section -->
-  <section id="hero" class="relative min-h-[100svh] flex items-center pt-[6.875rem] pb-[6.875rem] overflow-hidden">
+  <section id="hero" tabindex="-1" style="outline:none" class="relative min-h-[100svh] flex items-center pt-[6.875rem] pb-[6.875rem] overflow-hidden">
     
     <!-- Watercolor background (assets/home/watercolor-hero.js): live wash, static splatters, paper grain -->
     <div class="wc-layer" aria-hidden="true">
@@ -1447,6 +1451,12 @@
       window.lenis = lenis;
       function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
       requestAnimationFrame(raf);
+
+      // a scroll key takes over at once, even while the page is still gliding
+      addEventListener('keydown', function (e) {
+        if (!lenis.isScrolling || lenis.isStopped || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+        if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key)) { lenis.stop(); lenis.start(); }
+      }, true);
       // keep the page still while the intro plays
       if (document.body.classList.contains('loading')) {
         lenis.stop();

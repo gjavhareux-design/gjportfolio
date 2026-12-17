@@ -33,9 +33,12 @@
   :root {
     /* Type scale: grows with the viewport, never above the max */
     --fs-hero: clamp(30px, 4.2vw + 12px, 48px);     /* hero heading, max 48 */
-    --fs-chapter: clamp(22px, 1.6vw + 16px, 28px);  /* chapter heading, max 28 */
-    --fs-sub: clamp(16px, 0.6vw + 13px, 18px);      /* subheading, max 18 */
-    --fs-body: clamp(15px, 0.3vw + 13.5px, 16px);   /* body text, max 16 */
+    --fs-chapter: clamp(25px, 1.2vw + 20px, 32px);  /* H2 chapter heading, 28 to 32 */
+    --fs-sub: clamp(21px, 0.6vw + 18px, 24px);      /* H3 section heading, 21 to 24 */
+    --fs-card: clamp(17px, 0.2vw + 16px, 18px);     /* H4 card or subsection title, 17 to 18 */
+    --fs-body: 16px;                                /* every paragraph, list, table and description */
+    --fs-small: 14px;                               /* captions, notes, legends */
+    --fs-metric: 28px;                              /* every metric number */
     --fs-label: clamp(13px, 0.2vw + 12px, 14px);    /* orange section label, max 14 */
     --page: #F5EFE6;                 /* homepage paper colour */
     --paper: #F5EFE6;
@@ -160,7 +163,7 @@
     transition: width .5s cubic-bezier(0.34,1.56,0.64,1), background .3s, color .3s, border-color .3s; }
   .fluid-nav-btn .nav-icon { position: absolute; width: 16px; height: 16px; transition: all .5s cubic-bezier(0.34,1.56,0.64,1); }
   .fluid-nav-btn .nav-text { position: absolute; opacity: 0; transform: translateY(20px) scale(.8); white-space: nowrap; font-size: .85rem; font-weight: 600; transition: all .5s cubic-bezier(0.34,1.56,0.64,1); }
-  .fluid-nav-btn:hover { width: 108px; background: var(--accent); color: #fff; border-color: var(--accent); }
+  .fluid-nav-btn:hover { width: 124px; background: var(--accent); color: #fff; border-color: var(--accent); }
   .fluid-nav-btn:hover .nav-icon { opacity: 0; transform: translateY(-20px) scale(.8); }
   .fluid-nav-btn:hover .nav-text { opacity: 1; transform: none; }
   .nav-sep { width: 1px; height: 24px; background: rgba(38,36,34,0.12); margin: 0 4px; }
@@ -189,16 +192,16 @@
           background: linear-gradient(145deg, #E9E1D3, #F4EEE4); border: 1px solid rgba(255,253,248,0.7);
           box-shadow: inset 2px 2px 5px var(--t-sh), inset -2px -2px 5px var(--t-hl); }
   .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 56px; padding-bottom: 8px; }
-  .meta dt { font-size: 15px; font-weight: 600; color: var(--title); }
-  .meta dd { margin: 4px 0 0; font-size: 15px; color: var(--muted); }
+  .meta dt { font-size: var(--fs-body); font-weight: 600; color: var(--title); }
+  .meta dd { margin: 4px 0 0; font-size: var(--fs-body); color: var(--muted); }
 
   /* ---------- Sections ---------- */
   .chap { padding: 72px 0 24px; }
   .label { display: block; font-size: var(--fs-label); font-weight: 600; color: var(--accent); margin-bottom: 10px; }
-  .chap h2 { font-size: var(--fs-chapter); margin-bottom: 18px; }
+  .chap h2 { font-size: var(--fs-chapter); line-height: 1.2; margin-bottom: 18px; }
   .sub { margin-top: 48px; }
-  .sub > h3, h3.h3 { font-size: var(--fs-sub); margin-bottom: 12px; }
-  .chap h4 { font-size: var(--fs-body); margin-bottom: 6px; }
+  .sub > h3, h3.h3 { font-size: var(--fs-sub); line-height: 1.3; margin-bottom: 12px; }
+  .chap h4 { font-size: var(--fs-card); line-height: 1.4; margin-bottom: 6px; }
   .mt { margin-top: 28px; }
   .note { font-size: 14px; color: var(--muted); }
   .caption { font-size: 14px; color: var(--muted); margin-top: 14px; }
@@ -229,8 +232,8 @@
   .grid2 .win, .grid3 .win, .grid5 .win { margin-top: 0; }
   .win.sm .well { border-radius: 14px; }
   .win-txt { padding: 14px 2px 0; }
-  .win-txt h4 { font-size: 16px; margin-bottom: 6px; }
-  .win-txt p, .win-txt ul { font-size: 14.5px; margin: 0; }
+  .win-txt h4 { font-size: var(--fs-card); line-height: 1.4; margin-bottom: 6px; }
+  .win-txt p, .win-txt ul { font-size: var(--fs-body); margin: 0; }
   .win-txt .n { font-size: 13px; font-weight: 600; color: var(--accent); display: block; margin-bottom: 4px; }
   .win.sq .well img { aspect-ratio: 1/1; object-fit: cover; }
   .win.ph .well img { aspect-ratio: 4/3; object-fit: cover; }
@@ -240,26 +243,26 @@
           background-image: var(--t-grain), var(--t-surface); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal;
           box-shadow: var(--t-raise); }
   .grid2 .card, .grid3 .card { margin-top: 0; }
-  .card > h4:first-child, .card-h { font-size: 16px; font-weight: 600; color: var(--title); margin-bottom: 16px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
-  .card-h small { font-size: 13px; font-weight: 400; color: var(--muted); }
+  .card > h4:first-child, .card-h { font-size: var(--fs-card); line-height: 1.4; font-weight: 600; color: var(--title); margin-bottom: 16px; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .card-h small { font-size: var(--fs-small); font-weight: 400; color: var(--muted); }
   .card p:last-child, .card ul:last-child { margin-bottom: 0; }
   .card.flat { box-shadow: var(--t-press); background-image: var(--t-grain), linear-gradient(145deg, #EFE8DD, #F5EFE6); }
 
   .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 32px; }
   .stats .card { margin: 0; }
-  .stat b { display: block; font-size: 38px; font-weight: 600; letter-spacing: -0.03em; color: var(--title); line-height: 1.05; }
+  .stat b { display: block; font-size: var(--fs-metric); font-weight: 600; letter-spacing: -0.03em; color: var(--title); line-height: 1.05; }
   .stat b em { font-style: normal; color: var(--accent); }
-  .stat span { font-size: 14px; color: var(--muted); }
+  .stat span { font-size: var(--fs-body); color: var(--muted); }
   .metrics { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
   .metric { text-align: left; padding: 6px 4px; }
-  .metric img { width: 56px; height: 40px; object-fit: contain; margin-bottom: 8px; mix-blend-mode: multiply; }
-  .metric b { font-size: 30px; font-weight: 600; color: var(--title); display: block; line-height: 1.1; letter-spacing: -0.02em; }
-  .metric span { font-size: 13px; color: var(--muted); }
+  .metric img { width: 84px; height: 60px; object-position: left center; margin-left: -6px; object-fit: contain; margin-bottom: 10px; }   /* solid: no blending into the page */
+  .metric b { font-size: var(--fs-metric); font-weight: 600; color: var(--title); display: block; line-height: 1.1; letter-spacing: -0.02em; }
+  .metric span { font-size: var(--fs-body); color: var(--muted); }
   .metrics--open { margin-top: 32px; } .metrics--open .metric { padding-inline: 0; }   /* straight on the page, no card */
 
   /* bars (engraved track, raised fill) */
   .bars { display: grid; gap: 12px; }
-  .bar { display: grid; grid-template-columns: 190px 1fr 56px; gap: 14px; align-items: center; font-size: 14.5px; }
+  .bar { display: grid; grid-template-columns: 190px 1fr 56px; gap: 14px; align-items: center; font-size: var(--fs-body); }
   .bar .t { height: 12px; border-radius: 99px; position: relative; overflow: hidden;
             background: linear-gradient(145deg, #E6DDCD, #F1EADF); box-shadow: inset 2px 2px 4px var(--t-sh), inset -2px -2px 4px var(--t-hl); }
   .bar .t i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 99px; background: linear-gradient(90deg, #FF8540, #FA6714);
@@ -273,29 +276,27 @@
   .grid2 .bar { grid-template-columns: 96px 1fr 44px; }
   .grid2.mid { align-items: center; }
   .win.illus .well img { cursor: default; }
-  .bar.tight { grid-template-columns: 150px 1fr 44px; }
+  .bar.tight { grid-template-columns: 190px 1fr 48px; }
   .lbl--ico { display: flex; align-items: center; gap: 10px; }
   .lbl--ico svg { width: 20px; height: 20px; flex: none; color: var(--accent); }
-  .grid2 .bar:has(.lbl--ico) { grid-template-columns: 116px 1fr 44px; }
+  .grid2 .bar:has(.lbl--ico) { grid-template-columns: 126px 1fr 48px; }
   .bar:has(.lbl--ico) { grid-template-columns: 210px 1fr 56px; }
-  .legend { display: flex; gap: 18px; font-size: 13px; color: var(--muted); margin-top: 16px; flex-wrap: wrap; }
+  .legend { display: flex; gap: 18px; font-size: var(--fs-small); color: var(--muted); margin-top: 16px; flex-wrap: wrap; }
   .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
   .sus { display: flex; align-items: baseline; gap: 10px; }
-  .sus b { font-size: 60px; font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
+  .sus b { font-size: var(--fs-metric); font-weight: 600; line-height: 1; letter-spacing: -0.03em; }
 
   /* quote card */
   .quote .qm { font-size: 40px; line-height: .6; color: var(--accent); font-weight: 700; display: block; margin-bottom: 14px; }
-  .quote p { font-size: var(--fs-sub); color: var(--title); line-height: 1.55; }
+  .quote p { font-size: var(--fs-body); color: var(--title); }
   .quote cite { font-style: normal; display: block; font-size: 14px; color: var(--muted); margin-top: 6px; }
   .quote cite b { color: var(--title); font-weight: 600; display: block; }
 
   /* quote on the open page: no card, large marks on both sides */
-  .quote--open { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 16px; margin: 48px 0 0; }
-  .grid2 .quote--open { margin-top: 0; } .grid2:has(.quote--open) { margin-top: 44px; gap: 44px 40px; }
-  .quote--open blockquote { margin: 0; padding-top: 8px; }
-  .quote--open p { margin: 0 0 12px; }
-  .quote--open .qm { font-size: 96px; line-height: 1; height: 44px; margin: 0; }
-  .quote--open .qm--end { align-self: end; }
+  .quote--open { display: flex; justify-content: center; align-items: flex-start; gap: 14px; margin: 40px 0 0; text-align: center; }
+  .quote--open blockquote { margin: 0; padding-top: 6px; }
+  .quote--open p { margin: 0 0 10px; text-align: center !important; text-wrap: balance; }
+  .quote--open .qm { font-size: 72px; line-height: 1; height: 34px; margin: 0; flex: none; }
 
   /* affinity */
   .affinity { gap: 40px 36px; }
@@ -313,12 +314,12 @@
 
   /* tables */
   .tbl-wrap { overflow-x: auto; }
-  .tbl { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
   .tbl th { text-align: left; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 14px 12px 0; border-bottom: 1px solid var(--rule); }
   .tbl td { padding: 14px 14px 14px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
   .tbl tr:last-child td { border-bottom: 0; }
   .tbl td:first-child { font-weight: 600; color: var(--title); width: 28%; }
-  .tbl td.ref { font-size: 13px; color: var(--muted); width: 22%; }
+  .tbl td.ref { font-size: var(--fs-small); color: var(--muted); width: 22%; }
   .prio { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 99px; white-space: nowrap; }
   .prio.h { background: var(--accent-soft); color: #B84300; }
   .prio.m { background: #F3E7C6; color: #7A5B12; }
@@ -328,45 +329,45 @@
   .hmw details { border-bottom: 1px solid var(--rule); padding: 16px 0; }
   .hmw details:last-child { border-bottom: 0; padding-bottom: 0; }
   .hmw details:first-child { padding-top: 0; }
-  .hmw summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; font-size: 16px; font-weight: 600; color: var(--title); }
+  .hmw summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; font-size: var(--fs-card); line-height: 1.4; font-weight: 600; color: var(--title); }
   .hmw summary::-webkit-details-marker { display: none; }
   .hmw summary::after { content: "+"; color: var(--accent); font-size: 20px; line-height: 1; }
   .hmw details[open] summary::after { content: "–"; }
-  .hmw ol { margin-top: 12px; padding-left: 1.5em; font-size: 15px; }
-  .who { font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 99px; margin-left: 6px; background: var(--accent-soft); color: #B84300; white-space: nowrap; }
+  .hmw ol { margin-top: 12px; padding-left: 1.5em; font-size: var(--fs-body); }
+  .who { font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 99px; margin-left: 6px; background: var(--accent-soft); color: #B84300; white-space: nowrap; }
   .who.pr { background: #E2ECE6; color: #2F6B4A; } .who.ag { background: #E6E4F3; color: #4B469C; }
 
   /* bull's-eye */
   .bull { display: grid; grid-template-columns: 260px 1fr; gap: 36px; align-items: center; }
   .rings { position: relative; aspect-ratio: 1; border-radius: 50%; border: 2px dashed #CFC4AE; }
-  .rings div { position: absolute; border-radius: 50%; display: flex; justify-content: center; padding-top: 6px; font-size: 10.5px; font-weight: 700; letter-spacing: .12em; }
+  .rings div { position: absolute; border-radius: 50%; display: flex; justify-content: center; padding-top: 6px; font-size: 12px; font-weight: 700; letter-spacing: .12em; }
   .r1 { inset: 8%; background: linear-gradient(145deg, #E9E1D3, #F4EEE4); box-shadow: inset 2px 2px 6px var(--t-sh), inset -2px -2px 6px var(--t-hl); color: var(--muted); }
   .r2 { inset: 24%; background: #FFD9C2; color: #B84300; box-shadow: inset 3px 3px 8px rgba(184,67,0,.3), inset -2px -2px 6px rgba(255,250,244,.9); }
   /* centre: carved into the paper like LOW and MID, one level deeper */
   .rings .r3 { inset: 35%; align-items: center; padding: 0; color: #fff; background: linear-gradient(145deg, #EE5A00, #FF8A45);
         box-shadow: inset 4px 4px 9px rgba(140,48,0,.6), inset -3px -3px 7px rgba(255,200,160,.65), 1px 1px 1px rgba(255,253,248,.8), -1px -1px 2px rgba(176,110,70,.28); }
-  .rings > span { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); font-size: 10.5px; font-weight: 700; letter-spacing: .12em; color: var(--muted); background: #F4EEE4; padding: 0 6px; }
-  .tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 28px; font-size: 14.5px; }
-  .tiers h4 { font-size: 14.5px; display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .rings > span { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--muted); background: #F4EEE4; padding: 0 6px; }
+  .tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 28px; font-size: var(--fs-body); }
+  .tiers h4 { font-size: var(--fs-card); line-height: 1.4; display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
   .tiers h4 i { width: 10px; height: 10px; border-radius: 50%; }
   .tiers ul { padding-left: 1.1em; }
   .tiers .x li { text-decoration: line-through; color: var(--muted); }
 
   /* flows */
   .flow { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0 4px; }
-  .flow span { font-size: 13.5px; padding: 6px 11px; border-radius: 8px; background: rgba(255,255,255,.55); box-shadow: 1px 1px 3px rgba(176,160,134,.35), -1px -1px 2px #fff; }
+  .flow span { font-size: 14px; padding: 6px 11px; border-radius: 8px; background: rgba(255,255,255,.55); box-shadow: 1px 1px 3px rgba(176,160,134,.35), -1px -1px 2px #fff; }
   .flow span.x { background: #FBE7DA; color: #8A3A12; }
   .flow span.ok { background: #DCEFE2; color: var(--good); font-weight: 600; }
-  .flow em { font-style: normal; color: #B5AB9B; font-size: 11px; }
+  .flow em { font-style: normal; color: #B5AB9B; font-size: 12px; }
   .flow-h { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 18px; }
   .flow-h:first-of-type { margin-top: 0; }
-  .flow-h h4 { font-size: 15px; margin: 0; }
+  .flow-h h4 { font-size: var(--fs-body); line-height: 1.4; margin: 0; }
   .badge { font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 99px; white-space: nowrap; }
   .badge.r { background: #FBE7DA; color: var(--bad); } .badge.g { background: #DCEFE2; color: var(--good); }
 
   /* small paper cards (categories, features) */
-  .tile h4 { font-size: 16px; margin-bottom: 6px; }
-  .tile p { font-size: 14.5px; margin: 0; }
+  .tile h4 { font-size: var(--fs-card); line-height: 1.4; margin-bottom: 6px; }
+  .tile p { font-size: var(--fs-body); margin: 0; }
   .tile .ico, .users-tbl .ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; margin-bottom: 14px; color: var(--accent);
                background: linear-gradient(145deg, #E9E1D3, #F4EEE4); box-shadow: inset 2px 2px 5px var(--t-sh), inset -2px -2px 5px var(--t-hl); }
   .nowrap { white-space: nowrap; }
@@ -387,7 +388,7 @@
   .short .card { background: linear-gradient(145deg, rgba(255,248,240,.085), rgba(255,248,240,.04)) 0 0 / 100% 100%, #2a2826 var(--t-grain-dark) 0 0 / 320px 320px; background-blend-mode: normal;
     box-shadow: 4px 4px 10px rgba(0,0,0,.34), 14px 14px 34px rgba(0,0,0,.26), -3px -3px 9px rgba(255,248,238,.03),
                 inset 1px 1px 0 rgba(255,248,238,.13), inset -1px -1px 0 rgba(0,0,0,.3); }
-  .short .card p, .short .stat span { color: #CFC8BF; }
+  .short .card p, .short .stat span { color: #BFB7AD; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }   /* light text on dark looks bigger and bolder, so it is toned down to match */
   .short .short-more { color: #ff8a3d; }
   .short .s-ico--problem { background: linear-gradient(145deg, #5a5d65, #3a3c42); }
   .short-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
@@ -397,7 +398,7 @@
   .short-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
   .short-grid .card { margin: 0; }
   .short-card { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 14px; align-items: center; align-content: start; }
-  .short-card h3 { font-size: var(--fs-sub); margin: 0; }
+  .short-card h3 { font-size: var(--fs-card); line-height: 1.4; margin: 0; }
   .short-card p { grid-column: 1 / -1; font-size: 16px; margin: 16px 0 0; }
   .s-ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; color: #fff; box-shadow: 0 8px 16px -10px rgba(0,0,0,.5); }
   .s-ico svg { width: 22px; height: 22px; }
@@ -405,12 +406,12 @@
   .s-ico--did { background: linear-gradient(145deg, #6863c4, var(--mr-indigo)); }
   .s-ico--changed { background: linear-gradient(145deg, #ff8a3d, var(--accent)); }
   /* metric cards: big number, rule, bold key words, then the detail on its own line */
-  .short .short-impact { font-size: var(--fs-chapter); margin: 48px 0 0; }
+  .short .short-impact { font-size: var(--fs-sub); line-height: 1.3; margin: 48px 0 0; }
   .short .stats { margin-top: 22px; }
   .short .stat { padding: 24px; }
   .short .stat strong { display: block; font-size: 16px; font-weight: 700; line-height: 1.35; color: #F5EFE6; margin-bottom: 4px; }
-  .short .stat b { font-size: 28px; line-height: 1.1; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,.1); }
-  .short .stat span { font-size: 16px; line-height: 1.5; display: block; }
+  .short .stat b { font-size: var(--fs-metric); line-height: 1.1; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,.1); }
+  .short .stat span { font-size: 16px; line-height: 1.65; display: block; }
   .short-more { display: inline-flex; gap: 6px; margin-top: 26px; font-size: var(--fs-body); font-weight: 600; text-decoration: none; }
   .short-more:hover { text-decoration: underline; }
   @media (max-width: 720px) { .short-grid { grid-template-columns: 1fr; } }
@@ -422,20 +423,20 @@
   /* content sources diagram */
   .srcs { display: grid; grid-template-columns: 1fr 34px 1fr 34px 1fr; align-items: center; }
   .srcs .c { display: grid; gap: 12px; }
-  .node { padding: 12px 14px; border-radius: 12px; font-size: 13.5px; background: rgba(255,255,255,.6); box-shadow: 2px 2px 6px rgba(176,160,134,.35), -2px -2px 5px #fff; }
-  .node b { display: block; font-size: 15px; color: var(--title); font-weight: 600; }
+  .node { padding: 12px 14px; border-radius: 12px; font-size: 14px; background: rgba(255,255,255,.6); box-shadow: 2px 2px 6px rgba(176,160,134,.35), -2px -2px 5px #fff; }
+  .node b { display: block; font-size: var(--fs-body); color: var(--title); font-weight: 600; }
   .node.s { border-left: 4px solid #9D97D6; } .node.d { border-left: 4px solid var(--mr-coral); }
   .node.out { background: linear-gradient(145deg, #FF8540, #E85500); color: #FFE9DC; } .node.out b { color: #fff; }
   .arrow { text-align: center; color: #B5AB9B; font-size: 18px; }
-  .sync { text-align: center; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .sync { text-align: center; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 
   /* design system */
   .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
   .sw i { display: block; height: 72px; border-radius: 12px; margin-bottom: 10px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
-  .sw b { display: block; font-size: 15px; color: var(--title); font-weight: 600; }
-  .sw span { font-size: 12.5px; color: var(--muted); line-height: 1.45; display: block; }
+  .sw b { display: block; font-size: var(--fs-body); color: var(--title); font-weight: 600; }
+  .sw span { font-size: 13px; color: var(--muted); line-height: 1.45; display: block; }
   .aa { font-family: Poppins, 'Google Sans', sans-serif; font-size: 72px; font-weight: 600; color: var(--mr-indigo); line-height: 1; }
-  .mr { font-size: var(--fs-sub); color: var(--title); }
+  .mr { font-size: var(--fs-body); color: var(--title); }
   .grid12 { display: grid; grid-template-columns: repeat(12, 1fr); gap: 5px; margin: 8px 0 10px; }
   .grid12 i { height: 46px; border-radius: 3px; background: #DCD9F2; }
   .btn-demo { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0 10px; }
@@ -443,15 +444,15 @@
   .btn-demo .s { background: var(--mr-indigo); color: #fff; } .btn-demo .s:hover { background: var(--mr-coral); }
   .btn-demo .o { border: 1.5px solid var(--mr-indigo); color: var(--mr-indigo); } .btn-demo .o:hover { border-color: var(--mr-coral); color: var(--mr-coral); }
   .btn-demo .tx { color: var(--mr-indigo); text-decoration: underline; } .btn-demo .tx:hover { color: var(--mr-coral); }
-  .checks { list-style: none; padding: 0; font-size: 14.5px; }
+  .checks { list-style: none; padding: 0; font-size: var(--fs-body); }
   .checks li { padding-left: 24px; position: relative; }
   .checks li::before { content: "✓"; position: absolute; left: 0; color: var(--good); font-weight: 700; }
   .checks li.no::before { content: "✕"; color: var(--bad); }
   .process { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: p; }
   .process div { counter-increment: p; }
   .process div::before { content: counter(p, decimal-leading-zero); display: block; font-weight: 600; color: var(--accent); margin-bottom: 4px; font-size: 14px; }
-  .process h4 { font-size: 15px; margin-bottom: 4px; }
-  .process p { font-size: 14px; margin: 0; }
+  .process h4 { font-size: var(--fs-card); line-height: 1.4; margin-bottom: 4px; }
+  .process p { font-size: var(--fs-body); margin: 0; }
   .swap { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; font-size: 13px; margin-top: 4px; }
   .swap span { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 99px; background: rgba(255,255,255,.6); box-shadow: 1px 1px 3px rgba(176,160,134,.35), -1px -1px 2px #fff; }
   .swap span i { width: 12px; height: 12px; border-radius: 50%; }
@@ -459,9 +460,9 @@
   /* steps (iteration) */
   .steps > div { display: grid; grid-template-columns: 52px 1fr; gap: 14px; padding: 18px 0; border-bottom: 1px solid var(--rule); }
   .steps > div:first-child { padding-top: 0; } .steps > div:last-child { border-bottom: 0; padding-bottom: 0; }
-  .steps .n { font-size: 22px; font-weight: 600; color: var(--accent); }
-  .steps h4 { font-size: 16px; margin-bottom: 4px; }
-  .steps p { font-size: 15px; margin: 0; }
+  .steps .n { font-size: var(--fs-sub); line-height: 1.2; font-weight: 600; color: var(--accent); }
+  .steps h4 { font-size: var(--fs-card); line-height: 1.4; margin-bottom: 4px; }
+  .steps p { font-size: var(--fs-body); margin: 0; }
 
   /* Grooved rows: rows straight on the page, divided by lines moulded into the surface, like the
      grooves on an old radio or a 90s interface. Each line is a real shape, not a stroke: a thin
@@ -498,6 +499,75 @@
   .users-tbl .ico svg { stroke-width: 2; overflow: visible; filter: url(#groove-l); }
   .lbl--ico svg { width: 24px; height: 24px; stroke-width: 2.2; overflow: visible; color: #FF7A29; filter: url(#groove-s); }
 
+  /* Hero: the title is carved into the paper (dark inner wall, lit lower edge), and the project
+     facts get grooved icons with grooves between them */
+  .intro h1 { color: #4B433B; filter: url(#groove-title); }
+  .intro h1 .dot { color: #FF6A12; }
+  .meta { gap: 0; }
+  .meta > div { position: relative; padding: 4px 20px 4px 24px; }
+  .meta > div:first-child { padding-left: 0; }
+  .meta .ico, .meta .ico svg { display: block; width: 34px; height: 34px; }
+  .meta .ico { margin: 0 0 12px -4px; color: #FF7A29; }
+  .meta .ico svg { overflow: visible; filter: url(#groove-l); }
+  .meta > div + div::before, .meta > div:nth-child(n+3)::after { content: ""; position: absolute; border-radius: 99px; pointer-events: none; }
+  .meta > div + div::before { left: 0; top: 4px; bottom: 4px; width: 3px; background: #DDCDB4;
+    box-shadow: inset 1px 0 1px rgba(122,90,52,.45), inset 0 1.5px 1px rgba(122,90,52,.4), 1px 0 0 rgba(255,253,247,.9), 0 1px 0 #FFFDF7; }
+  @media (max-width: 719px) {                     /* 2 x 2: a groove between columns and between rows */
+    .meta > div { padding: 0 12px 24px 18px; } .meta > div:nth-child(odd) { padding-left: 0; }
+    .meta > div:nth-child(n+3) { padding-top: 24px; padding-bottom: 0; }
+    .meta > div:nth-child(3)::before { display: none; }
+    .meta > div:nth-child(2)::before { bottom: 20px; } .meta > div:nth-child(4)::before { top: 22px; }
+    .meta > div:nth-child(3)::after { left: 0; width: 200%; top: -1px; height: 3px; background: #DDCDB4;
+      box-shadow: inset 0 1px 1px rgba(122,90,52,.5), inset 1px 0 1px rgba(122,90,52,.35), 0 1px 0 #FFFDF7, 0 2px 1.5px rgba(255,253,247,.7); }
+  }
+
+  /* problem statement: the focus of the chapter */
+  .statement { margin: 56px 0 0; }
+  .statement { text-align: center; }
+  .statement figcaption { font-size: var(--fs-small); font-weight: 600; color: var(--accent); margin-bottom: 18px; }
+  .statement-q { display: flex; justify-content: center; align-items: flex-start; gap: 4px; }
+  .statement blockquote { margin: 0; max-width: 720px; }
+  .statement p { margin: 0; text-align: center !important; font-size: var(--fs-sub); font-weight: 600; line-height: 1.3; letter-spacing: -0.015em; color: #4B433B; filter: url(#groove-title); text-wrap: balance; }
+  .statement .qm { flex: none; font-size: 96px; font-weight: 700; line-height: 1; height: 44px; margin: 0; color: #FF6A12; filter: url(#groove-title); }
+  .statement .qm--end { align-self: flex-end; }
+
+  /* rows with a grooved icon */
+  .steps--ico > div { grid-template-columns: 44px minmax(0, 1fr); column-gap: 16px; align-items: start; }
+  .steps--ico .ico, .steps--ico .ico svg { display: block; width: 40px; height: 40px; }
+  .steps--ico .ico { color: #FF7A29; margin-left: -3px; }
+  .steps--ico .ico svg { stroke-width: 1.9; overflow: visible; filter: url(#groove-l); }
+  .rows .steps--plain > div { padding: 14px 0; } .rows .steps--plain > div:first-child { padding-top: 0; }
+  .rows .steps--plain > div + div::before { display: none; }
+  .trace > div { grid-template-columns: 44px 1fr 1.45fr 1.25fr; column-gap: 24px; }
+  .trace small { display: block; font-size: var(--fs-small); color: var(--muted); margin-bottom: 2px; line-height: 1.5; }
+  .trace h4 { margin: 0; } .trace strong { font-weight: 600; color: var(--title); }
+  @media (max-width: 719px) { .trace > div { grid-template-columns: 44px minmax(0, 1fr); row-gap: 14px; } .trace > div > div { grid-column: 2; } .statement-q { gap: 8px; } .statement .qm { font-size: 60px; height: 28px; } }
+
+  /* impact and effort matrix */
+  .matrix { display: grid; grid-template-columns: 24px 1fr 24px; gap: 14px 12px; align-items: center; margin-top: 28px; }
+  .mx-ax { font-size: var(--fs-small); font-weight: 600; color: var(--muted); text-align: center; }
+  .mx-t, .mx-d { grid-column: 1 / -1; } .mx-l, .mx-r { writing-mode: vertical-rl; justify-self: center; } .mx-l { transform: rotate(180deg); }
+  .mx-g { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 24px; padding-top: 30px; }
+  .mx { position: relative; border-radius: 28px 28px 20px 20px; background: color-mix(in srgb, var(--c) 26%, #F6F1E9); box-shadow: 6px 6px 16px rgba(176,160,134,.32), -4px -4px 12px rgba(255,253,248,.8); text-align: center; }
+  .mx--a { --c: #FFC3A0; } .mx--b { --c: #CFC5F3; } .mx--c { --c: #BFDDF2; } .mx--d { --c: #FFE48A; }
+  .mx-ic { position: absolute; top: -32px; left: 50%; transform: translateX(-50%); width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: #FBF7F1; border: 3px solid var(--c); color: #FF7A29; z-index: 1; }
+  .mx-ic svg { width: 32px; height: 32px; overflow: visible; filter: url(#groove-s); }
+  .chap .mx h4 { margin: 0; padding: 30px 12px 14px; border-radius: 28px; background: var(--c); box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 3px 6px -2px rgba(120,95,60,.25); }
+  .mx-b { padding: 18px 20px 24px; } .mx-b strong { display: block; margin-bottom: 8px; color: var(--title); }
+  .mx-b ul { display: inline-block; text-align: left; margin: 0; padding-left: 1.1em; } .mx-b li::marker { color: var(--accent); }
+  .mx-b li span { display: block; font-size: var(--fs-small); line-height: 1.45; color: #5F5850; margin: 1px 0 6px; }
+  @media (max-width: 719px) { .matrix { display: block; } .mx-ax { display: none; } .mx-g { grid-template-columns: 1fr; } }
+
+  /* before and after: two columns per task, one 0 to 100% scale, value on top of each column */
+  .cols { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .col-p { height: 224px; padding-top: 24px; display: flex; align-items: flex-end; justify-content: center; gap: 12px; border-bottom: 1px solid #CDBDA4; }
+  .col-p i { position: relative; width: 36px; height: 0; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, #FF8540, #F0641E); box-shadow: 2px 0 5px -1px rgba(150,90,40,.25); transition: height 1.1s cubic-bezier(.2,.7,.2,1); }
+  .col-p i.old { background: linear-gradient(180deg, #9C958C, #8A847C); box-shadow: 2px 0 5px -1px rgba(90,80,60,.25); }
+  .in .col-p i { height: calc(var(--h) * 1%); }
+  .col-p b { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); margin-bottom: 3px; font-style: normal; font-size: var(--fs-body); line-height: 1.3; font-weight: 600; color: var(--title); }
+  .col-g .lbl { display: block; text-align: center; line-height: 1.4; padding: 12px 6px 0; }
+  @media (max-width: 719px) { .cols { grid-template-columns: 1fr 1fr; row-gap: 28px; } .col-p { height: 184px; } }
+
   /* old website link inside its window */
   .old-link { display: block; position: relative; text-decoration: none; }
   .old-link .bb { display: flex; gap: 6px; align-items: center; padding: 9px 14px; font-size: 12px; color: var(--muted); background: #EFE8DD; position: relative; z-index: 1; }
@@ -521,7 +591,7 @@
   @media (hover: none) { .old-link .tip { opacity: 1; top: auto; left: 50%; bottom: 18px; transform: translateX(-50%) !important; } }
 
   /* buttons */
-  .btn-tactile { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 999px; font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap; color: #fff;
+  .btn-tactile { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 999px; font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap; color: #fff;
     background: var(--t-grain), linear-gradient(145deg, #FF8540 0%, #FA6714 50%, #E85500 100%); background-size: 320px 320px, 100% 100%; background-blend-mode: multiply, normal;
     box-shadow: 4px 4px 9px rgba(176,160,134,0.3), 14px 14px 38px rgba(176,160,134,0.2), -4px -4px 9px rgba(255,255,255,0.65), -14px -14px 38px rgba(255,255,255,0.4),
                 inset 1px 1px 0 rgba(255,200,160,0.75), inset -1px -1px 0 rgba(150,50,0,0.3), inset 0 0 14px rgba(255,170,110,0.18);
@@ -544,8 +614,8 @@
   .pcard .well::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--well); }
   .pcard .well img { aspect-ratio: 16/10; object-fit: cover; width: 100%; transition: transform .7s; }
   .pcard:hover .well img { transform: scale(1.04); }
-  .pcard h3 { font-size: var(--fs-sub); margin: 6px 24px 4px; transition: color .2s; }
-  .pcard p { font-size: 14.5px; color: var(--muted); margin: 0 24px; }
+  .pcard h3 { font-size: var(--fs-card); line-height: 1.4; margin: 6px 24px 4px; transition: color .2s; }
+  .pcard p { font-size: var(--fs-body); color: var(--muted); margin: 0 24px; }
   .pcard:hover h3 { color: var(--accent); }
 
   /* footer: same strip as the homepage */
@@ -568,10 +638,16 @@
   .f-icon:hover { color: var(--accent); border-color: var(--accent); }
   .svg-icon { display: inline-block; height: 1em; width: auto; overflow: visible; vertical-align: -0.125em; }
 
+  /* captions, notes and metadata: 14px, line height 1.45 */
+  .note, .caption, .win figcaption, .quote cite, .legend, .card-h small, .short-time, .trace small, .g-note, .tbl td.ref { line-height: 1.45; }
+
   /* lightbox */
   .lb { position: fixed; inset: 0; z-index: 400; display: none; place-items: center; padding: 4vh 4vw; background: rgba(38,36,34,.88); cursor: zoom-out; }
   .lb.open { display: grid; }
   .lb img { max-height: 92vh; width: auto; border-radius: 10px; }
+  .lb-close { position: absolute; top: 20px; right: 20px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #F5EFE6; color: #262422; display: grid; place-items: center; cursor: pointer; }
+  .lb-close svg { width: 20px; height: 20px; }
+  .win .well img:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
 
   /* reveal */
   .rv { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1); }
@@ -985,9 +1061,9 @@
   </a>
   <span class="nav-now" id="navNow" aria-live="polite">MahaRERA</span>
   <div class="nav-right">
-    <a class="fluid-nav-btn" href="../../index.html#work" aria-label="Back to projects">
+    <a class="fluid-nav-btn" href="../../index.html#work" aria-label="All projects">
       <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
-      <span class="nav-text">Projects</span>
+      <span class="nav-text">All Projects</span>
     </a>
     <span class="nav-sep" aria-hidden="true"></span>
     <div class="me">
@@ -1010,6 +1086,14 @@
     <feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
     <feOffset in="inv" dx="0.7" dy="1.1" result="o"/><feGaussianBlur in="o" stdDeviation="0.55" result="wallB"/>
     <feFlood flood-color="#9A3200" flood-opacity="0.95"/><feComposite in2="wallB" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="wall"/>
+    <feMerge><feMergeNode in="lip"/><feMergeNode in="SourceGraphic"/><feMergeNode in="wall"/></feMerge>
+  </filter>
+  <filter id="groove-title" x="-2%" y="-5%" width="104%" height="112%" color-interpolation-filters="sRGB">
+    <feOffset in="SourceAlpha" dx="0.4" dy="1.4" result="lipA"/><feGaussianBlur in="lipA" stdDeviation=".35" result="lipB"/>
+    <feFlood flood-color="#FFFDF7" flood-opacity="1"/><feComposite in2="lipB" operator="in" result="lip"/>
+    <feComponentTransfer in="SourceAlpha" result="inv"><feFuncA type="table" tableValues="1 0"/></feComponentTransfer>
+    <feOffset in="inv" dx="0.9" dy="1.5" result="o"/><feGaussianBlur in="o" stdDeviation="0.8" result="wallB"/>
+    <feFlood flood-color="#5A1E00" flood-opacity="0.68"/><feComposite in2="wallB" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="wall"/>
     <feMerge><feMergeNode in="lip"/><feMergeNode in="SourceGraphic"/><feMergeNode in="wall"/></feMerge>
   </filter>
   <filter id="groove-s" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
@@ -1071,10 +1155,10 @@
     <p class="lede rv">Improved usability and streamlined key user journeys, reducing task completion time by 80% for a better, more efficient user experience.</p>
     <figure class="win rv"><div class="well"><img src="assets/maharera-mockup-devices.webp" alt="The redesigned MahaRERA homepage on a laptop and a phone: a purple search panel for projects, promoters, agents and complaints over a city skyline, with Homebuyers, Promoters and Real Estate Agent corners below" width="1672" height="941" fetchpriority="high"></div></figure>
     <dl class="meta rv">
-      <div><dt>Role</dt><dd>Lead UX Designer</dd></div>
-      <div><dt>Timeline</dt><dd>Oct 2022 – Jun 2023</dd></div>
-      <div><dt>Scope</dt><dd>Research → UI → Handoff</dd></div>
-      <div><dt>Platform</dt><dd>Public website, desktop &amp; mobile</dd></div>
+      <div><dt><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.7-4 3.500-6.300 7.500-6.300s6.800 2.300 7.500 6.300"/></svg></span>Role</dt><dd>Lead UX Designer</dd></div>
+      <div><dt><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="15.500" rx="2.500"/><path d="M3.500 10h17M8 3v4M16 3v4"/></svg></span>Timeline</dt><dd>Oct 2022 – Jun 2023</dd></div>
+      <div><dt><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.500" cy="6" r="2.500"/><circle cx="18.500" cy="18" r="2.500"/><path d="M8 6h7a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h7"/></svg></span>Scope</dt><dd>Research → UI → Handoff</dd></div>
+      <div><dt><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.500" y="4" width="13.500" height="10.500" rx="1.800"/><path d="M6.500 19h5M9 14.500V19"/><rect x="16" y="9.500" width="6" height="11" rx="1.500" fill="none"/></svg></span>Platform</dt><dd>Public website, desktop &amp; mobile</dd></div>
     </dl>
   </div>
 </section>
@@ -1111,8 +1195,8 @@
       <p>MahaRERA is the autonomous authority set up by the Government of Maharashtra to regulate real estate in the state. Its job is to make the industry transparent and accountable, and to protect homebuyers.</p>
     </div>
     <div class="grid2 mt">
-      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></div><h4>Website</h4><p>Used for information and verification: project and agent registration verification, notifications, judgements, rules and regulations, and government tenders.</p></div>
-      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h6M7 16h10"/></svg></div><h4>Application portal</h4><p>For registration of projects, agents and complaints.</p></div>
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></div><h4 aria-level="3">Website</h4><p>Used for information and verification: project and agent registration verification, notifications, judgements, rules and regulations, and government tenders.</p></div>
+      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h6M7 16h10"/></svg></div><h4 aria-level="3">Application portal</h4><p>For registration of projects, agents and complaints.</p></div>
     </div>
   </div>
 
@@ -1149,18 +1233,18 @@
     </div>
   </div>
   <div class="col">
-    <div class="grid2 mt">
-      <figure class="win rv"><div class="well"><img src="assets/Homebuyer.webp" alt="Frustrated homebuyer: no guidance, can't find documents, needs exact project name or number" loading="lazy"></div></figure>
-      <div class="card quote rv"><span class="qm">“</span><p>Homebuyers find the website difficult to use due to its complex structure and convoluted design.</p><cite><b>Problem statement</b>Website</cite></div>
-    </div>
-    <div class="card rv">
-      <h4>Four ways the website failed</h4>
-      <ul>
-        <li><strong>Poor navigation and discoverability:</strong> project search needed an exact registration number, unusable for a first-time buyer.</li>
-        <li><strong>Cognitive overload:</strong> raw PDFs and dense tables with no visual hierarchy.</li>
-        <li><strong>Lack of transparency:</strong> no way to see at a glance if a project was on track, delayed or under complaint.</li>
-        <li><strong>Accessibility failure:</strong> GIGW and WCAG guidelines, mandatory for government sites, were ignored.</li>
-      </ul>
+    <figure class="statement rv">
+      <figcaption>Problem statement</figcaption>
+      <div class="statement-q"><span class="qm" aria-hidden="true">“</span><blockquote><p>Homebuyers are trying to find and verify registered projects on the MahaRERA website. But they struggle to locate the right project and access relevant information. Because project details and services are not easy to find or navigate, which leads to confusion, frustration and delays in making informed decisions.</p></blockquote><span class="qm qm--end" aria-hidden="true">”</span></div>
+    </figure>
+    <h3 class="h3 rv" style="margin-top:56px">Four ways the website failed</h3>
+    <div class="rows rv">
+      <div class="steps steps--ico steps--plain">
+        <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/><path d="m9 9 4 4M13 9l-4 4"/></svg></span><div><h4>Poor navigation and discoverability</h4><p>Project search needed an exact registration number, unusable for a first-time buyer.</p></div></div>
+        <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M9 9h3M9 12.500h7M9 15h7M9 17.500h7"/></svg></span><div><h4>Cognitive overload</h4><p>Raw PDFs and dense tables with no visual hierarchy.</p></div></div>
+        <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.500-6 9-6c1.600 0 3 .5 4.200 1.200M21 12s-3.500 6-9 6c-1.600 0-3-.5-4.200-1.200"/><path d="M4 20 20 4"/></svg></span><div><h4>Lack of transparency</h4><p>No way to see at a glance if a project was on track, delayed or under complaint.</p></div></div>
+        <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.800" r="1.800"/><path d="M4.500 9c2.500.8 5 1.200 7.500 1.200S17 9.800 19.500 9M12 10.200V14M12 14l-3.500 7M12 14l3.500 7"/></svg></span><div><h4>Accessibility failure</h4><p>GIGW and WCAG guidelines, mandatory for government sites, were ignored.</p></div></div>
+      </div>
     </div>
   </div>
 
@@ -1282,8 +1366,8 @@
       </div>
       <div class="card rv">
         <h4>System Usability Scale</h4>
-        <div class="sus"><b style="color:#6B655E">46</b><span>/ 100</span></div>
-        <p class="note" style="margin-top:8px">"Poor". The industry average is 68.</p>
+        <div class="sus"><b>46</b><span>/ 100</span></div>
+        <p style="margin:4px 0 0;color:var(--muted)">"Poor". The industry average is 68.</p>
       </div>
     </div>
   </div>
@@ -1312,10 +1396,8 @@
       <div class="aff rv"><div class="card-h">Can't use it on a phone <span class="count">54 notes</span></div><ul><li>Pinch-zoom on every page</li><li>PDFs won't open</li><li>No Marathi option</li></ul></div>
     </div>
     <figure class="quote quote--open rv"><span class="qm" aria-hidden="true">“</span><blockquote><p>I almost paid a booking amount before I knew the project was delayed by two years.</p><cite><b>Interview participant</b>Homebuyer, 34 · Pune</cite></blockquote><span class="qm qm--end" aria-hidden="true">”</span></figure>
-    <div class="grid2 mt">
-      <figure class="quote quote--open rv"><span class="qm" aria-hidden="true">“</span><blockquote><p>Clients ask me for proof I'm registered. I just send them a screenshot.</p><cite><b>Interview participant</b>Agent, 29 · Thane</cite></blockquote><span class="qm qm--end" aria-hidden="true">”</span></figure>
-      <figure class="quote quote--open rv"><span class="qm" aria-hidden="true">“</span><blockquote><p>Buyers judge my project from that page, and it looks like a spreadsheet.</p><cite><b>Interview participant</b>Promoter, 47 · Mumbai</cite></blockquote><span class="qm qm--end" aria-hidden="true">”</span></figure>
-    </div>
+    <figure class="quote quote--open rv"><span class="qm" aria-hidden="true">“</span><blockquote><p>Clients ask me for proof I'm registered. I just send them a screenshot.</p><cite><b>Interview participant</b>Agent, 29 · Thane</cite></blockquote><span class="qm qm--end" aria-hidden="true">”</span></figure>
+    <figure class="quote quote--open rv"><span class="qm" aria-hidden="true">“</span><blockquote><p>Buyers judge my project from that page, and it looks like a spreadsheet.</p><cite><b>Interview participant</b>Promoter, 47 · Mumbai</cite></blockquote><span class="qm qm--end" aria-hidden="true">”</span></figure>
   </div>
   <div class="col"><hr class="fold"></div>
 </section>
@@ -1325,7 +1407,7 @@
   <div class="col">
     <span class="label">Define</span>
     <h2 class="ch2">One problem for each user</h2>
-    <p class="ch3 sr-only">Personas, journeys, assumptions and How Might We</p>
+    <p class="ch3 sr-only">Personas, journeys, assumptions and features</p>
     <div data-nav="Personas" data-nav-h="Personas" data-nav-sub="Need and obstacle for each user" id="personas">
       <p>Each persona names the user, their need and what gets in the way. Select a card to open it full size.</p>
     </div>
@@ -1375,6 +1457,19 @@
     </div>
   </div>
 
+  <div class="col sub" data-nav="Problems to features" data-nav-h="From problems to features" data-nav-sub="What each finding became" id="hmw">
+    <h3>From problems to features</h3>
+    <p>Each of the four research themes became a design question, and each question led to something that went live.</p>
+    <div class="rows rv">
+      <div class="steps steps--ico trace">
+        <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span><div><small>We found</small><h4>Can't find it</h4><p>112 notes</p></div><div><small>We asked</small><p>How might we reduce the steps to find a registered project?</p></div><div><small>We built</small><p><strong>Smart project search and an interactive map</strong></p></div></div>
+        <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><div><small>We found</small><h4>Can't understand it</h4><p>89 notes</p></div><div><small>We asked</small><p>How might we improve the project page so key details read at a glance?</p></div><div><small>We built</small><p><strong>Project summary page, with documents one click away</strong></p></div></div>
+        <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.500c0 4.300 2.900 7.700 7 9.500 4.100-1.800 7-5.200 7-9.500V6z"/><path d="m9 12 2.200 2.200L15.300 10"/></svg></span><div><small>We found</small><h4>Can't trust it</h4><p>71 notes</p></div><div><small>We asked</small><p>How might we make agent registration and validity easier to find?</p></div><div><small>We built</small><p><strong>Agent verification and clear status badges</strong></p></div></div>
+        <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></span><div><small>We found</small><h4>Can't use it on a phone</h4><p>54 notes</p></div><div><small>We asked</small><p>How might we make shared project information easy to open on mobile?</p></div><div><small>We built</small><p><strong>Mobile-first pages in English and मराठी</strong></p></div></div>
+      </div>
+    </div>
+    <!-- The full list of 25 How might we questions, kept but not shown. To bring it back, put this section in place of the one above. -->
+    <template id="hmw-full">
   <div class="col sub" data-nav="How might we" data-nav-h="How might we…" data-nav-sub="25 questions, six themes" id="hmw">
     <h3>How might we…</h3>
     <p>I turned the key pain points into 25 questions across six themes, each one a design opportunity.</p>
@@ -1411,6 +1506,8 @@
         <li>make shared project information easy to open on mobile? <span class="who ag">Agent</span></li>
         <li>let agents share status and approvals without screenshots? <span class="who ag">Agent</span></li></ol></details>
     </div>
+  </div>
+    </template>
   </div>
   <div class="col"><hr class="fold"></div>
 </section>
@@ -1450,30 +1547,27 @@
       <div class="bull">
         <div class="rings" role="img" aria-label="Bull's-eye: high priority at the centre, then mid, then low; discarded ideas sit outside"><span>DISCARDED</span><div class="r1">LOW</div><div class="r2">MID</div><div class="r3">HIGH</div></div>
         <div class="tiers">
-          <div><h4><i style="background:var(--accent)"></i>High</h4><ul><li>Smart project search</li><li>Status badges</li><li>Project summary page</li><li>Agent verification</li><li>WCAG / GIGW</li></ul></div>
-          <div><h4><i style="background:#FFB487"></i>Mid</h4><ul><li>Interactive map</li><li>English / मराठी toggle</li><li>Complaint route per project</li><li>Promoter profile</li><li>Shareable verified links</li></ul></div>
-          <div><h4><i style="background:#CFC4AE"></i>Low</h4><ul><li>Compare projects</li><li>Save and shortlist</li><li>Update alerts</li><li>Circulars search</li></ul></div>
+          <div><h4><i style="background:var(--accent)"></i>High</h4><ul><li>Smart project search</li><li>Search filters</li><li>Project summary page</li><li>Status badges</li><li>Agent verification</li><li>Information grouped by user</li><li>User-based navigation</li><li>WCAG / GIGW</li></ul></div>
+          <div><h4><i style="background:#FFB487"></i>Mid</h4><ul><li>Interactive map</li><li>English / मराठी toggle</li><li>Complaint route per project</li><li>User-specific guidance</li><li>Statistics</li></ul></div>
+          <div><h4><i style="background:#CFC4AE"></i>Low</h4><ul><li>Save and shortlist</li><li>Public document search</li><li>Compare projects</li><li>Update alerts</li><li>Promoter profile</li></ul></div>
           <div class="x"><h4><i style="background:#E4DCCF"></i>Discarded</h4><ul><li>AI chatbot</li><li>Builder ratings</li><li>Price trends</li><li>Virtual site tours</li></ul></div>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="col sub" data-nav="User flows" data-nav-h="Cutting the path to an answer" data-nav-sub="Two common tasks, before and after" id="user-flows">
-    <h3>Cutting the path to an answer</h3>
-    <div class="card rv">
-      <div class="card-h">Verify a project</div>
-      <div class="flow-h"><h4>Old website</h4><span class="badge r">9 steps · ~12 min</span></div>
-      <div class="flow"><span>Open site</span><em>▶</em><span>Find "Registration"</span><em>▶</em><span>Pick region</span><em>▶</em><span class="x">Exact reg. number</span><em>▶</em><span>Captcha</span><em>▶</em><span>Dense table</span><em>▶</em><span class="x">Download PDF</span><em>▶</em><span class="x">Read report</span><em>▶</em><span class="x">Call office</span></div>
-      <div class="flow-h"><h4>New website</h4><span class="badge g">3 steps · under 2 min</span></div>
-      <div class="flow"><span>Type name, area or builder</span><em>▶</em><span>Pick a suggestion</span><em>▶</em><span>Status, timeline &amp; documents</span><em>▶</em><span class="ok">✓ Verified</span></div>
-    </div>
-    <div class="card rv">
-      <div class="card-h">Verify an agent</div>
-      <div class="flow-h"><h4>Old website</h4><span class="badge r">7 steps · often fails</span></div>
-      <div class="flow"><span>Open site</span><em>▶</em><span class="x">Guess the menu</span><em>▶</em><span>Agent list</span><em>▶</em><span class="x">Need reg. number</span><em>▶</em><span>Captcha</span><em>▶</em><span class="x">Certificate PDF</span><em>▶</em><span class="x">Check expiry by hand</span></div>
-      <div class="flow-h"><h4>New website</h4><span class="badge g">2 steps · instant</span></div>
-      <div class="flow"><span>Search name or phone</span><em>▶</em><span>Licence, validity &amp; photo</span><em>▶</em><span class="ok">✓ Share verified link</span></div>
+  <div class="col sub" data-nav="Impact and effort" data-nav-h="Impact versus effort" data-nav-sub="What to do first" id="effort">
+    <h3>Impact versus effort</h3>
+    <p>I placed each feature by how much it would help people and how much work it would take to design and build.</p>
+    <div class="matrix rv">
+      <span class="mx-ax mx-t" aria-hidden="true">High impact</span><span class="mx-ax mx-l" aria-hidden="true">Low effort</span>
+      <div class="mx-g">
+        <div class="mx mx--a"><span class="mx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6.500 20v-5M11.500 20v-8M16.500 20V9"/><path d="m5 10 5-4 3 2 6-5M15.500 3H19v3.500"/></svg></span><h4>High impact, low effort</h4><div class="mx-b"><strong>Do first</strong><ul><li>Status badges</li><li>Agent verification</li><li>Complaint route per project</li><li>English / मराठी toggle</li><li>Information grouped by user (corners)</li><li>User-based navigation</li><li>User-specific guidance</li><li>Statistics</li></ul></div></div>
+        <div class="mx mx--b"><span class="mx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 12h8M5.500 7.500v9M8 6v12M16 6v12M18.500 7.500v9M3 10.500v3M21 10.500v3"/></svg></span><h4>High impact, high effort</h4><div class="mx-b"><strong>Plan</strong><ul><li>Smart project search</li><li>Search filters<span>Location, project type, building type, apartment type, carpet area, completion period, promoter name, associated agent</span></li><li>Interactive map<span>Search projects on the map, view a project summary, navigate to the project</span></li><li>Project summary page</li><li>WCAG / GIGW</li></ul></div></div>
+        <div class="mx mx--c"><span class="mx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></svg></span><h4>Low impact, low effort</h4><div class="mx-b"><strong>Do later</strong><ul><li>Save and shortlist</li><li>Public document search</li></ul></div></div>
+        <div class="mx mx--d"><span class="mx-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M10 9v6M14 9v6"/></svg></span><h4>Low impact, high effort</h4><div class="mx-b"><strong>Leave for now</strong><ul><li>Compare projects</li><li>Update alerts</li><li>Promoter profile</li></ul></div></div>
+      </div>
+      <span class="mx-ax mx-r" aria-hidden="true">High effort</span><span class="mx-ax mx-d" aria-hidden="true">Low impact</span>
     </div>
   </div>
 
@@ -1629,18 +1723,18 @@
     <div data-nav="Usability retest" data-nav-h="Same tasks, new results" data-nav-sub="12 new participants" id="retest">
       <p>We repeated the original test with twelve new participants, so the numbers compare directly.</p>
       <div class="card rv">
-        <h4>Task success, before and after</h4>
-        <div class="bars compare">
-          <div class="bar"><span class="lbl">Find a project by name</span><div class="t"><i style="--w:92%"></i><i class="old" style="--w:25%"></i></div><b>25% → 92%</b></div>
-          <div class="bar"><span class="lbl">Check if it's delayed</span><div class="t"><i style="--w:92%"></i><i class="old" style="--w:33%"></i></div><b>33% → 92%</b></div>
-          <div class="bar"><span class="lbl">Verify an agent</span><div class="t"><i style="--w:100%"></i><i class="old" style="--w:42%"></i></div><b>42% → 100%</b></div>
-          <div class="bar"><span class="lbl">Find how to complain</span><div class="t"><i style="--w:83%"></i><i class="old" style="--w:17%"></i></div><b>17% → 83%</b></div>
+        <h4 aria-level="3">Task success, before and after</h4>
+        <div class="legend" style="margin:0 0 20px"><span><i style="background:#8A847C"></i>Before (old website)</span><span><i style="background:#F0641E"></i>After (redesign)</span></div>
+        <div class="cols" role="list">
+          <div class="col-g" role="listitem" aria-label="Find a project by name: 25% before, 92% after"><div class="col-p" aria-hidden="true"><i class="old" style="--h:25"><b>25%</b></i><i style="--h:92"><b>92%</b></i></div><span class="lbl" aria-hidden="true">Find a project by name</span></div>
+          <div class="col-g" role="listitem" aria-label="Check if it's delayed: 33% before, 92% after"><div class="col-p" aria-hidden="true"><i class="old" style="--h:33"><b>33%</b></i><i style="--h:92"><b>92%</b></i></div><span class="lbl" aria-hidden="true">Check if it's delayed</span></div>
+          <div class="col-g" role="listitem" aria-label="Verify an agent: 42% before, 100% after"><div class="col-p" aria-hidden="true"><i class="old" style="--h:42"><b>42%</b></i><i style="--h:100"><b>100%</b></i></div><span class="lbl" aria-hidden="true">Verify an agent</span></div>
+          <div class="col-g" role="listitem" aria-label="Find how to complain: 17% before, 83% after"><div class="col-p" aria-hidden="true"><i class="old" style="--h:17"><b>17%</b></i><i style="--h:83"><b>83%</b></i></div><span class="lbl" aria-hidden="true">Find how to complain</span></div>
         </div>
-        <div class="legend"><span><i style="background:#C9BFAE"></i>Old website</span><span><i style="background:var(--accent)"></i>Redesigned</span></div>
       </div>
       <div class="grid2 mt">
-        <div class="card rv"><h4>System Usability Scale</h4><div class="sus"><b>46 <span style="color:var(--accent)">→</span> 82</b></div><p class="note" style="margin-top:8px">"Poor" to "Excellent". Industry average 68.</p></div>
-        <div class="card stat rv"><h4>Verify a project</h4><b>9 <em>→</em> 3</b><span>steps, and ~12 minutes down to under 2</span></div>
+        <div class="card stat rv"><h4 aria-level="3">System Usability Scale</h4><b>46 <em>→</em> 82</b><span>"Poor" to "Excellent". Industry average 68.</span></div>
+        <div class="card stat rv"><h4 aria-level="3">Verify a project</h4><b>9 <em>→</em> 3</b><span>steps, and ~12 minutes down to under 2</span></div>
       </div>
     </div>
   </div>
@@ -1717,7 +1811,7 @@
   </div>
 </footer>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><img alt=""></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image viewer"><img alt=""><button type="button" class="lb-close" aria-label="Close image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 
 <script>
 /* Page: current chapter in the header, reading progress, reveal, lightbox, avatar menu */
@@ -1741,13 +1835,32 @@
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
   document.querySelectorAll('.rv').forEach(el => io.observe(el));
 
-  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img');
+  /* image viewer: click, or Tab to an image and press Enter or Space; Esc closes and returns to the image */
+  const lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbClose = lb.querySelector('.lb-close');
+  let lbFrom = null;
+  const openLb = img => {
+    lbFrom = img; lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt; lb.classList.add('open');
+    if (window.lenis) window.lenis.stop();
+    lbClose.focus({ preventScroll: true });
+  };
+  const closeLb = () => {
+    if (!lb.classList.contains('open')) return;
+    lb.classList.remove('open');
+    if (window.lenis) window.lenis.start();
+    if (lbFrom) lbFrom.focus({ preventScroll: true });
+  };
   document.querySelectorAll('.win .well img').forEach(img => {
     if (img.closest('a')) return;
-    img.addEventListener('click', () => { lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt; lb.classList.add('open'); });
+    img.tabIndex = 0; img.setAttribute('role', 'button'); img.setAttribute('aria-label', 'Enlarge image' + (img.alt ? ': ' + img.alt : ''));
+    img.addEventListener('click', () => openLb(img));
+    img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(img); } });
   });
-  lb.addEventListener('click', () => lb.classList.remove('open'));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+  lb.addEventListener('click', closeLb);
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb();
+    else if (e.key === 'Tab') { e.preventDefault(); lbClose.focus(); }   // keep focus in the viewer
+  });
 
   const me = document.querySelector('.me'), btn = me.querySelector('button');
   btn.addEventListener('click', e => { e.stopPropagation(); const o = me.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
@@ -2438,6 +2551,12 @@
   window.lenis = lenis;
   function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
   requestAnimationFrame(raf);
+
+  // a scroll key takes over at once, even while the page is still gliding
+  addEventListener('keydown', function (e) {
+    if (!lenis.isScrolling || lenis.isStopped || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (/^(ArrowUp|ArrowDown|PageUp|PageDown|Home|End| )$/.test(e.key)) { lenis.stop(); lenis.start(); }
+  }, true);
 
   // Glide to a chapter or section, stopping below the header. Images that load on the way can push
   // it further down, so the landing is checked and corrected; scrolling by hand cancels the glide.

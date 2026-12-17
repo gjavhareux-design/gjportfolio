@@ -216,3 +216,20 @@ The case study should feel like part of the same portfolio as the homepage, not 
 - The chapter wheel keeps its behaviour, icons, names, animation and reading-progress line, with a new look. It is now a circle, a little smaller, and sits behind the page, seen through a round hole cut in the paper like the image frames. The cut edge casts a soft shadow, there is no inner ring (only the orange progress line), and the icons are small raised paper buttons. When it unrolls into the chapter list, the list is cut into the page the same way.
 - Final touches from the preview: a device mockup under the intro paragraph; tag pills, the research/survey/usability illustrations, the About MahaRERA image and the product image removed. The old-website screenshot now scrolls inside its frame with a paper-style scrollbar, and a glass tooltip follows the cursor saying "Click to open the interactive prototype". Animations play whatever the device's reduce-motion setting.
 
+---
+
+## Update — 17 December 2026: MahaRERA case study, clearer story and one type scale
+
+**What I did**
+- Set one type scale for the whole page: H1 48px, H2 32px, H3 24px, H4 18px, body 16px, captions 14px. All metric numbers are 28px.
+- Rewrote the problem statement and made it the focus of the Problem chapter. The four website failures are now a simple list with icons.
+- Replaced the list of 25 "How might we" questions with "From problems to features": what I found, what I asked and what I built.
+- Added an impact versus effort matrix, and updated the bull's-eye to list the same features.
+- Showed task success before and after as a column chart.
+- Carved the hero title into the paper, with grooved icons for role, timeline, scope and platform.
+- Removed the user flows section ("Cutting the path to an answer").
+- Made the page work by keyboard: every image can be opened and closed without a mouse, and scroll keys respond at once. The homepage has a "Skip to content" link.
+- Archived the previous version to `archive/maharera-v4/` (noindex, images linked from the project folder).
+
+**Why**
+Text sizes had drifted between sections, and some lists did not show what they led to. One scale makes the page easier to scan, and each finding now leads to a decision.
