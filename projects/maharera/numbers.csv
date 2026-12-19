@@ -1,0 +1,52 @@
+What it is,Value,Where it shows,ID
+Citizens served (million),125,"Title, Research",citizens_million
+Registered projects,45000,Research,projects
+Builders,15000,Research,builders
+Agents,42000,Research,agents
+Less time for key tasks (%),80,"Under the title, Impact",time_saved
+Users who found the information - before (%),45,Short version,info_found_before
+Users who found the information - after (%),98,Short version,info_found_after
+Fewer office visits (%),90,Short version,office_visits
+Survey responses,312,Research,survey_responses
+Interviews,18,Research,interviews
+Usability testers,12,Research,testers
+Months of analytics,6,Research,analytics_months
+Heuristic and WCAG issues,47,Research,issues
+Device used: mobile (%),71,Research chart,device_mobile
+Device used: desktop (%),24,Research chart,device_desktop
+Device used: tablet (%),5,Research chart,device_tablet
+Found what I came for: always (%),9,Research chart,found_always
+Found what I came for: sometimes (%),33,Research chart,found_sometimes
+Found what I came for: rarely (%),39,Research chart,found_rarely
+Found what I came for: never (%),19,Research chart,found_never
+Why people visit: project search (%),68,Research chart,use_search
+Why people visit: project details (%),56,Research chart,use_details
+Why people visit: project approvals (%),48,Research chart,use_approvals
+Why people visit: agent verification (%),22,Research chart,use_agents
+Why people visit: orders and judgements (%),18,Research chart,use_orders
+Why people visit: rules and regulations (%),16,Research chart,use_rules
+Why people visit: guidance (%),12,Research chart,use_guidance
+Find a project - before (%),25,"Research chart, Impact chart",task_find_before
+Find a project - after (%),100,"Short version (task success), Impact chart",task_find_after
+Check if it's delayed - before (%),33,"Research chart, Impact chart",task_delay_before
+Check if it's delayed - after (%),92,Impact chart,task_delay_after
+Verify an agent - before (%),42,"Research chart, Impact chart",task_agent_before
+Verify an agent - after (%),100,Impact chart,task_agent_after
+Find how to complain - before (%),17,"Research chart, Impact chart",task_complain_before
+Find how to complain - after (%),83,Impact chart,task_complain_after
+Read a project on mobile - before (%),30,Research chart,task_mobile_before
+System Usability Scale - before,46,"Research, Impact",sus_before
+System Usability Scale - after,82,Impact,sus_after
+System Usability Scale - industry average,68,"Research, Impact",sus_average
+Notes: can't find it,112,"Research, Define",notes_find
+Notes: can't understand it,89,"Research, Define",notes_understand
+Notes: can't trust it,71,"Research, Define",notes_trust
+Notes: can't use it on a phone,54,"Research, Define",notes_phone
+Expected features collected,82,Ideation,features_expected
+Verify a project: steps - before,9,Impact,verify_steps_before
+Verify a project: steps - after,3,Impact,verify_steps_after
+Verify a project: minutes - before,12,Impact,verify_minutes_before
+Verify a project: minutes - after (under),2,Impact,verify_minutes_after
+"Fewer ""how do I find"" calls (%)",58,Impact,fewer_calls
+Times more project searches per visit,3,Impact,more_searches
+Visits completed on mobile (%),74,Impact,mobile_complete

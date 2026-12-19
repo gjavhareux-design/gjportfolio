@@ -315,7 +315,7 @@
   /* tables */
   .tbl-wrap { overflow-x: auto; }
   .tbl { width: 100%; border-collapse: collapse; font-size: var(--fs-body); }
-  .tbl th { text-align: left; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 14px 12px 0; border-bottom: 1px solid var(--rule); }
+  .tbl th { text-align: left; font-size: var(--fs-label); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 0 14px 12px 0; border-bottom: 1px solid var(--rule); }
   .tbl td { padding: 14px 14px 14px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
   .tbl tr:last-child td { border-bottom: 0; }
   .tbl td:first-child { font-weight: 600; color: var(--title); width: 28%; }
@@ -409,7 +409,7 @@
   .short .short-impact { font-size: var(--fs-sub); line-height: 1.3; margin: 48px 0 0; }
   .short .stats { margin-top: 22px; }
   .short .stat { padding: 24px; }
-  .short .stat strong { display: block; font-size: 16px; font-weight: 700; line-height: 1.35; color: #F5EFE6; margin-bottom: 4px; }
+  .short .stat strong { display: block; font-size: var(--fs-body); font-weight: 600; line-height: 1.65; color: #F5EFE6; margin-bottom: 4px; }
   .short .stat b { font-size: var(--fs-metric); line-height: 1.1; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,.1); }
   .short .stat span { font-size: 16px; line-height: 1.65; display: block; }
   .short-more { display: inline-flex; gap: 6px; margin-top: 26px; font-size: var(--fs-body); font-weight: 600; text-decoration: none; }
@@ -492,6 +492,9 @@
      #groove-* filters at the top of <main>: -l large icons, -s small icons, -d on dark surfaces. */
   .tile .ico, .users-tbl .ico, .s-ico { width: 44px; height: 44px; border-radius: 0; background: none !important; box-shadow: none; color: #FF7A29; }
   .tile .ico { margin: -2px 0 14px -4px; }
+  /* icon on the left, centred against the heading and text */
+  .tile--side { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 18px; align-items: center; }
+  .tile--side .ico, .tile--side .ico svg { width: 56px; height: 56px; } .tile--side .ico { margin: 0; } .tile--side h4:last-child { margin: 0; }
   .short-card { grid-template-columns: 40px minmax(0, 1fr); } .s-ico { margin-left: -5px; }
   .tile .ico svg, .s-ico svg { width: 44px; height: 44px; stroke-width: 1.9; overflow: visible; filter: url(#groove-l); }
   .s-ico svg { filter: url(#groove-d); }
@@ -522,7 +525,7 @@
   }
 
   /* problem statement: the focus of the chapter */
-  .statement { margin: 56px 0 0; }
+  .statement { margin: 40px 0 0; padding: 36px 28px 40px; }
   .statement { text-align: center; }
   .statement figcaption { font-size: var(--fs-small); font-weight: 600; color: var(--accent); margin-bottom: 18px; }
   .statement-q { display: flex; justify-content: center; align-items: flex-start; gap: 4px; }
@@ -541,7 +544,7 @@
   .trace > div { grid-template-columns: 44px 1fr 1.45fr 1.25fr; column-gap: 24px; }
   .trace small { display: block; font-size: var(--fs-small); color: var(--muted); margin-bottom: 2px; line-height: 1.5; }
   .trace h4 { margin: 0; } .trace strong { font-weight: 600; color: var(--title); }
-  @media (max-width: 719px) { .trace > div { grid-template-columns: 44px minmax(0, 1fr); row-gap: 14px; } .trace > div > div { grid-column: 2; } .statement-q { gap: 8px; } .statement .qm { font-size: 60px; height: 28px; } }
+  @media (max-width: 719px) { .trace > div { grid-template-columns: 44px minmax(0, 1fr); row-gap: 14px; } .trace > div > div { grid-column: 2; } .statement { padding: 26px 16px 30px; } .statement-q { gap: 6px; } .statement .qm { font-size: 60px; height: 28px; } }
 
   /* impact and effort matrix */
   .matrix { display: grid; grid-template-columns: 24px 1fr 24px; gap: 14px 12px; align-items: center; margin-top: 28px; }
@@ -569,26 +572,55 @@
   @media (max-width: 719px) { .cols { grid-template-columns: 1fr 1fr; row-gap: 28px; } .col-p { height: 184px; } }
 
   /* old website link inside its window */
-  .old-link { display: block; position: relative; text-decoration: none; }
-  .old-link .bb { display: flex; gap: 6px; align-items: center; padding: 9px 14px; font-size: 12px; color: var(--muted); background: #EFE8DD; position: relative; z-index: 1; }
-  .old-link .bb i { width: 9px; height: 9px; border-radius: 50%; background: #D3C9B8; }
-  .old-link .scroller { display: block; max-height: 620px; overflow-y: auto; overflow-x: hidden; background: #EFE8DD; }
-  .old-link .scroller img { cursor: pointer !important; }
-  /* paper scrollbar: an engraved groove with a raised paper thumb */
-  .old-link .scroller::-webkit-scrollbar { width: 16px; }
-  .old-link .scroller::-webkit-scrollbar-track { background: linear-gradient(145deg, #E6DDCD, #F1EADF); border: 4px solid #EFE8DD; border-radius: 99px;
-    box-shadow: inset 2px 2px 4px var(--t-sh), inset -2px -2px 4px var(--t-hl); }
-  .old-link .scroller::-webkit-scrollbar-thumb { background: linear-gradient(145deg, #FAF6F0, #EDE5D8); border: 4px solid transparent; background-clip: padding-box; border-radius: 99px;
-    box-shadow: inset 1px 1px 0 rgba(255,255,255,0.95), inset -1px -1px 0 rgba(176,160,134,0.4), inset 0 0 0 4px #EFE8DD, 2px 2px 4px rgba(176,160,134,0.35); }
-  .old-link .scroller::-webkit-scrollbar-thumb:hover { background: linear-gradient(145deg, #F1EADF, #E6DDCD); background-clip: padding-box; }
-  @supports not selector(::-webkit-scrollbar) { .old-link .scroller { scrollbar-width: thin; scrollbar-color: #D6CCBB #E9E1D3; } }
-  .old-link .tip { position: absolute; left: 0; top: 0; z-index: 3; pointer-events: none; padding: 8px 12px; border-radius: 8px;
-                   background-color: rgba(255,255,255,0.5); color: var(--title); font-size: 13px; font-weight: 600; white-space: nowrap;
-                   -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); border: 1px solid rgba(255,255,255,0.75);
-                   box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 12px 28px -12px rgba(38,36,34,0.35), 0 2px 6px rgba(38,36,34,0.08); opacity: 0; transform: translate(16px, 52px); transition: opacity .2s ease; }
-  .old-link:hover .tip, .old-link:focus-visible .tip { opacity: 1; }
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .old-link .tip { background-color: rgba(250,248,245,0.94); } }
-  @media (hover: none) { .old-link .tip { opacity: 1; top: auto; left: 50%; bottom: 18px; transform: translateX(-50%) !important; } }
+  /* annotated old homepage: problem cards with arrows to their place on the page */
+  .anno { position: relative; margin: 40px 0 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr) minmax(0, 1fr); column-gap: 44px; align-items: start; }
+  .an-hint { display: none; }
+  .an-col { display: grid; gap: 28px; padding-top: 12px; } .an-col--r { padding-top: 0; }
+  .an-card { display: block; width: 100%; text-align: left; font: inherit; cursor: pointer; border: 0; border-radius: 16px; padding: 14px 16px 16px; color: var(--body, #4F4943);
+    background: linear-gradient(145deg, #FAF6F0, #F1EADF); box-shadow: 5px 5px 14px rgba(176,160,134,.34), -4px -4px 10px rgba(255,253,248,.85), inset 1px 1px 0 rgba(255,255,255,.7); transition: opacity .35s ease, box-shadow .35s ease; }
+  .an-card strong { display: block; font-size: 16px; font-weight: 700; line-height: 1.4; color: var(--title); margin-bottom: 4px; }   /* annotation cards: 16px bold title, 14px text */
+  .an-card > span:last-child { display: block; font-size: var(--fs-small); line-height: 1.5; }
+  .an-n { display: none; }
+  .an-card.is-on { box-shadow: 0 0 0 2px var(--accent), 6px 8px 18px rgba(176,130,90,.4); }
+  .anno.has-on .an-card:not(.is-on) { opacity: .4; }
+  .an-card:focus-visible, .an-zone:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .an-page { border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 0 0 1px rgba(120,98,66,.22), 6px 10px 24px rgba(150,130,100,.3); }
+  .an-bar { display: flex; gap: 6px; align-items: center; padding: 8px 12px; font-size: 12px; color: var(--muted); background: #EFE8DD; }
+  .an-bar i { width: 8px; height: 8px; border-radius: 50%; background: #D3C9B8; }
+  .an-shot { position: relative; overflow: hidden; line-height: 0; } .an-shot img { width: 100%; height: auto; display: block; }
+  .an-spot { position: absolute; border-radius: 4px; opacity: 0; box-shadow: 0 0 0 2px #FF6A12, 0 0 0 4000px rgba(30,27,24,.62); pointer-events: none; transition: opacity .3s ease, left .45s cubic-bezier(.22,1,.36,1), top .45s cubic-bezier(.22,1,.36,1), width .45s cubic-bezier(.22,1,.36,1), height .45s cubic-bezier(.22,1,.36,1); }
+  .anno.has-on .an-spot { opacity: 1; }
+  .an-zone { position: absolute; font: inherit; padding: 0; border: 0; background: none; cursor: pointer; } .an-zone span { display: none; }
+  .an-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2; }
+  .an-lines path { fill: none; stroke-linecap: round; }
+  .an-lines .halo { stroke: rgba(255,253,248,.9); stroke-width: 5; } .an-lines .ln { stroke: #F2520A; stroke-width: 2; transition: stroke-width .25s ease; }
+  .an-lines .halo, .an-lines .ln { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .an-lines .tip { fill: #F2520A; stroke: #FFFDF8; stroke-width: 1.5; paint-order: stroke; opacity: 0; } .an-lines circle { fill: #F2520A; stroke: #FFFDF8; stroke-width: 2; }
+  .an-lines g { transition: opacity .35s ease; }
+  .an-lines .flow { opacity: 0; transition: opacity .3s ease; } .an-lines g.is-on .flow { opacity: 1; } .an-lines g.is-on .ln:not(.flow) { stroke: rgba(242,82,10,.35); }
+  .anno.in .an-lines .halo, .anno.in .an-lines .ln { stroke-dashoffset: 0; transition: stroke-dashoffset 1s cubic-bezier(.4,0,.2,1) calc(.3s + var(--i) * .22s), stroke-width .25s ease; }
+  .anno.in .an-lines .tip { opacity: 1; transition: opacity .25s ease calc(1.15s + var(--i) * .22s); }
+  /* once its arrow has arrived, each target pulses gently */
+  .an-lines .ping { fill: none; stroke: #F2520A; stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
+  .anno.in .an-lines .ping { animation: an-ping 2.4s ease-out calc(1.4s + var(--i) * .22s) infinite; }
+  @keyframes an-ping { 0% { opacity: .9; transform: scale(.4); } 70%, 100% { opacity: 0; transform: scale(2.6); } }
+  .an-lines .ln.flow { stroke-dasharray: 3 9; stroke-dashoffset: 0; animation: an-flow 1.1s linear infinite; }
+  @keyframes an-flow { to { stroke-dashoffset: -12; } }
+  .anno.has-on .an-lines g:not(.is-on) { opacity: .12; } .an-lines g.is-on .ln { stroke-width: 3; }
+  .anno figcaption { grid-column: 1 / -1; font-size: var(--fs-small); line-height: 1.45; color: var(--muted); padding-top: 18px; text-align: center; }
+  .anno figcaption a { color: #B84300; font-weight: 600; white-space: nowrap; }
+  @media (max-width: 719px) {                 /* phones: numbered markers on the page, every problem listed below it */
+    .anno { display: flex; flex-direction: column; align-items: stretch; } .an-lines { display: none; }
+    .an-hint { display: block; margin: 0 0 12px; font-size: var(--fs-small); color: var(--muted); order: 0; }
+    .an-page { order: 1; } .an-col, .an-col--r { display: contents; } .anno figcaption { order: 3; }
+    .an-card { order: 2; margin-top: 12px; display: grid; grid-template-columns: 28px minmax(0, 1fr); column-gap: 12px; align-items: start; }
+    .an-col:first-child .an-card:first-child { margin-top: 18px; }
+    .an-card strong, .an-card > span:last-child { grid-column: 2; } .an-card .an-n { grid-row: 1 / span 2; }
+    .anno.has-on .an-card:not(.is-on) { opacity: .55; }
+    .an-n, .an-zone span { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #F2520A; color: #fff; font-size: 14px; font-weight: 700; line-height: 1; border: 2px solid #FFFDF8; box-shadow: 0 2px 6px rgba(0,0,0,.35); }
+    .an-n { margin: 0; border: 0; box-shadow: none; }
+    .an-zone span { position: absolute; left: 6px; top: 6px; } .an-zone[data-an="nav"] span { top: -12px; } .an-zone[data-an="btn"] span { top: 50%; margin-top: -14px; } .an-zone.is-on span { transform: scale(1.18); background: #262422; }
+  }
 
   /* buttons */
   .btn-tactile { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 999px; font-weight: 700; font-size: 16px; text-decoration: none; white-space: nowrap; color: #fff;
@@ -675,7 +707,6 @@
     .tbl td.ref, .tbl th.ref { display: none; }
     .f-grid { grid-template-columns: 1fr 1fr; } .f-grid > div:first-child { grid-column: 1 / -1; }
     .card { padding: 22px; }
-    .old-link .tip { white-space: normal; text-align: center; width: max-content; max-width: 86%; }
   }
 
       /* =====================================================================
@@ -1151,8 +1182,8 @@
 <!-- ================= INTRO (no header images) ================= -->
 <section class="intro" id="overview-top">
   <div class="col">
-    <h1 class="rv">Redesigning MahaRERA: Simplifying Project Discovery and Regulatory Services <span class="dot nowrap">for 125+ Million Citizens</span></h1>
-    <p class="lede rv">Improved usability and streamlined key user journeys, reducing task completion time by 80% for a better, more efficient user experience.</p>
+    <h1 class="rv">Redesigning MahaRERA: Simplifying Project Discovery and Regulatory Services <span class="dot nowrap">for <data data-num="citizens_million">125</data>+ Million Citizens</span></h1>
+    <p class="lede rv">Improved usability and streamlined key user journeys, reducing task completion time by <data data-num="time_saved">80</data>% for a better, more efficient user experience.</p>
     <figure class="win rv"><div class="well"><img src="assets/maharera-mockup-devices.webp" alt="The redesigned MahaRERA homepage on a laptop and a phone: a purple search panel for projects, promoters, agents and complaints over a city skyline, with Homebuyers, Promoters and Real Estate Agent corners below" width="1672" height="941" fetchpriority="high"></div></figure>
     <dl class="meta rv">
       <div><dt><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500c.7-4 3.500-6.300 7.500-6.300s6.800 2.300 7.500 6.300"/></svg></span>Role</dt><dd>Lead UX Designer</dd></div>
@@ -1172,14 +1203,14 @@
     </div>
     <div class="short-grid">
       <div class="card short-card rv"><span class="s-ico s-ico--problem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span><h3>The problem</h3><p>Finding and verifying a registered project on MahaRERA was complicated. Users had to navigate through different tabs to find project details and relevant information.</p></div>
-      <div class="card short-card rv"><span class="s-ico s-ico--did"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span><h3>What I did</h3><p>I redesigned the homepage around project discovery, bringing search filters, project categories and key user services into one place.</p></div>
-      <div class="card short-card rv"><span class="s-ico s-ico--changed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 17 5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg></span><h3>What changed</h3><p>Project search became more visible and easier to access, reducing registered project discovery time by 80%. Information was also made more user-specific, accessible and easier to navigate.</p></div>
+      <div class="card short-card rv"><span class="s-ico s-ico--did"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span><h3>What I did</h3><p>I redesigned the homepage to prioritise project discovery and organised information into user-specific categories.</p></div>
+      <div class="card short-card rv"><span class="s-ico s-ico--changed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m4 17 5-5 4 3 7-8"/><path d="M15 7h5v5"/></svg></span><h3>What changed</h3><p>Project search became more visible and easier to access, helping users find registered projects more efficiently. Information was reorganised into user-specific categories, making digital services more relevant, accessible and easier to navigate.</p></div>
     </div>
     <h3 class="short-impact rv" id="short-impact">Impact</h3>
     <div class="stats">
-      <div class="card stat rv"><b>80<em>%</em></b><strong>Less time</strong><span>to complete key tasks</span></div>
-      <div class="card stat rv"><b>46 <em>→</em> 82</b><strong>System Usability Scale</strong><span>From “Poor” to “Excellent”</span></div>
-      <div class="card stat rv"><b>90<em>%</em></b><strong>Fewer office visits</strong><span>Reduced in-person visits through digital service accessibility</span></div>
+      <div class="card stat rv"><b><data data-num="task_find_after">100</data><em>%</em></b><strong>Task success rate</strong><span>All participants independently found and searched for a registered project.</span></div>
+      <div class="card stat rv"><b><data data-num="info_found_before">45</data><em>%</em> <em>→</em> <data data-num="info_found_after">98</data><em>%</em></b><strong>Users found the information they were looking for</strong></div>
+      <div class="card stat rv"><b><data data-num="office_visits">90</data><em>%</em></b><strong>Fewer office visits</strong><span>Making information and digital services easier to access.</span></div>
     </div>
     <a class="short-more rv" href="#overview">Read the full story <span aria-hidden="true">↓</span></a>
   </div>
@@ -1193,10 +1224,11 @@
     <p class="ch3 sr-only">About MahaRERA, its users and the impact</p>
     <div data-nav="About MahaRERA" data-nav-h="Meet MahaRERA" data-nav-sub="The regulator and its services" id="about">
       <p>MahaRERA is the autonomous authority set up by the Government of Maharashtra to regulate real estate in the state. Its job is to make the industry transparent and accountable, and to protect homebuyers.</p>
+      <p>MahaRERA offers the following two digital services to citizens:</p>
     </div>
     <div class="grid2 mt">
-      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></div><h4 aria-level="3">Website</h4><p>Used for information and verification: project and agent registration verification, notifications, judgements, rules and regulations, and government tenders.</p></div>
-      <div class="card tile rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h6M7 16h10"/></svg></div><h4 aria-level="3">Application portal</h4><p>For registration of projects, agents and complaints.</p></div>
+      <div class="card tile tile--side rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg></div><div><h4 aria-level="3">Website</h4></div></div>
+      <div class="card tile tile--side rv"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h6M7 16h10"/></svg></div><div><h4 aria-level="3">Application portal</h4></div></div>
     </div>
   </div>
 
@@ -1226,14 +1258,57 @@
 <section class="chap break" id="problem" data-chapter="02 · Problem" data-icon="target" data-tab="Problem">
   <div class="col">
     <span class="label">Problem</span>
-    <h2 class="ch2">Finding a safe project felt impossible</h2>
+    <h2 class="ch2">Finding a registered project felt complicated</h2>
     <p class="ch3 sr-only">Why the old website failed homebuyers</p>
     <div data-nav="The challenge" data-nav-h="Where the website failed" data-nav-sub="Hard to find, hard to understand" id="challenge">
       <p>The old website held every record a homebuyer needed, but it was built for the people who ran it: officials, on desktops, who already knew where everything lived. Search needed an exact registration number, answers sat in raw PDFs and dense tables, and nothing said at a glance whether a project was on track, delayed or under complaint.</p>
     </div>
   </div>
-  <div class="col">
-    <figure class="statement rv">
+
+  <div class="col sub" data-nav="The old website" data-nav-h="The old website." data-nav-sub="What homebuyers saw" id="old-website">
+    <h3>The old website</h3>
+  </div>
+  <div class="wide">
+    <!-- Annotated old homepage: each problem points at its place on the page. Zones are in % of the
+         screenshot; data-tip is where the arrow ends, also in %. -->
+    <figure class="anno rv" id="anno">
+      <p class="an-hint">Tap a number or a problem to highlight it.</p>
+      <div class="an-col">
+        <button type="button" class="an-card" data-an="nav" data-side="l" data-tip="12.5,7.4" aria-pressed="false"><span class="an-n" aria-hidden="true">1</span><strong>Complex navigation</strong><span>Project search is buried inside tabs.</span></button>
+        <button type="button" class="an-card" data-an="old" data-side="l" data-tip="8,9.3" aria-pressed="false"><span class="an-n" aria-hidden="true">2</span><strong>Outdated information</strong><span>Static content was not updated regularly.</span></button>
+        <button type="button" class="an-card" data-an="load" data-side="l" data-tip="8.6,31" aria-pressed="false"><span class="an-n" aria-hidden="true">3</span><strong>Cognitive overload</strong><span>Text-heavy sections on the law, regulations and the authority overwhelmed users with cognitive load.</span></button>
+      </div>
+      <div class="an-page">
+        <span class="an-bar" aria-hidden="true"><i></i><i></i><i></i>&nbsp; maharera.mahaonline.gov.in</span>
+        <div class="an-shot">
+          <img src="assets/maharera-old-website-opt.webp" width="1512" height="2292" alt="Full-page screenshot of the old MahaRERA website homepage" loading="lazy">
+          <i class="an-spot" aria-hidden="true"></i>
+            <button type="button" class="an-zone" data-an="nav" style="left:0%;top:6.35%;width:100%;height:2.05%" aria-label="Problem 1: Complex navigation"><span>1</span></button>
+            <button type="button" class="an-zone" data-an="old" style="left:7%;top:8.4%;width:84.6%;height:13.9%" aria-label="Problem 2: Outdated information"><span>2</span></button>
+            <button type="button" class="an-zone" data-an="load" style="left:9%;top:22.35%;width:51.6%;height:58.9%" aria-label="Problem 3: Cognitive overload"><span>3</span></button>
+            <button type="button" class="an-zone" data-an="search" style="left:72%;top:1.5%;width:24%;height:4.8%" aria-label="Problem 4: Lack of dedicated search option"><span>4</span></button>
+            <button type="button" class="an-zone" data-an="board" style="left:62.1%;top:22.35%;width:28.9%;height:18.1%" aria-label="Problem 5: Notice boards"><span>5</span></button>
+            <button type="button" class="an-zone" data-an="btn" style="left:62.1%;top:42.6%;width:28.9%;height:4.8%" aria-label="Problem 6: Confusing buttons for the same task"><span>6</span></button>
+        </div>
+      </div>
+      <div class="an-col an-col--r">
+        <button type="button" class="an-card" data-an="search" data-side="r" data-tip="95,3.9" aria-pressed="false"><span class="an-n" aria-hidden="true">4</span><strong>Lack of dedicated search option</strong><span>Without a central search for registered projects and documents, users had to navigate complex tabs to find what they needed.</span></button>
+        <button type="button" class="an-card" data-an="board" data-side="r" data-tip="91.6,27" aria-pressed="false"><span class="an-n" aria-hidden="true">5</span><strong>Notice boards</strong><span>A single notice board for all disclosures and updates resulted in users missing important notifications.</span></button>
+        <button type="button" class="an-card" data-an="btn" data-side="r" data-tip="91.6,45" aria-pressed="false"><span class="an-n" aria-hidden="true">6</span><strong>Confusing buttons for the same task</strong><span>Users were confused by two different ways to view the same hearing schedule.</span></button>
+      </div>
+      <svg class="an-lines" aria-hidden="true"></svg>
+      <figcaption>Old MahaRERA homepage, January 2022. <a href="old-maharera-site/index.html">Open the interactive prototype ↗</a></figcaption>
+    </figure>
+  </div>
+  <div class="col sub" data-nav="As-is sitemap" data-nav-h="An admin-shaped site map" data-nav-sub="Old information architecture" id="information-architecture">
+    <h3>An admin-shaped site map</h3>
+    <p>Navigation labels were based on legal terminology rather than language familiar to everyday users. With nine top-level sections and multiple nested subcategories, users had to navigate through several layers to find forms, registrations and digital services.</p>
+  </div>
+  <div class="wide">
+    <figure class="win white rv"><div class="well"><img src="assets/site-map.webp" alt="Site map of the old MahaRERA website: nine sections including About Us, Downloads, Skilling Initiatives, Registration, Non-Registration, Online Application, Appellate Tribunal, Conciliation Forum and Statistics, each with nested sub-pages." loading="lazy"></div><figcaption>As-is site map. Select to open full size.</figcaption></figure>
+  </div>
+  <div class="col sub" data-nav="Problem statement" data-nav-h="The problem, in one line" data-nav-sub="Four ways the website failed" id="statement">
+    <figure class="card statement rv">
       <figcaption>Problem statement</figcaption>
       <div class="statement-q"><span class="qm" aria-hidden="true">“</span><blockquote><p>Homebuyers are trying to find and verify registered projects on the MahaRERA website. But they struggle to locate the right project and access relevant information. Because project details and services are not easy to find or navigate, which leads to confusion, frustration and delays in making informed decisions.</p></blockquote><span class="qm qm--end" aria-hidden="true">”</span></div>
     </figure>
@@ -1242,50 +1317,10 @@
       <div class="steps steps--ico steps--plain">
         <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/><path d="m9 9 4 4M13 9l-4 4"/></svg></span><div><h4>Poor navigation and discoverability</h4><p>Project search needed an exact registration number, unusable for a first-time buyer.</p></div></div>
         <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M9 9h3M9 12.500h7M9 15h7M9 17.500h7"/></svg></span><div><h4>Cognitive overload</h4><p>Raw PDFs and dense tables with no visual hierarchy.</p></div></div>
-        <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.500-6 9-6c1.600 0 3 .5 4.200 1.200M21 12s-3.500 6-9 6c-1.600 0-3-.5-4.200-1.200"/><path d="M4 20 20 4"/></svg></span><div><h4>Lack of transparency</h4><p>No way to see at a glance if a project was on track, delayed or under complaint.</p></div></div>
-        <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.800" r="1.800"/><path d="M4.500 9c2.500.8 5 1.200 7.500 1.200S17 9.800 19.500 9M12 10.200V14M12 14l-3.500 7M12 14l3.500 7"/></svg></span><div><h4>Accessibility failure</h4><p>GIGW and WCAG guidelines, mandatory for government sites, were ignored.</p></div></div>
+        <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12s3.500-6 9-6c1.600 0 3 .5 4.200 1.200M21 12s-3.500 6-9 6c-1.600 0-3-.5-4.200-1.200"/><path d="M4 20 20 4"/></svg></span><div><h4>Lack of a dedicated project search</h4><p>Users had to hunt for the registered project search, which was hidden away in a complicated navigation menu.</p></div></div>
+        <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.800" r="1.800"/><path d="M4.500 9c2.500.8 5 1.200 7.500 1.200S17 9.800 19.500 9M12 10.200V14M12 14l-3.500 7M12 14l3.500 7"/></svg></span><div><h4>Accessibility failure</h4><p>Not updated in line with GIGW guidelines, with WCAG accessibility standards not adequately implemented.</p></div></div>
       </div>
     </div>
-  </div>
-
-  <div class="col sub" data-nav="The old website" data-nav-h="The old website." data-nav-sub="What homebuyers saw" id="old-website">
-    <h3>The old website</h3>
-    <p>The homepage opened with paragraphs of legal text, a 3D pie chart and a ticker of auto-scrolling updates.</p>
-  </div>
-  <div class="wide">
-    <figure class="win rv">
-      <div class="well">
-        <a class="old-link" href="old-maharera-site/index.html" aria-label="Open the interactive prototype of the old MahaRERA website">
-          <span class="bb"><i></i><i></i><i></i>&nbsp; maharera.mahaonline.gov.in</span>
-          <span class="scroller" data-lenis-prevent>
-          <img src="assets/maharera-old-website-opt.webp" alt="Full-page screenshot of the old MahaRERA website homepage" loading="lazy">
-          </span>
-          <span class="tip" aria-hidden="true">Click to open the interactive prototype ↗</span>
-        </a>
-      </div>
-      <figcaption>Old MahaRERA homepage, January 2022.</figcaption>
-    </figure>
-  </div>
-
-  <div class="col sub" data-nav="Pain points" data-nav-h="Five pain points" data-nav-sub="What made the website hard to use" id="pain-points">
-    <h3>Five pain points</h3>
-  </div>
-  <div class="wide">
-    <div class="grid5 mt">
-      <figure class="win sm sq rv"><span class="mark" style="top:10px;left:10px">01</span><div class="well"><img src="assets/UXP1.jpg" alt="Old homepage window with a pie chart and four small task icons" loading="lazy"></div><div class="win-txt"><h4>Tasks are buried</h4><p>Finding a project or filing a complaint took digging.</p></div></figure>
-      <figure class="win sm sq rv"><span class="mark" style="top:10px;left:10px">02</span><div class="well"><img src="assets/UXP2.jpg" alt="Search bar with filter chips for RERA ID, developer, location and project" loading="lazy"></div><div class="win-txt"><h4>No central search</h4><p>Projects, developers, IDs and locations each needed their own route.</p></div></figure>
-      <figure class="win sm sq rv"><span class="mark" style="top:10px;left:10px">03</span><div class="well"><img src="assets/UXP3.jpg" alt="Long blocks of text next to a few small action links" loading="lazy"></div><div class="win-txt"><h4>Too much information</h4><p>Dense legal text buried what mattered.</p></div></figure>
-      <figure class="win sm sq rv"><span class="mark" style="top:10px;left:10px">04</span><div class="well"><img src="assets/UXP4.jpg" alt="Crowded dropdown menu bar and a cramped mobile screen" loading="lazy"></div><div class="win-txt"><h4>Confusing navigation</h4><p>Unclear labels, crowded menus, scattered tools.</p></div></figure>
-      <figure class="win sm sq rv"><span class="mark" style="top:10px;left:10px">05</span><div class="well"><img src="assets/UXP5.jpg" alt="Scrolling banner and 3D chart on a small screen" loading="lazy"></div><div class="win-txt"><h4>Outdated interactions</h4><p>Moving banners, a 3D chart and no responsive layout.</p></div></figure>
-    </div>
-  </div>
-
-  <div class="col sub" data-nav="As-is sitemap" data-nav-h="An admin-shaped site map" data-nav-sub="Old information architecture" id="information-architecture">
-    <h3>An admin-shaped site map</h3>
-    <p>Navigation followed the organisation chart, not user tasks: nine top-level sections with nested sub-categories, so users dug through several layers to reach forms, registrations and services.</p>
-  </div>
-  <div class="wide">
-    <figure class="win white rv"><div class="well"><img src="assets/site-map.webp" alt="Site map of the old MahaRERA website: nine sections including About Us, Downloads, Skilling Initiatives, Registration, Non-Registration, Online Application, Appellate Tribunal, Conciliation Forum and Statistics, each with nested sub-pages." loading="lazy"></div><figcaption>As-is site map. Select to open full size.</figcaption></figure>
   </div>
   <div class="col"><hr class="fold"></div>
 </section>
@@ -1300,74 +1335,74 @@
       <p><strong>Round 1 – understanding user problems.</strong> Interviews and usability evaluation of existing journeys, frustrations and the difficulty of reaching information and services.</p>
       <p><strong>Round 2 – understanding user expectations.</strong> With a first feature inventory, I went back to each user group to validate the proposed features and find what was missing.</p>
       <div class="metrics metrics--open">
-        <div class="metric"><img src="assets/research-ill-1.webp" alt="" loading="lazy"><b>312</b><span>survey responses</span></div>
-        <div class="metric"><img src="assets/research-ill-2.webp" alt="" loading="lazy"><b>18</b><span>interviews</span></div>
-        <div class="metric"><img src="assets/research-ill-3.webp" alt="" loading="lazy"><b>12</b><span>usability testers</span></div>
-        <div class="metric"><img src="assets/research-ill-4.webp" alt="" loading="lazy"><b>6 mo</b><span>of analytics</span></div>
-        <div class="metric"><img src="assets/research-ill-5.webp" alt="" loading="lazy"><b>47</b><span>heuristic &amp; WCAG issues</span></div>
+        <div class="metric"><img src="assets/research-ill-1.webp" alt="" loading="lazy"><b><data data-num="survey_responses">312</data></b><span>survey responses</span></div>
+        <div class="metric"><img src="assets/research-ill-2.webp" alt="" loading="lazy"><b><data data-num="interviews">18</data></b><span>interviews</span></div>
+        <div class="metric"><img src="assets/research-ill-3.webp" alt="" loading="lazy"><b><data data-num="testers">12</data></b><span>usability testers</span></div>
+        <div class="metric"><img src="assets/research-ill-4.webp" alt="" loading="lazy"><b><data data-num="analytics_months">6</data> mo</b><span>of analytics</span></div>
+        <div class="metric"><img src="assets/research-ill-5.webp" alt="" loading="lazy"><b><data data-num="issues">47</data></b><span>heuristic &amp; WCAG issues</span></div>
       </div>
-      <p class="mt">At this scale every click affects someone's life savings: MahaRERA connects 124M+ citizens with 45,000+ projects, 15,000+ builders and 42,000+ agents.</p>
+      <p class="mt">At this scale every click affects someone's life savings: MahaRERA connects <data data-num="citizens_million">125</data>M+ citizens with <data data-num="projects">45,000</data>+ projects, <data data-num="builders">15,000</data>+ builders and <data data-num="agents">42,000</data>+ agents.</p>
     </div>
   </div>
 
   <div class="col sub" data-nav="Survey" data-nav-h="Mostly buyers, mostly on phones" data-nav-sub="312 responses" id="survey">
     <h3>Mostly buyers, mostly on phones</h3>
-    <p>312 responses and six months of traffic. The site was designed for desktop and for officials; its real audience was homebuyers on mobile.</p>
+    <p><data data-num="survey_responses">312</data> responses and six months of traffic. The site was designed for desktop and for officials; its real audience was homebuyers on mobile.</p>
   </div>
   <div class="col">
     <div class="grid2 mt">
       <div class="card rv">
         <h4>Device used</h4>
         <div class="bars">
-          <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>Mobile</span><div class="t"><i style="--w:71%"></i></div><b>71%</b></div>
-          <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>Desktop</span><div class="t"><i style="--w:24%"></i></div><b>24%</b></div>
-          <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M11 18h2"/></svg>Tablet</span><div class="t"><i style="--w:5%"></i></div><b>5%</b></div>
+          <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg>Mobile</span><div class="t"><i data-size="device_mobile" style="--w:71%"></i></div><b><data data-num="device_mobile">71</data>%</b></div>
+          <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v4M8 20h8"/></svg>Desktop</span><div class="t"><i data-size="device_desktop" style="--w:24%"></i></div><b><data data-num="device_desktop">24</data>%</b></div>
+          <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M11 18h2"/></svg>Tablet</span><div class="t"><i data-size="device_tablet" style="--w:5%"></i></div><b><data data-num="device_tablet">5</data>%</b></div>
         </div>
       </div>
       <div class="card rv">
         <h4>"I found what I came for"</h4>
         <div class="bars">
-          <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9.5v.1M15 9.5v.1"/><path d="M8 14c1 1.600 2.400 2.400 4 2.400s3-.8 4-2.400"/></svg>Always</span><div class="t"><i style="--w:9%"></i></div><b>9%</b></div>
-          <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9.5v.1M15 9.5v.1"/><path d="M8.500 15h7"/></svg>Sometimes</span><div class="t"><i style="--w:33%"></i></div><b>33%</b></div>
-          <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9.5v.1M15 9.5v.1"/><path d="M8.500 16c1-1.100 2.100-1.600 3.500-1.600s2.500.5 3.500 1.600"/></svg>Rarely</span><div class="t bad"><i style="--w:39%"></i></div><b>39%</b></div>
-          <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>Never</span><div class="t bad"><i style="--w:19%"></i></div><b>19%</b></div>
+          <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9.5v.1M15 9.5v.1"/><path d="M8 14c1 1.600 2.400 2.400 4 2.400s3-.8 4-2.400"/></svg>Always</span><div class="t"><i data-size="found_always" style="--w:9%"></i></div><b><data data-num="found_always">9</data>%</b></div>
+          <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9.5v.1M15 9.5v.1"/><path d="M8.500 15h7"/></svg>Sometimes</span><div class="t"><i data-size="found_sometimes" style="--w:33%"></i></div><b><data data-num="found_sometimes">33</data>%</b></div>
+          <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9.5v.1M15 9.5v.1"/><path d="M8.500 16c1-1.100 2.100-1.600 3.500-1.600s2.500.5 3.500 1.600"/></svg>Rarely</span><div class="t bad"><i data-size="found_rarely" style="--w:39%"></i></div><b><data data-num="found_rarely">39</data>%</b></div>
+          <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>Never</span><div class="t bad"><i data-size="found_never" style="--w:19%"></i></div><b><data data-num="found_never">19</data>%</b></div>
         </div>
       </div>
     </div>
     <div class="card rv">
       <div class="card-h">Why do you use the MahaRERA website? <small>Multiple responses allowed</small></div>
       <div class="bars">
-        <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m20 20-4.200-4.200"/></svg>Project search</span><div class="t"><i style="--w:68%"></i></div><b>68%</b></div>
-        <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l9-2v18M13 9h7v12M2.500 21h19M7.500 8.500h2M7.500 12.500h2M7.500 16.500h2"/></svg>Project details</span><div class="t"><i style="--w:56%"></i></div><b>56%</b></div>
-        <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8.500L19 7.500V21H6z"/><path d="m9 14 2.200 2.200L15.500 12"/></svg>Project approvals</span><div class="t"><i style="--w:48%"></i></div><b>48%</b></div>
-        <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2.500 20c.6-3.800 3-6 6.500-6 1.500 0 2.800.4 3.900 1.200M14.500 18l2.200 2.200 4.300-4.400"/></svg>Agent verification</span><div class="t"><i style="--w:22%"></i></div><b>22%</b></div>
-        <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M8 20h8M5 7h14M5 7l-2.500 6h5zM19 7l-2.500 6h5z"/></svg>Orders &amp; judgements</span><div class="t"><i style="--w:18%"></i></div><b>18%</b></div>
-        <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.500A1.500 1.500 0 0 1 6.500 3H19v15H6.500A1.500 1.500 0 0 0 5 19.500zM5 19.500A1.500 1.500 0 0 0 6.500 21H19v-3M9 7.500h6"/></svg>Rules &amp; regulations</span><div class="t"><i style="--w:16%"></i></div><b>16%</b></div>
-        <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.1"/></svg>Guidance / general info</span><div class="t"><i style="--w:12%"></i></div><b>12%</b></div>
+        <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m20 20-4.200-4.200"/></svg>Project search</span><div class="t"><i data-size="use_search" style="--w:68%"></i></div><b><data data-num="use_search">68</data>%</b></div>
+        <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5l9-2v18M13 9h7v12M2.500 21h19M7.500 8.500h2M7.500 12.500h2M7.500 16.500h2"/></svg>Project details</span><div class="t"><i data-size="use_details" style="--w:56%"></i></div><b><data data-num="use_details">56</data>%</b></div>
+        <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8.500L19 7.500V21H6z"/><path d="m9 14 2.200 2.200L15.500 12"/></svg>Project approvals</span><div class="t"><i data-size="use_approvals" style="--w:48%"></i></div><b><data data-num="use_approvals">48</data>%</b></div>
+        <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2.500 20c.6-3.800 3-6 6.500-6 1.500 0 2.800.4 3.900 1.200M14.500 18l2.200 2.200 4.300-4.400"/></svg>Agent verification</span><div class="t"><i data-size="use_agents" style="--w:22%"></i></div><b><data data-num="use_agents">22</data>%</b></div>
+        <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M8 20h8M5 7h14M5 7l-2.500 6h5zM19 7l-2.500 6h5z"/></svg>Orders &amp; judgements</span><div class="t"><i data-size="use_orders" style="--w:18%"></i></div><b><data data-num="use_orders">18</data>%</b></div>
+        <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.500A1.500 1.500 0 0 1 6.500 3H19v15H6.500A1.500 1.500 0 0 0 5 19.500zM5 19.500A1.500 1.500 0 0 0 6.500 21H19v-3M9 7.500h6"/></svg>Rules &amp; regulations</span><div class="t"><i data-size="use_rules" style="--w:16%"></i></div><b><data data-num="use_rules">16</data>%</b></div>
+        <div class="bar"><span class="lbl lbl--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.1"/></svg>Guidance / general info</span><div class="t"><i data-size="use_guidance" style="--w:12%"></i></div><b><data data-num="use_guidance">12</data>%</b></div>
       </div>
     </div>
   </div>
 
-  <div class="col sub" data-nav="Usability test" data-nav-h="Simple tasks, low success" data-nav-sub="12 participants, 5 tasks" id="usability">
+  <div class="col sub" data-nav="Usability test" data-nav-h="Simple tasks, low success" data-nav-sub="Five everyday tasks" id="usability">
     <h3>Simple tasks, low success</h3>
-    <p>12 participants, five everyday tasks on the old website. Most could not finish without help.</p>
+    <p><data data-num="testers">12</data> participants, five everyday tasks on the old website. Most could not finish without help.</p>
   </div>
   <div class="col">
     <div class="grid2 mt uneven">
       <div class="card rv">
         <h4>Task success rate</h4>
         <div class="bars">
-          <div class="bar tight"><span class="lbl">Find a project by name</span><div class="t bad"><i style="--w:25%"></i></div><b>25%</b></div>
-          <div class="bar tight"><span class="lbl">Check if it's delayed</span><div class="t bad"><i style="--w:33%"></i></div><b>33%</b></div>
-          <div class="bar tight"><span class="lbl">Verify an agent</span><div class="t bad"><i style="--w:42%"></i></div><b>42%</b></div>
-          <div class="bar tight"><span class="lbl">Find how to complain</span><div class="t bad"><i style="--w:17%"></i></div><b>17%</b></div>
-          <div class="bar tight"><span class="lbl">Read a project on mobile</span><div class="t bad"><i style="--w:30%"></i></div><b>30%</b></div>
+          <div class="bar tight"><span class="lbl">Find a project by name</span><div class="t bad"><i data-size="task_find_before" style="--w:25%"></i></div><b><data data-num="task_find_before">25</data>%</b></div>
+          <div class="bar tight"><span class="lbl">Check if it's delayed</span><div class="t bad"><i data-size="task_delay_before" style="--w:33%"></i></div><b><data data-num="task_delay_before">33</data>%</b></div>
+          <div class="bar tight"><span class="lbl">Verify an agent</span><div class="t bad"><i data-size="task_agent_before" style="--w:42%"></i></div><b><data data-num="task_agent_before">42</data>%</b></div>
+          <div class="bar tight"><span class="lbl">Find how to complain</span><div class="t bad"><i data-size="task_complain_before" style="--w:17%"></i></div><b><data data-num="task_complain_before">17</data>%</b></div>
+          <div class="bar tight"><span class="lbl">Read a project on mobile</span><div class="t bad"><i data-size="task_mobile_before" style="--w:30%"></i></div><b><data data-num="task_mobile_before">30</data>%</b></div>
         </div>
       </div>
       <div class="card rv">
         <h4>System Usability Scale</h4>
-        <div class="sus"><b>46</b><span>/ 100</span></div>
-        <p style="margin:4px 0 0;color:var(--muted)">"Poor". The industry average is 68.</p>
+        <div class="sus"><b><data data-num="sus_before">46</data></b><span>/ 100</span></div>
+        <p style="margin:4px 0 0;color:var(--muted)">"Poor". The industry average is <data data-num="sus_average">68</data>.</p>
       </div>
     </div>
   </div>
@@ -1388,12 +1423,12 @@
 
   <div class="col sub" data-nav="What we learned" data-nav-h="What we learned" data-nav-sub="326 notes, four themes" id="affinity">
     <h3>What we learned</h3>
-    <p>We clustered all 326 quotes and observations. The problem wasn't the law's complexity. It was uncertainty: people couldn't find a project, couldn't read it, couldn't trust it and couldn't do any of it on a phone.</p>
+    <p>We clustered all <data data-num="notes_total">326</data> quotes and observations. The problem wasn't the law's complexity. It was uncertainty: people couldn't find a project, couldn't read it, couldn't trust it and couldn't do any of it on a phone.</p>
     <div class="grid2 mt affinity">
-      <div class="aff rv"><div class="card-h">Can't find it <span class="count">112 notes</span></div><ul><li>"I don't have the registration number"</li><li>Menu labels are legal terms</li><li>Search returns nothing</li></ul></div>
-      <div class="aff rv"><div class="card-h">Can't understand it <span class="count">89 notes</span></div><ul><li>40-page PDFs, no summary</li><li>"What does QPR even mean?"</li><li>Tables with 30 columns</li></ul></div>
-      <div class="aff rv"><div class="card-h">Can't trust it <span class="count">71 notes</span></div><ul><li>"Is this data up to date?"</li><li>Fake agents use real names</li><li>No clear "delayed" signal</li></ul></div>
-      <div class="aff rv"><div class="card-h">Can't use it on a phone <span class="count">54 notes</span></div><ul><li>Pinch-zoom on every page</li><li>PDFs won't open</li><li>No Marathi option</li></ul></div>
+      <div class="aff rv"><div class="card-h">Can't find it <span class="count"><data data-num="notes_find">112</data> notes</span></div><ul><li>"I don't have the registration number"</li><li>Menu labels are legal terms</li><li>Search returns nothing</li></ul></div>
+      <div class="aff rv"><div class="card-h">Can't understand it <span class="count"><data data-num="notes_understand">89</data> notes</span></div><ul><li>40-page PDFs, no summary</li><li>"What does QPR even mean?"</li><li>Tables with 30 columns</li></ul></div>
+      <div class="aff rv"><div class="card-h">Can't trust it <span class="count"><data data-num="notes_trust">71</data> notes</span></div><ul><li>"Is this data up to date?"</li><li>Fake agents use real names</li><li>No clear "delayed" signal</li></ul></div>
+      <div class="aff rv"><div class="card-h">Can't use it on a phone <span class="count"><data data-num="notes_phone">54</data> notes</span></div><ul><li>Pinch-zoom on every page</li><li>PDFs won't open</li><li>No Marathi option</li></ul></div>
     </div>
     <figure class="quote quote--open rv"><span class="qm" aria-hidden="true">“</span><blockquote><p>I almost paid a booking amount before I knew the project was delayed by two years.</p><cite><b>Interview participant</b>Homebuyer, 34 · Pune</cite></blockquote><span class="qm qm--end" aria-hidden="true">”</span></figure>
     <figure class="quote quote--open rv"><span class="qm" aria-hidden="true">“</span><blockquote><p>Clients ask me for proof I'm registered. I just send them a screenshot.</p><cite><b>Interview participant</b>Agent, 29 · Thane</cite></blockquote><span class="qm qm--end" aria-hidden="true">”</span></figure>
@@ -1462,10 +1497,10 @@
     <p>Each of the four research themes became a design question, and each question led to something that went live.</p>
     <div class="rows rv">
       <div class="steps steps--ico trace">
-        <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span><div><small>We found</small><h4>Can't find it</h4><p>112 notes</p></div><div><small>We asked</small><p>How might we reduce the steps to find a registered project?</p></div><div><small>We built</small><p><strong>Smart project search and an interactive map</strong></p></div></div>
-        <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><div><small>We found</small><h4>Can't understand it</h4><p>89 notes</p></div><div><small>We asked</small><p>How might we improve the project page so key details read at a glance?</p></div><div><small>We built</small><p><strong>Project summary page, with documents one click away</strong></p></div></div>
-        <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.500c0 4.300 2.900 7.700 7 9.500 4.100-1.800 7-5.200 7-9.500V6z"/><path d="m9 12 2.200 2.200L15.300 10"/></svg></span><div><small>We found</small><h4>Can't trust it</h4><p>71 notes</p></div><div><small>We asked</small><p>How might we make agent registration and validity easier to find?</p></div><div><small>We built</small><p><strong>Agent verification and clear status badges</strong></p></div></div>
-        <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></span><div><small>We found</small><h4>Can't use it on a phone</h4><p>54 notes</p></div><div><small>We asked</small><p>How might we make shared project information easy to open on mobile?</p></div><div><small>We built</small><p><strong>Mobile-first pages in English and मराठी</strong></p></div></div>
+        <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></span><div><small>We found</small><h4>Can't find it</h4><p><data data-num="notes_find">112</data> notes</p></div><div><small>We asked</small><p>How might we reduce the steps to find a registered project?</p></div><div><small>We built</small><p><strong>Smart project search and an interactive map</strong></p></div></div>
+        <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8.5L19 7.5V21H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><div><small>We found</small><h4>Can't understand it</h4><p><data data-num="notes_understand">89</data> notes</p></div><div><small>We asked</small><p>How might we improve the project page so key details read at a glance?</p></div><div><small>We built</small><p><strong>Project summary page, with documents one click away</strong></p></div></div>
+        <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.500c0 4.300 2.900 7.700 7 9.500 4.100-1.800 7-5.200 7-9.500V6z"/><path d="m9 12 2.200 2.200L15.300 10"/></svg></span><div><small>We found</small><h4>Can't trust it</h4><p><data data-num="notes_trust">71</data> notes</p></div><div><small>We asked</small><p>How might we make agent registration and validity easier to find?</p></div><div><small>We built</small><p><strong>Agent verification and clear status badges</strong></p></div></div>
+        <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></span><div><small>We found</small><h4>Can't use it on a phone</h4><p><data data-num="notes_phone">54</data> notes</p></div><div><small>We asked</small><p>How might we make shared project information easy to open on mobile?</p></div><div><small>We built</small><p><strong>Mobile-first pages in English and मराठी</strong></p></div></div>
       </div>
     </div>
     <!-- The full list of 25 How might we questions, kept but not shown. To bring it back, put this section in place of the one above. -->
@@ -1516,15 +1551,15 @@
 <section class="chap break" id="ideation" data-chapter="05 · Ideation" data-icon="layers" data-tab="Ideation">
   <div class="col">
     <span class="label">Ideation</span>
-    <h2 class="ch2">82 ideas, six categories, one bull's-eye</h2>
+    <h2 class="ch2"><data data-num="features_expected">82</data> ideas, six categories, one bull's-eye</h2>
     <p class="ch3 sr-only">Deciding what to build</p>
     <div data-nav="Feature discovery" data-nav-h="Understanding expectations" data-nav-sub="82 expected features" id="feature-discovery">
-      <p>Research surfaced an inventory of 82 expected features across six groups: homebuyers, promoters, agents, complaints and grievance redressal, legal and regulatory resources, and knowledge and support.</p>
+      <p>Research surfaced an inventory of <data data-num="features_expected">82</data> expected features across six groups: homebuyers, promoters, agents, complaints and grievance redressal, legal and regulatory resources, and knowledge and support.</p>
       <p>One of them, project QR codes, lets a homebuyer scan an advertisement and land on the verified MahaRERA record. Promoters have had to show them on adverts since 1 August 2023.</p>
     </div>
   </div>
   <div class="wide">
-    <figure class="win white rv"><div class="well"><img src="assets/features-whiteboard.webp" alt="Whiteboard of 82 expected features as sticky notes across six groups: homebuyers, promoter, real estate agent, complaint and grievance redressal, legal and regulatory resources, and knowledge and support." loading="lazy"></div><figcaption>82 expected features across six groups. Select to open full size.</figcaption></figure>
+    <figure class="win white rv"><div class="well"><img src="assets/features-whiteboard.webp" alt="Whiteboard of 82 expected features as sticky notes across six groups: homebuyers, promoter, real estate agent, complaint and grievance redressal, legal and regulatory resources, and knowledge and support." loading="lazy"></div><figcaption><data data-num="features_expected">82</data> expected features across six groups. Select to open full size.</figcaption></figure>
   </div>
 
   <div class="col sub" data-nav="Information architecture" data-nav-h="Six categories" data-nav-sub="Shaped around user needs" id="categories">
@@ -1726,25 +1761,25 @@
         <h4 aria-level="3">Task success, before and after</h4>
         <div class="legend" style="margin:0 0 20px"><span><i style="background:#8A847C"></i>Before (old website)</span><span><i style="background:#F0641E"></i>After (redesign)</span></div>
         <div class="cols" role="list">
-          <div class="col-g" role="listitem" aria-label="Find a project by name: 25% before, 92% after"><div class="col-p" aria-hidden="true"><i class="old" style="--h:25"><b>25%</b></i><i style="--h:92"><b>92%</b></i></div><span class="lbl" aria-hidden="true">Find a project by name</span></div>
-          <div class="col-g" role="listitem" aria-label="Check if it's delayed: 33% before, 92% after"><div class="col-p" aria-hidden="true"><i class="old" style="--h:33"><b>33%</b></i><i style="--h:92"><b>92%</b></i></div><span class="lbl" aria-hidden="true">Check if it's delayed</span></div>
-          <div class="col-g" role="listitem" aria-label="Verify an agent: 42% before, 100% after"><div class="col-p" aria-hidden="true"><i class="old" style="--h:42"><b>42%</b></i><i style="--h:100"><b>100%</b></i></div><span class="lbl" aria-hidden="true">Verify an agent</span></div>
-          <div class="col-g" role="listitem" aria-label="Find how to complain: 17% before, 83% after"><div class="col-p" aria-hidden="true"><i class="old" style="--h:17"><b>17%</b></i><i style="--h:83"><b>83%</b></i></div><span class="lbl" aria-hidden="true">Find how to complain</span></div>
+          <div class="col-g" role="listitem" data-label="Find a project by name: {task_find_before}% before, {task_find_after}% after" aria-label="Find a project by name: 25% before, 100% after"><div class="col-p" aria-hidden="true"><i class="old" data-size="task_find_before" style="--h:25"><b><data data-num="task_find_before">25</data>%</b></i><i data-size="task_find_after" style="--h:100"><b><data data-num="task_find_after">100</data>%</b></i></div><span class="lbl" aria-hidden="true">Find a project by name</span></div>
+          <div class="col-g" role="listitem" data-label="Check if it's delayed: {task_delay_before}% before, {task_delay_after}% after" aria-label="Check if it's delayed: 33% before, 92% after"><div class="col-p" aria-hidden="true"><i class="old" data-size="task_delay_before" style="--h:33"><b><data data-num="task_delay_before">33</data>%</b></i><i data-size="task_delay_after" style="--h:92"><b><data data-num="task_delay_after">92</data>%</b></i></div><span class="lbl" aria-hidden="true">Check if it's delayed</span></div>
+          <div class="col-g" role="listitem" data-label="Verify an agent: {task_agent_before}% before, {task_agent_after}% after" aria-label="Verify an agent: 42% before, 100% after"><div class="col-p" aria-hidden="true"><i class="old" data-size="task_agent_before" style="--h:42"><b><data data-num="task_agent_before">42</data>%</b></i><i data-size="task_agent_after" style="--h:100"><b><data data-num="task_agent_after">100</data>%</b></i></div><span class="lbl" aria-hidden="true">Verify an agent</span></div>
+          <div class="col-g" role="listitem" data-label="Find how to complain: {task_complain_before}% before, {task_complain_after}% after" aria-label="Find how to complain: 17% before, 83% after"><div class="col-p" aria-hidden="true"><i class="old" data-size="task_complain_before" style="--h:17"><b><data data-num="task_complain_before">17</data>%</b></i><i data-size="task_complain_after" style="--h:83"><b><data data-num="task_complain_after">83</data>%</b></i></div><span class="lbl" aria-hidden="true">Find how to complain</span></div>
         </div>
       </div>
       <div class="grid2 mt">
-        <div class="card stat rv"><h4 aria-level="3">System Usability Scale</h4><b>46 <em>→</em> 82</b><span>"Poor" to "Excellent". Industry average 68.</span></div>
-        <div class="card stat rv"><h4 aria-level="3">Verify a project</h4><b>9 <em>→</em> 3</b><span>steps, and ~12 minutes down to under 2</span></div>
+        <div class="card stat rv"><h4 aria-level="3">System Usability Scale</h4><b><data data-num="sus_before">46</data> <em>→</em> <data data-num="sus_after">82</data></b><span>"Poor" to "Excellent". Industry average <data data-num="sus_average">68</data>.</span></div>
+        <div class="card stat rv"><h4 aria-level="3">Verify a project</h4><b><data data-num="verify_steps_before">9</data> <em>→</em> <data data-num="verify_steps_after">3</data></b><span>steps, and ~<data data-num="verify_minutes_before">12</data> minutes down to under <data data-num="verify_minutes_after">2</data></span></div>
       </div>
     </div>
   </div>
   <div class="col sub" data-nav="Outcomes" data-nav-h="What it changed" data-nav-sub="Six months after launch" id="outcomes">
     <h3>What it changed</h3>
     <div class="grid3 mt">
-      <div class="card stat rv"><b>80<em>%</em></b><span>faster key tasks</span></div>
-      <div class="card stat rv"><b>58<em>%</em></b><span>fewer "how do I find…" calls</span></div>
-      <div class="card stat rv"><b>3<em>×</em></b><span>more project searches per visit</span></div>
-      <div class="card stat rv"><b>74<em>%</em></b><span>of visits complete on mobile</span></div>
+      <div class="card stat rv"><b><data data-num="time_saved">80</data><em>%</em></b><span>faster key tasks</span></div>
+      <div class="card stat rv"><b><data data-num="fewer_calls">58</data><em>%</em></b><span>fewer "how do I find…" calls</span></div>
+      <div class="card stat rv"><b><data data-num="more_searches">3</data><em>×</em></b><span>more project searches per visit</span></div>
+      <div class="card stat rv"><b><data data-num="mobile_complete">74</data><em>%</em></b><span>of visits complete on mobile</span></div>
       <div class="card stat rv"><b>2</b><span>languages on every page</span></div>
       <div class="card stat rv"><b>AA</b><span>WCAG 2.1, GIGW compliant</span></div>
     </div>
@@ -1867,15 +1902,67 @@
   document.addEventListener('click', () => { me.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); });
   me.addEventListener('keydown', e => { if (e.key === 'Escape') { me.classList.remove('open'); btn.focus(); } });
 
-  /* old website: a tooltip follows the cursor over the screenshot */
-  const ol = document.querySelector('.old-link'), tip = ol && ol.querySelector('.tip');
-  if (tip) ol.addEventListener('mousemove', e => {
-    const r = ol.getBoundingClientRect();
-    let x = e.clientX - r.left + 16, y = e.clientY - r.top + 20;
-    if (x + tip.offsetWidth > r.width - 8) x = e.clientX - r.left - tip.offsetWidth - 12;
-    if (y + tip.offsetHeight > r.height - 8) y = e.clientY - r.top - tip.offsetHeight - 12;
-    tip.style.transform = `translate(${x}px, ${y}px)`;
-  });
+  /* annotated old homepage: draw an arrow from each card to its place on the page, and light up
+     that place when the card (or the place itself) is hovered, focused, clicked or tapped */
+  (() => {
+    const an = document.getElementById('anno'); if (!an) return;
+    const svg = an.querySelector('.an-lines'), shot = an.querySelector('.an-shot'), spot = an.querySelector('.an-spot');
+    const cards = [...an.querySelectorAll('.an-card')], zones = [...an.querySelectorAll('.an-zone')];
+    const phone = matchMedia('(max-width: 719px)'), NS = 'http://www.w3.org/2000/svg';
+    const add = (n, at, to) => { const e = document.createElementNS(NS, n); for (const k in at) e.setAttribute(k, at[k]); to.appendChild(e); return e; };
+    const lines = cards.map((c, i) => {
+      const g = add('g', { style: '--i:' + i }, svg);
+      return { c, g, halo: add('path', { class: 'halo', pathLength: 1 }, g), ln: add('path', { class: 'ln', pathLength: 1 }, g), tip: add('path', { class: 'tip', d: 'M0 0 L-11 -5.500 L-11 5.500 Z' }, g), dot: add('circle', { r: 5 }, g), ping: add('circle', { class: 'ping', r: 7 }, g), flow: add('path', { class: 'ln flow' }, g) };
+    });
+    function draw() {
+      if (phone.matches) return;
+      const o = an.getBoundingClientRect(), p = shot.getBoundingClientRect();
+      lines.forEach(({ c, g, halo, ln, tip, dot, ping, flow }) => {
+        const r = c.getBoundingClientRect(), left = c.dataset.side === 'l', d = left ? 1 : -1;
+        const [tx, ty] = c.dataset.tip.split(',').map(Number);
+        const x1 = (left ? r.right : r.left) - o.left, y1 = r.top + Math.min(r.height / 2, 60) - o.top;
+        const x2 = p.left + p.width * tx / 100 - o.left, y2 = p.top + p.height * ty / 100 - o.top;
+        const bend = Math.max(26, Math.abs(x2 - x1) * .55), end = x2 - d * 9;
+        const path = `M${x1} ${y1} C${x1 + d * bend} ${y1} ${end - d * bend} ${y2} ${end} ${y2}`;
+        halo.setAttribute('d', path); ln.setAttribute('d', path); flow.setAttribute('d', path);
+        ping.setAttribute('cx', x2); ping.setAttribute('cy', y2);
+        tip.setAttribute('transform', `translate(${x2} ${y2}) scale(${d} 1)`);
+        dot.setAttribute('cx', x1); dot.setAttribute('cy', y1);
+      });
+    }
+    let pinned = null, shown = null;
+    function show(id) {
+      shown = id;
+      an.classList.toggle('has-on', !!id);
+      cards.forEach((c, i) => { const on = c.dataset.an === id; c.classList.toggle('is-on', on); lines[i].g.classList.toggle('is-on', on); });
+      zones.forEach(z => {
+        const on = z.dataset.an === id; z.classList.toggle('is-on', on);
+        if (on) for (const k of ['left', 'top', 'width', 'height']) spot.style[k] = z.style[k];
+      });
+    }
+    function pin(id) {
+      pinned = pinned === id ? null : id;
+      [...cards, ...zones].forEach(b => b.setAttribute('aria-pressed', b.dataset.an === pinned));
+      show(pinned);
+    }
+    [...cards, ...zones].forEach(b => {
+      b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !phone.matches) show(b.dataset.an); });
+      b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !phone.matches) show(pinned); });
+      b.addEventListener('focus', () => { if (b.matches(':focus-visible')) show(b.dataset.an); });
+      b.addEventListener('blur', () => { if (!phone.matches) show(pinned); });
+      b.addEventListener('click', () => pin(b.dataset.an));
+    });
+    an.addEventListener('keydown', e => { if (e.key === 'Escape' && shown) { pinned = null; pin(null); } });
+    function setMode() {
+      zones.forEach(z => { z.tabIndex = phone.matches ? 0 : -1; });   // with a keyboard: the cards on desktop, the numbers on phones
+      pinned = null; pin(null);
+      draw();
+    }
+    phone.addEventListener('change', setMode);
+    new ResizeObserver(draw).observe(an); new ResizeObserver(draw).observe(shot);
+    if (document.fonts) document.fonts.ready.then(draw);
+    setMode();
+  })();
 
 })();
 </script>
@@ -2586,6 +2673,49 @@
 })();
 </script>
 
+<script>
+/* Numbers: every result on this page is kept in numbers.csv (next to this file). Change a value
+   there and the text, bars and charts below follow. If the file can't be read, the numbers
+   written in the page stay as they are.
+     data-num="id"    shows the number
+     data-size="id"   sets the length of a bar or the height of a column
+     data-label="…{id}…"   builds the description for screen readers */
+(function () {
+  function parse(text) {
+    var rows = [], row = [], cell = '', q = false;
+    text = text.replace(/^\uFEFF/, '');
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += c; i++; } else q = false; } else cell += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(cell); cell = ''; }
+      else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+      else if (c !== '\r') cell += c;
+    }
+    if (cell || row.length) { row.push(cell); rows.push(row); }
+    return rows;
+  }
+  fetch('numbers.csv', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (text) {
+    var rows = parse(text), head = rows.shift().map(function (h) { return h.trim().toLowerCase(); });
+    var id = head.indexOf('id'), val = head.indexOf('value'), N = {};
+    rows.forEach(function (r) {
+      var raw = (r[val] || '').replace(/[%,\s]/g, '');
+      if (r[id] && raw !== '' && isFinite(raw)) N[r[id].trim()] = Number(raw);
+    });
+    var notes = ['notes_find', 'notes_understand', 'notes_trust', 'notes_phone'];   // the total adds itself up
+    if (notes.every(function (k) { return k in N; })) N.notes_total = notes.reduce(function (t, k) { return t + N[k]; }, 0);
+    document.querySelectorAll('[data-num]').forEach(function (e) { var k = e.dataset.num; if (k in N) e.textContent = N[k].toLocaleString('en-GB'); });
+    document.querySelectorAll('[data-size]').forEach(function (e) {
+      var k = e.dataset.size; if (!(k in N)) return;
+      var v = Math.max(0, Math.min(100, N[k]));
+      if (e.closest('.col-p')) e.style.setProperty('--h', v); else e.style.setProperty('--w', v + '%');
+    });
+    document.querySelectorAll('[data-label]').forEach(function (e) {
+      e.setAttribute('aria-label', e.dataset.label.replace(/\{(\w+)\}/g, function (m, k) { return k in N ? N[k] : m; }));
+    });
+  }).catch(function () {});
+})();
+</script>
 <script>
 /* Header behaviour, as on the homepage: hide on scroll down / show on scroll up,
    cursor glow inside the pill, matte black glass while it sits over a dark section. */

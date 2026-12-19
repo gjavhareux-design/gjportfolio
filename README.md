@@ -35,6 +35,7 @@ This repository is the source of my portfolio. I design and build it myself, and
 ├── articles/                   Blog articles, linked from the About page (images stay with their project)
 ├── projects/                   One folder per case study: the page + its assets/
 │   ├── maharera/               MahaRERA website redesign
+│   │   └── numbers.csv         Every result on the MahaRERA page: change a value here and the page updates
 │   ├── imagine-as-you-read/    Imagine As You Read (MSc major project)
 │   ├── focusxr/                FocusXR (concept study)
 │   └── otherworks-gallery/     Other Work: 3D circular virtual art gallery
